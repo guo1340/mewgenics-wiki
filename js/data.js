@@ -28,8 +28,12 @@ window.WikiData = {
       traits: ['Pyromancer', 'Hot-Tempered'],
       genes: ['FF', 'Hh', 'Tt'],
       abilities: ['fireball', 'singe'],
-      lore: 'A grumpy ginger tom with a knack for setting things on fire — including, occasionally, his own tail.',
-      role: 'Magic damage opener; pairs well with Soak setters.'
+      lore: 'A starter cat most players accidentally turn into a carry. Fire builds snowball hard early, and Sir Whiskers abuses that better than almost anything else before midgame scaling kicks in.',
+      role: 'One of the strongest early-game carries because Fireball completely deletes Backyard encounters. Falls off in Crypt unless paired with Soak support or Burn stacking gear. Most players underestimate how much damage Pyromancer adds once Burn starts chaining.',
+      meta: 'Dominates pre-Crypt with Soak setups. Falls off hard once curse debuffs become common.',
+      community: 'Many players drop him too early. He remains viable if built around sustained burn damage rather than burst.',
+      synergies: ['mittens', 'sprinkles', 'goldie'],
+      counters: ['Tree Husk (without Soak)', 'Curse stacking']
     },
     {
       id: 'mittens',
@@ -59,7 +63,10 @@ window.WikiData = {
       genes: ['ff', 'EE', 'LL'],
       abilities: ['stone-skin', 'thump'],
       lore: 'Refuses to leave a cardboard box ever, anywhere. Surprisingly hard to kill while inside.',
-      role: 'Tank. Hold a chokepoint and outlast bursty enemies.'
+      role: 'Absolute monster in Backyard and Old Forest because Stone Skin trivializes weak physical enemies. Starts struggling once Curse-heavy enemies appear since defensive stacking becomes less valuable. Still one of the safest cats for newer players learning positioning.',
+      community: 'Many players drop Box too early. He scales surprisingly well with sustain items and can frontline Ember Wastes if paired with cleanse support.',
+      synergies: ['mittens', 'biscuit'],
+      counters: ['Curse', 'High-speed physical burst']
     },
     {
       id: 'phantom',
@@ -74,7 +81,10 @@ window.WikiData = {
       genes: ['DD', 'mm', 'Ll'],
       abilities: ['shadow-step', 'curse-claw'],
       lore: 'You will not see Phantom coming. You will see a shape leave.',
-      role: 'Assassin. Position behind targets; one-shot squishies.'
+      role: 'One of the strongest tempo cats in the game. Shadow Step completely changes how fights are approached because acting first matters more than raw stats in most difficult biomes. Extremely fragile if caught out of stealth.',
+      meta: 'Speed stacking became significantly stronger after AP changes in v0.7, making Phantom a staple in aggressive comps.',
+      synergies: ['tornado', 'oracle'],
+      counters: ['Root', 'Armor stacking', 'Slow biomes']
     },
     {
       id: 'goldie',
@@ -194,7 +204,11 @@ window.WikiData = {
       genes: ['DD', 'MM', 'NN'],
       abilities: ['shadow-step', 'curse-claw', 'foresee', 'death-mark'],
       lore: 'Whispered about in colony lore. No one alive has bred her. Some say she breeds you.',
-      role: 'Endgame win-condition. Single cat clears entire encounters.'
+      role: 'Basically the community "run winner" cat. Most successful endgame builds revolve around enabling Midnight rather than protecting the rest of the team. Death Mark into Lucky Strike can erase bosses before mechanics matter.',
+      community: 'Some players think Midnight is overtuned because she compresses mobility, scaling, utility, and survivability into one unit.',
+      meta: 'Defines the current meta. Nearly mandatory in speedrun optimization.',
+      synergies: ['goldie', 'oracle', 'lucky-bell', 'whisker-of-the-empress'],
+      commonMistakes: 'Players often spread damage instead of tunneling Midnight into solo carries. She works best as the exclusive damage dealer.'
     }
   ],
 
@@ -209,7 +223,8 @@ window.WikiData = {
       cost: 3, range: 3, damage: 8,
       effects: ['burn'],
       description: 'Hurl a ball of flame at a target tile. Applies Burn for 3 turns.',
-      tip: 'Doubles damage against Soaked targets — pair with Mittens or Sprinkles.'
+      tip: 'This is the core of most beginner fire builds. Soak applies before damage calculation, meaning Fireball can instantly delete enemies before Burn even matters. Still one of the best AP-to-damage ratios in the game.',
+      meta: 'Essential for Old Forest clears. Early-game meta revolves around Soak + Fireball chains.'
     },
     {
       id: 'singe',
@@ -263,7 +278,9 @@ window.WikiData = {
       cost: 1, range: 4, damage: 0,
       effects: ['stealth-1'],
       description: 'Teleport to any tile within range. Stealthed for 1 turn.',
-      tip: 'Best opener in the game. Reposition into flanks for free.'
+      tip: 'Many experienced players consider Shadow Step stronger than several legendary abilities because positioning wins fights more consistently than raw stats. Also lets fragile carries bypass frontline enemies entirely.',
+      meta: 'Action economy changed in v0.7, making positioning control worth more than burst damage.',
+      community: 'Debate exists whether Shadow Step is overtuned. Most agree it\'s the best 1-cost ability in the game.'
     },
     {
       id: 'curse-claw',
@@ -326,7 +343,10 @@ window.WikiData = {
       cost: 4, range: 4, damage: 0,
       effects: ['marked'],
       description: 'Mark a target. The next attack on it deals double damage and ignores armor.',
-      tip: 'Combo: Mark → Lucky Strike → uncapped damage.'
+      tip: 'This ability is responsible for most absurd damage screenshots in the community. Mark into crit scaling can outright skip boss phases if set up correctly.',
+      meta: 'Critical hit interactions changed in v0.6, making Death Mark + Lucky Strike even more dominant.',
+      community: 'Some argue this combo trivializes boss encounters and should receive a cooldown.',
+      synergies: ['goldie', 'lucky-strike', 'lucky-bell']
     },
     {
       id: 'tail-whip',
@@ -510,7 +530,9 @@ window.WikiData = {
       threat: 'high',
       attacks: ['Slam (8 dmg)', 'Root (applies Root)'],
       drops: ['Bark Plate', 'Mossy Cloak (rare)'],
-      tactics: 'Slow but tanky. Burn it down literally — fire damage is its weakness.',
+      tactics: 'This enemy kills more new runs than most bosses. The danger is not burst damage — it is getting locked into long fights where Root prevents repositioning. Fire comps destroy it quickly before the sustain becomes overwhelming.',
+      community: 'Community considers this the "tutorial\'s final exam." Players underestimate it because it looks slow.',
+      commonMistakes: 'Bringing defensive builds makes fights drag out. Offense wins against Tree Husk.',
       locations: ['old-forest']
     },
     {
@@ -554,7 +576,10 @@ window.WikiData = {
       threat: 'boss',
       attacks: ['Mass Curse', 'Skeleton Summon (x2)', 'Soul Drain (8 dmg, heals self)'],
       drops: ['Whisker of the Empress (rare)', 'Phoenix Feather'],
-      tactics: 'The healing is the problem. Apply Curse on him to halve his Soul Drain heal. Kill summons fast or be drowned in actions.',
+      tactics: 'The fight that teaches players why action economy matters. Most failed attempts spiral because the summons overwhelm positioning. Veteran players usually prioritize stability and cleanse effects over greedy burst setups here.',
+      meta: 'Summon mechanics changed in v0.6, making action economy management critical.',
+      community: 'Players debate whether Crypt King\'s healing is overtuned. Most agree phase prioritization matters more than the boss itself.',
+      commonMistakes: 'Ignoring summons to focus the boss. The action overflow kills you before healing does.',
       locations: ['sunken-crypt']
     }
   ],
@@ -579,7 +604,9 @@ window.WikiData = {
       enemies: ['moss-pup', 'cursed-crow', 'tree-husk'],
       drops: ['Mossy Cloak', 'Iron Collar', 'Catnip'],
       description: 'Earth-typed biome. Damp, narrow corridors. Druid encounters can spawn rare seed items.',
-      tips: 'Bring a Fire-affinity cat. Tree Husks delete teams without one.'
+      tips: 'This biome is where many early runs collapse. Players often underestimate how tanky Tree Husks become if fights drag out. Fire damage massively speeds up clears and prevents attrition deaths.',
+      meta: 'Fire builds remain the dominant strategy here post-patch.',
+      commonMistakes: 'Players bring tanks instead of damage. Long fights here drain resources faster than they regenerate.'
     },
     {
       id: 'sunken-crypt',
@@ -588,7 +615,9 @@ window.WikiData = {
       enemies: ['rat', 'cursed-crow', 'ghost-cat', 'crypt-king'],
       drops: ['Cursed Idol', 'Gravekeeper Mask', 'Whisker of the Empress'],
       description: 'Undead and curse-heavy. Bring cleansers (Bless) or you\'ll lose runs to stacked Curse debuffs.',
-      tips: 'Boss: Crypt King. Bring sustained DPS, not burst — the boss heals from your damage if uncursed.'
+      tips: 'Probably the first real difficulty wall for most players. Curse stacking spirals out of control extremely fast if you do not bring cleanse support. Many successful runs die here simply because players greed for damage over stability.',
+      meta: 'Cleanse became mandatory after curse stacking buff in v0.5.',
+      commonMistakes: 'Players skip Bless. Then Curse accumulates and runs spiral into failure.'
     },
     {
       id: 'ember-wastes',
@@ -597,7 +626,9 @@ window.WikiData = {
       enemies: ['fire-imp', 'sand-wyrm'],
       drops: ['Ember Charm', 'Phoenix Feather', 'Salmon Supreme'],
       description: 'Endgame biome. High reward, brutal punishment for slow teams. Hazard tiles tick fire damage every turn.',
-      tips: 'Speed comp only. Anything below 5 base speed gets killed before its first turn.'
+      tips: 'The biome where the game stops forgiving slow teams. Action economy becomes everything here. Most successful runs entering Ember Wastes already have a fully online build before the first encounter even starts.',
+      meta: 'Speed stacking essential post-v0.7. Slow builds no longer viable.',
+      commonMistakes: 'Players greed for raw damage. Speed wins more reliably than stats here.'
     },
     {
       id: 'garden',

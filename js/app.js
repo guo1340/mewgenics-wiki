@@ -466,6 +466,25 @@
     return ({ common: 1, uncommon: 2, rare: 3, epic: 4, legendary: 5 })[r] || 0;
   }
 
+  /* -------------------- metadata helpers -------------------- */
+  function metaSection(label, content, isArray = false) {
+    if (!content || (isArray && !content.length)) return '';
+    const rendered = isArray ? content.map(item => esc(item)).join(', ') : esc(content);
+    return `<div><h3>${label}</h3><p>${rendered}</p></div>`;
+  }
+
+  function synergySection(label, ids) {
+    if (!ids || !ids.length) return '';
+    const cats = ids.map(id => lookupCat(id)).filter(Boolean);
+    if (!cats.length) return '';
+    return `<div><h3>${label}</h3><div class="chip-list">${cats.map(c => `<a class="chip" href="/cats/${esc(c.id)}">${spriteMini(c)} ${esc(c.name)}</a>`).join('')}</div></div>`;
+  }
+
+  function counterSection(label, items) {
+    if (!items || !items.length) return '';
+    return `<div><h3>${label}</h3><div class="chip-list">${items.map(c => `<span class="chip">${esc(c)}</span>`).join('')}</div></div>`;
+  }
+
   function renderCatDetail(id) {
     const c = lookupCat(id);
     if (!c) return render404(id);
@@ -507,6 +526,12 @@
             <p style="color:var(--muted);font-size:13px;">See <a href="/genetics">Genetics</a> for how to read these.</p>
             <h3>Suggested role</h3>
             <p>${esc(c.role)}</p>
+            ${metaSection('Meta Relevance', c.meta)}
+            ${metaSection('Community Notes', c.community)}
+            ${metaSection('Patch History', c.patchHistory)}
+            ${metaSection('Common Mistakes', c.commonMistakes)}
+            ${synergySection('Best Synergies', c.synergies)}
+            ${counterSection('Worst Matchups', c.counters)}
           </div>
           <div class="infobox">
             ${spriteLarge('cat', c.type, c.image, c.name)}
@@ -645,6 +670,10 @@
                   }).join('')
                 : '<span class="qd">None.</span>'}
             </div>
+            ${metaSection('Meta Relevance', a.meta)}
+            ${metaSection('Community Notes', a.community)}
+            ${metaSection('Patch History', a.patchHistory)}
+            ${synergySection('Works Well With', a.synergies)}
           </div>
           <div class="infobox">
             ${spriteLarge('ability', a.type, a.image, a.name)}
@@ -846,6 +875,9 @@
                 return loc ? `<a class="chip" href="/locations/${esc(loc.id)}">${esc(loc.name)}</a>` : '';
               }).join('')}
             </div>
+            ${metaSection('Meta Notes', e.meta)}
+            ${metaSection('Community Notes', e.community)}
+            ${metaSection('Common Mistakes', e.commonMistakes)}
           </div>
           <div class="infobox">
             ${spriteLarge('enemy', e.type, e.image, e.name)}
@@ -905,6 +937,9 @@
         </div>
         <h3>Notable drops</h3>
         <ul>${(l.drops || []).map(d => `<li>${esc(d)}</li>`).join('')}</ul>
+        ${metaSection('Meta Relevance', l.meta)}
+        ${metaSection('Community Notes', l.community)}
+        ${metaSection('Common Mistakes', l.commonMistakes)}
       </div>
       ${adSlot('in-article')}
     `;
