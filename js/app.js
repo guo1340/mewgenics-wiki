@@ -102,12 +102,12 @@
 
   function attachGameImages() {
     const classCycle = Object.values(IMG.classes);
-    D.cats.forEach((c, i) => { c.image = c.image || classCycle[i % classCycle.length]; });
+    (D.cats || []).forEach((c, i) => { c.image = c.image || classCycle[i % classCycle.length]; });
     (D.classes || []).forEach((c) => { c.image = c.image || IMG.classes[c.id]; });
-    D.abilities.forEach((a, i) => { a.image = a.image || IMG.abilities[a.id] || IMG.screenshots[i % IMG.screenshots.length]; });
-    D.items.forEach((i) => { i.image = i.image || IMG.items[i.id] || '/assets/images/game/items/snack.svg'; });
-    D.enemies.forEach((e) => { e.image = e.image || IMG.enemies[e.id] || '/assets/images/game/enemies/amoeba.png'; });
-    D.locations.forEach((l) => { l.image = l.image || IMG.locations[l.id] || IMG.screenshots[0]; });
+    (D.abilities || []).forEach((a, i) => { a.image = a.image || IMG.abilities[a.id] || IMG.screenshots[i % IMG.screenshots.length]; });
+    (D.items || []).forEach((i) => { i.image = i.image || IMG.items[i.id] || '/assets/images/game/items/snack.svg'; });
+    (D.enemies || []).forEach((e) => { e.image = e.image || IMG.enemies[e.id] || '/assets/images/game/enemies/amoeba.png'; });
+    (D.locations || []).forEach((l) => { l.image = l.image || IMG.locations[l.id] || IMG.screenshots[0]; });
     (D.biomes || []).forEach((b) => { b.image = b.image || IMG.biomes[b.id] || IMG.screenshots[0]; });
   }
 
@@ -276,7 +276,7 @@
       <h3>Did you know?</h3>
       <p class="qd">Breeding power comes from stat inheritance, skill inheritance, mutations, and disorder control — not just one lucky cat.</p>
       <h3>Contribute</h3>
-      <p class="qd">Found wrong info? Edit <code>js/data.js</code> in the GitHub repo and open a PR.</p>
+      <p class="qd">Found wrong info? Edit <code>js/data/*.js</code> in the GitHub repo and open a PR.</p>
       ${adSlot('rectangle')}
     `;
   }
@@ -1270,7 +1270,7 @@
       <div class="page">
         <h1>Strategies &amp; Builds</h1>
         <div class="breadcrumb">Home / Strategies</div>
-        <p>Community-curated team comps and tactics. To submit one, edit <code>js/data.js</code> and open a PR.</p>
+        <p>Community-curated team comps and tactics. To submit one, edit <code>js/data/*.js</code> and open a PR.</p>
         <div class="cards">
           ${D.strategies.map(s => `
             <a class="card" href="/strategies/${esc(s.id)}">
@@ -1407,20 +1407,21 @@
      SEARCH (across all entities)
      ============================================================ */
   function buildSearchIndex() {
+    if (Array.isArray(D.searchIndex)) return D.searchIndex;
     const index = [];
-    D.cats.forEach(c       => index.push({ title: c.name, sub: 'Cat',      href: '/cats/' + c.id }));
-    D.abilities.forEach(a  => index.push({ title: a.name, sub: 'Ability',  href: '/abilities/' + a.id }));
-    D.items.forEach(i      => index.push({ title: i.name, sub: 'Item',     href: '/items/' + i.id }));
-    D.enemies.forEach(e    => index.push({ title: e.name, sub: 'Enemy',    href: '/enemies/' + e.id }));
-    D.locations.forEach(l  => index.push({ title: l.name, sub: 'Location', href: '/locations/' + l.id }));
+    (D.cats || []).forEach(c       => index.push({ title: c.name, sub: 'Cat',      href: '/cats/' + c.id }));
+    (D.abilities || []).forEach(a  => index.push({ title: a.name, sub: 'Ability',  href: '/abilities/' + a.id }));
+    (D.items || []).forEach(i      => index.push({ title: i.name, sub: 'Item',     href: '/items/' + i.id }));
+    (D.enemies || []).forEach(e    => index.push({ title: e.name, sub: 'Enemy',    href: '/enemies/' + e.id }));
+    (D.locations || []).forEach(l  => index.push({ title: l.name, sub: 'Location', href: '/locations/' + l.id }));
     (D.classes || []).forEach(c => index.push({ title: c.name, sub: 'Class', href: '/classes/' + c.id }));
     (D.mutations || []).forEach(m => index.push({ title: m.name, sub: 'Mutation', href: '/mutations/' + m.id }));
     (D.biomes || []).forEach(b => index.push({ title: b.name, sub: 'Biome', href: '/biomes/' + b.id }));
-    D.statuses.forEach(s   => index.push({ title: s.name, sub: 'Status',   href: '/status' }));
-    D.genes.forEach(g      => index.push({ title: g.name, sub: 'Gene',     href: '/genes' }));
-    D.strategies.forEach(s => index.push({ title: s.title, sub: 'Strategy', href: '/strategies/' + s.id }));
-    D.patches.forEach(p    => index.push({ title: 'Patch ' + p.version, sub: 'Patch', href: '/patches' }));
-    Object.entries(D.pages).forEach(([k, v]) => index.push({ title: v.title, sub: 'Page', href: '/' + k }));
+    (D.statuses || []).forEach(s   => index.push({ title: s.name, sub: 'Status',   href: '/status' }));
+    (D.genes || []).forEach(g      => index.push({ title: g.name, sub: 'Gene',     href: '/genes' }));
+    (D.strategies || []).forEach(s => index.push({ title: s.title, sub: 'Strategy', href: '/strategies/' + s.id }));
+    (D.patches || []).forEach(p    => index.push({ title: 'Patch ' + p.version, sub: 'Patch', href: '/patches' }));
+    Object.entries(D.pages || {}).forEach(([k, v]) => index.push({ title: v.title, sub: 'Page', href: '/' + k }));
     index.push({ title: 'About GameWikiHub Mewgenics Wiki', sub: 'Site Info', href: '/about' });
     index.push({ title: 'Privacy Policy', sub: 'Site Info', href: '/privacy-policy' });
     index.push({ title: 'Contact', sub: 'Site Info', href: '/contact' });
@@ -1478,6 +1479,18 @@
     try { localStorage.setItem('mw:' + key, JSON.stringify(state)); } catch (e) {}
   }
 
+  function hydrateStaticPage() {
+    const route = parseRoute();
+    renderLeftNav(route);
+    renderRightNav(route);
+
+    if (route === '/cats') renderCatsList();
+    else if (route === '/abilities') renderAbilitiesList();
+    else if (route === '/items') renderItemsList();
+
+    setTimeout(loadAds, 100);
+  }
+
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href]');
     if (!a) return;
@@ -1485,15 +1498,18 @@
     if (!href || href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('#')) return;
     const url = new URL(href, location.origin);
     if (url.origin !== location.origin) return;
+    if (!window.__GW_PRERENDER__) return;
     e.preventDefault();
     go(url.pathname);
   });
 
   window.addEventListener('popstate', () => {
+    if (!window.__GW_PRERENDER__) return;
     leftNav.classList.remove('open');
     navigate();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
-  navigate();
+  if (window.__GW_PRERENDER__) navigate();
+  else hydrateStaticPage();
 })();

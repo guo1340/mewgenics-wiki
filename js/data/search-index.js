@@ -1,0 +1,560 @@
+(function(root){
+  root.WikiData = root.WikiData || {};
+  root.WikiData["searchIndex"] = [
+  {
+    "title": "Sir Whiskers",
+    "sub": "Cat",
+    "href": "/cats/sir-whiskers"
+  },
+  {
+    "title": "Mittens",
+    "sub": "Cat",
+    "href": "/cats/mittens"
+  },
+  {
+    "title": "Box",
+    "sub": "Cat",
+    "href": "/cats/box"
+  },
+  {
+    "title": "Phantom",
+    "sub": "Cat",
+    "href": "/cats/phantom"
+  },
+  {
+    "title": "Goldie",
+    "sub": "Cat",
+    "href": "/cats/goldie"
+  },
+  {
+    "title": "Biscuit",
+    "sub": "Cat",
+    "href": "/cats/biscuit"
+  },
+  {
+    "title": "Tornado",
+    "sub": "Cat",
+    "href": "/cats/tornado"
+  },
+  {
+    "title": "Mossback",
+    "sub": "Cat",
+    "href": "/cats/mossback"
+  },
+  {
+    "title": "Sprinkles",
+    "sub": "Cat",
+    "href": "/cats/sprinkles"
+  },
+  {
+    "title": "Oracle",
+    "sub": "Cat",
+    "href": "/cats/oracle"
+  },
+  {
+    "title": "Rustback",
+    "sub": "Cat",
+    "href": "/cats/rustback"
+  },
+  {
+    "title": "Midnight Empress",
+    "sub": "Cat",
+    "href": "/cats/midnight"
+  },
+  {
+    "title": "Fireball",
+    "sub": "Ability",
+    "href": "/abilities/fireball"
+  },
+  {
+    "title": "Singe",
+    "sub": "Ability",
+    "href": "/abilities/singe"
+  },
+  {
+    "title": "Heal Lick",
+    "sub": "Ability",
+    "href": "/abilities/heal-lick"
+  },
+  {
+    "title": "Soak",
+    "sub": "Ability",
+    "href": "/abilities/soak"
+  },
+  {
+    "title": "Stone Skin",
+    "sub": "Ability",
+    "href": "/abilities/stone-skin"
+  },
+  {
+    "title": "Thump",
+    "sub": "Ability",
+    "href": "/abilities/thump"
+  },
+  {
+    "title": "Shadow Step",
+    "sub": "Ability",
+    "href": "/abilities/shadow-step"
+  },
+  {
+    "title": "Curse Claw",
+    "sub": "Ability",
+    "href": "/abilities/curse-claw"
+  },
+  {
+    "title": "Lucky Strike",
+    "sub": "Ability",
+    "href": "/abilities/lucky-strike"
+  },
+  {
+    "title": "Gust",
+    "sub": "Ability",
+    "href": "/abilities/gust"
+  },
+  {
+    "title": "Bless",
+    "sub": "Ability",
+    "href": "/abilities/bless"
+  },
+  {
+    "title": "Root Bind",
+    "sub": "Ability",
+    "href": "/abilities/root-bind"
+  },
+  {
+    "title": "Foresee",
+    "sub": "Ability",
+    "href": "/abilities/foresee"
+  },
+  {
+    "title": "Death Mark",
+    "sub": "Ability",
+    "href": "/abilities/death-mark"
+  },
+  {
+    "title": "Tail Whip",
+    "sub": "Ability",
+    "href": "/abilities/tail-whip"
+  },
+  {
+    "title": "Spiked Collar",
+    "sub": "Item",
+    "href": "/items/spiked-collar"
+  },
+  {
+    "title": "Lucky Bell",
+    "sub": "Item",
+    "href": "/items/lucky-bell"
+  },
+  {
+    "title": "Tuna Treat",
+    "sub": "Item",
+    "href": "/items/tuna-treat"
+  },
+  {
+    "title": "Catnip",
+    "sub": "Item",
+    "href": "/items/catnip"
+  },
+  {
+    "title": "Cursed Idol",
+    "sub": "Item",
+    "href": "/items/cursed-idol"
+  },
+  {
+    "title": "Mossy Cloak",
+    "sub": "Item",
+    "href": "/items/mossy-cloak"
+  },
+  {
+    "title": "Silver Whisker",
+    "sub": "Item",
+    "href": "/items/silver-whisker"
+  },
+  {
+    "title": "Ember Charm",
+    "sub": "Item",
+    "href": "/items/ember-charm"
+  },
+  {
+    "title": "Tide Charm",
+    "sub": "Item",
+    "href": "/items/tide-charm"
+  },
+  {
+    "title": "Gravekeeper Mask",
+    "sub": "Item",
+    "href": "/items/gravekeeper-mask"
+  },
+  {
+    "title": "Feather Bow",
+    "sub": "Item",
+    "href": "/items/feather-bow"
+  },
+  {
+    "title": "Iron Collar",
+    "sub": "Item",
+    "href": "/items/iron-collar"
+  },
+  {
+    "title": "Salmon Supreme",
+    "sub": "Item",
+    "href": "/items/salmon-supreme"
+  },
+  {
+    "title": "Phoenix Feather",
+    "sub": "Item",
+    "href": "/items/phoenix-feather"
+  },
+  {
+    "title": "Whisker of the Empress",
+    "sub": "Item",
+    "href": "/items/whisker-of-the-empress"
+  },
+  {
+    "title": "Rat",
+    "sub": "Enemy",
+    "href": "/enemies/rat"
+  },
+  {
+    "title": "Cursed Crow",
+    "sub": "Enemy",
+    "href": "/enemies/cursed-crow"
+  },
+  {
+    "title": "Fire Imp",
+    "sub": "Enemy",
+    "href": "/enemies/fire-imp"
+  },
+  {
+    "title": "Tree Husk",
+    "sub": "Enemy",
+    "href": "/enemies/tree-husk"
+  },
+  {
+    "title": "Ghost Cat",
+    "sub": "Enemy",
+    "href": "/enemies/ghost-cat"
+  },
+  {
+    "title": "Sand Wyrm",
+    "sub": "Enemy",
+    "href": "/enemies/sand-wyrm"
+  },
+  {
+    "title": "Moss Pup",
+    "sub": "Enemy",
+    "href": "/enemies/moss-pup"
+  },
+  {
+    "title": "Crypt King",
+    "sub": "Enemy",
+    "href": "/enemies/crypt-king"
+  },
+  {
+    "title": "Backyard",
+    "sub": "Location",
+    "href": "/locations/backyard"
+  },
+  {
+    "title": "Old Forest",
+    "sub": "Location",
+    "href": "/locations/old-forest"
+  },
+  {
+    "title": "Sunken Crypt",
+    "sub": "Location",
+    "href": "/locations/sunken-crypt"
+  },
+  {
+    "title": "Ember Wastes",
+    "sub": "Location",
+    "href": "/locations/ember-wastes"
+  },
+  {
+    "title": "Sunlit Garden",
+    "sub": "Location",
+    "href": "/locations/garden"
+  },
+  {
+    "title": "Fighter",
+    "sub": "Class",
+    "href": "/classes/fighter"
+  },
+  {
+    "title": "Tank",
+    "sub": "Class",
+    "href": "/classes/tank"
+  },
+  {
+    "title": "Hunter",
+    "sub": "Class",
+    "href": "/classes/hunter"
+  },
+  {
+    "title": "Mage",
+    "sub": "Class",
+    "href": "/classes/mage"
+  },
+  {
+    "title": "Thief",
+    "sub": "Class",
+    "href": "/classes/thief"
+  },
+  {
+    "title": "Druid",
+    "sub": "Class",
+    "href": "/classes/druid"
+  },
+  {
+    "title": "Extra Paw",
+    "sub": "Mutation",
+    "href": "/mutations/extra-paw"
+  },
+  {
+    "title": "Ram Horns",
+    "sub": "Mutation",
+    "href": "/mutations/ram-horns"
+  },
+  {
+    "title": "Deer Horns",
+    "sub": "Mutation",
+    "href": "/mutations/deer-horns"
+  },
+  {
+    "title": "Rat Tail",
+    "sub": "Mutation",
+    "href": "/mutations/rat-tail"
+  },
+  {
+    "title": "Turtle Tail / Turtle Part",
+    "sub": "Mutation",
+    "href": "/mutations/turtle-tail"
+  },
+  {
+    "title": "Thorns",
+    "sub": "Mutation",
+    "href": "/mutations/thorns"
+  },
+  {
+    "title": "Exposed Brain",
+    "sub": "Mutation",
+    "href": "/mutations/exposed-brain"
+  },
+  {
+    "title": "Mouth Skill Reroll",
+    "sub": "Mutation",
+    "href": "/mutations/mouth-reroll"
+  },
+  {
+    "title": "Cursed Item Removal Tail",
+    "sub": "Mutation",
+    "href": "/mutations/cursed-item-tail"
+  },
+  {
+    "title": "Cyclops / One Eye",
+    "sub": "Mutation",
+    "href": "/mutations/one-eye"
+  },
+  {
+    "title": "Alley",
+    "sub": "Biome",
+    "href": "/biomes/alley"
+  },
+  {
+    "title": "Sewer",
+    "sub": "Biome",
+    "href": "/biomes/sewer"
+  },
+  {
+    "title": "Graveyard",
+    "sub": "Biome",
+    "href": "/biomes/graveyard"
+  },
+  {
+    "title": "Caves",
+    "sub": "Biome",
+    "href": "/biomes/caves"
+  },
+  {
+    "title": "Junkyard",
+    "sub": "Biome",
+    "href": "/biomes/junkyard"
+  },
+  {
+    "title": "Desert",
+    "sub": "Biome",
+    "href": "/biomes/desert"
+  },
+  {
+    "title": "Crypts",
+    "sub": "Biome",
+    "href": "/biomes/crypts"
+  },
+  {
+    "title": "Burn",
+    "sub": "Status",
+    "href": "/status"
+  },
+  {
+    "title": "Soak",
+    "sub": "Status",
+    "href": "/status"
+  },
+  {
+    "title": "Root",
+    "sub": "Status",
+    "href": "/status"
+  },
+  {
+    "title": "Curse",
+    "sub": "Status",
+    "href": "/status"
+  },
+  {
+    "title": "Stealth",
+    "sub": "Status",
+    "href": "/status"
+  },
+  {
+    "title": "Stone Armor",
+    "sub": "Status",
+    "href": "/status"
+  },
+  {
+    "title": "Marked",
+    "sub": "Status",
+    "href": "/status"
+  },
+  {
+    "title": "Foresee",
+    "sub": "Status",
+    "href": "/status"
+  },
+  {
+    "title": "Healed",
+    "sub": "Status",
+    "href": "/status"
+  },
+  {
+    "title": "Cleanse",
+    "sub": "Status",
+    "href": "/status"
+  },
+  {
+    "title": "Fire affinity (F)",
+    "sub": "Gene",
+    "href": "/genes"
+  },
+  {
+    "title": "Water affinity (W)",
+    "sub": "Gene",
+    "href": "/genes"
+  },
+  {
+    "title": "Earth affinity (E)",
+    "sub": "Gene",
+    "href": "/genes"
+  },
+  {
+    "title": "Dark affinity (D)",
+    "sub": "Gene",
+    "href": "/genes"
+  },
+  {
+    "title": "Long-haired (L)",
+    "sub": "Gene",
+    "href": "/genes"
+  },
+  {
+    "title": "Tabby pattern (T)",
+    "sub": "Gene",
+    "href": "/genes"
+  },
+  {
+    "title": "Mutant (M)",
+    "sub": "Gene",
+    "href": "/genes"
+  },
+  {
+    "title": "Battle-Scarred (B)",
+    "sub": "Gene",
+    "href": "/genes"
+  },
+  {
+    "title": "Swift (S)",
+    "sub": "Gene",
+    "href": "/genes"
+  },
+  {
+    "title": "Nine-Lives (N)",
+    "sub": "Gene",
+    "href": "/genes"
+  },
+  {
+    "title": "The Burn Stack",
+    "sub": "Strategy",
+    "href": "/strategies/burn-stack"
+  },
+  {
+    "title": "Shadow Flank",
+    "sub": "Strategy",
+    "href": "/strategies/shadow-flank"
+  },
+  {
+    "title": "The Wall",
+    "sub": "Strategy",
+    "href": "/strategies/rooted-tank"
+  },
+  {
+    "title": "Mark & Execute",
+    "sub": "Strategy",
+    "href": "/strategies/mark-and-execute"
+  },
+  {
+    "title": "Patch Beta Update 1.1",
+    "sub": "Patch",
+    "href": "/patches"
+  },
+  {
+    "title": "Patch Launch / Early Access baseline",
+    "sub": "Patch",
+    "href": "/patches"
+  },
+  {
+    "title": "Getting Started",
+    "sub": "Page",
+    "href": "/getting-started"
+  },
+  {
+    "title": "Genetics",
+    "sub": "Page",
+    "href": "/genetics"
+  },
+  {
+    "title": "Breeding",
+    "sub": "Page",
+    "href": "/breeding"
+  },
+  {
+    "title": "Combat",
+    "sub": "Page",
+    "href": "/combat"
+  },
+  {
+    "title": "About GameWikiHub Mewgenics Wiki",
+    "sub": "Site Info",
+    "href": "/about"
+  },
+  {
+    "title": "Privacy Policy",
+    "sub": "Site Info",
+    "href": "/privacy-policy"
+  },
+  {
+    "title": "Contact",
+    "sub": "Site Info",
+    "href": "/contact"
+  }
+];
+})(typeof window !== 'undefined' ? window : globalThis);
