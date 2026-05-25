@@ -233,12 +233,6 @@
         <li><a href="/strategies" data-r="/strategies">Strategies</a></li>
         <li><a href="/patches" data-r="/patches">Patch Notes</a></li>
       </ul>
-      <h3>Site Info</h3>
-      <ul>
-        <li><a href="/about" data-r="/about">About</a></li>
-        <li><a href="/privacy-policy" data-r="/privacy-policy">Privacy Policy</a></li>
-        <li><a href="/contact" data-r="/contact">Contact</a></li>
-      </ul>
     `;
     leftNav.querySelectorAll('a').forEach((a) => {
       const r = a.getAttribute('data-r');
