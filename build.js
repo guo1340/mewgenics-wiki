@@ -1,0 +1,236 @@
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = __dirname;
+const BASE_URL = 'https://mewgenics.gamewikihub.com';
+const APP = require.resolve('./js/app.js');
+
+function mkEl() {
+  return {
+    _html: '',
+    _text: '',
+    value: '',
+    dataset: {},
+    style: {},
+    attributes: {},
+    classList: { add() {}, remove() {}, toggle() {}, contains() { return false; } },
+    set innerHTML(v) { this._html = String(v); },
+    get innerHTML() { return this._html; },
+    set textContent(v) { this._text = String(v); },
+    get textContent() { return this._text; },
+    setAttribute(k, v) { this.attributes[k] = v; },
+    getAttribute(k) { return this.attributes[k] || null; },
+    addEventListener() {},
+    querySelector() { return mkEl(); },
+    querySelectorAll() { return []; },
+    appendChild() {},
+    remove() {},
+    closest() { return null; },
+    focus() {},
+    blur() {}
+  };
+}
+
+const els = {};
+['main', 'leftNav', 'rightNav', 'searchInput', 'searchResults', 'menuToggle'].forEach((id) => {
+  els[id] = mkEl();
+});
+
+function elById(id) {
+  if (!els[id]) els[id] = mkEl();
+  return els[id];
+}
+
+function querySelector(selector) {
+  if (typeof selector === 'string' && selector.startsWith('#')) {
+    const id = selector.slice(1).split(/\s|\.|\[/)[0];
+    return elById(id);
+  }
+  return mkEl();
+}
+
+let CURRENT = '/';
+global.document = {
+  getElementById: (id) => elById(id),
+  querySelector,
+  querySelectorAll: () => [],
+  createElement: () => mkEl(),
+  addEventListener() {},
+  get activeElement() { return mkEl(); }
+};
+global.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
+global.history = { pushState() {} };
+global.location = {
+  get pathname() { return CURRENT; },
+  origin: BASE_URL
+};
+global.window = { addEventListener() {}, scrollTo() {}, adsbygoogle: null };
+global.URL = URL;
+global.setTimeout = (fn) => fn();
+
+require('./js/data.js');
+global.window.WikiData = window.WikiData;
+const D = window.WikiData;
+
+function escText(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function escAttr(s) {
+  return escText(s).replace(/"/g, '&quot;');
+}
+
+function stripTags(s) {
+  return String(s || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function renderRoute(route) {
+  CURRENT = route;
+  delete require.cache[APP];
+  Object.keys(els).forEach((id) => {
+    els[id]._html = '';
+    els[id]._text = '';
+    els[id].value = '';
+  });
+  require('./js/app.js');
+  return {
+    main: injectDynamicFragments(els.main._html),
+    left: els.leftNav._html,
+    right: els.rightNav._html
+  };
+}
+
+function injectDynamicFragments(html) {
+  Object.entries(els).forEach(([id, el]) => {
+    if (['main', 'leftNav', 'rightNav', 'searchInput', 'searchResults', 'menuToggle'].includes(id)) return;
+    const content = el._html || escText(el._text || '');
+    if (!content) return;
+    const pattern = new RegExp(`(<([a-zA-Z0-9-]+)\\b[^>]*\\bid="${id}"[^>]*>)[\\s\\S]*?(<\\/\\2>)`, 'g');
+    html = html.replace(pattern, `$1${content}$3`);
+  });
+  return html;
+}
+
+function routeInfo(route) {
+  const clean = route.replace(/\/$/, '') || '/';
+  const lists = {
+    '/': ['Mewgenics Wiki', 'Unofficial Mewgenics wiki covering cats, genes, abilities, items, enemies, locations, biomes, breeding, and strategies.'],
+    '/getting-started': ['Getting Started - Mewgenics Wiki', stripTags(D.pages['getting-started']?.body)],
+    '/genetics': ['Genetics - Mewgenics Wiki', stripTags(D.pages.genetics?.body)],
+    '/breeding': ['Breeding - Mewgenics Wiki', stripTags(D.pages.breeding?.body)],
+    '/combat': ['Combat - Mewgenics Wiki', stripTags(D.pages.combat?.body)],
+    '/cats': ['Cats - Mewgenics Wiki', 'All known Mewgenics cats with stats, traits, genes, abilities, synergies, counters, and roles.'],
+    '/abilities': ['Abilities - Mewgenics Wiki', 'All Mewgenics abilities with AP cost, range, damage, effects, and cat usage.'],
+    '/items': ['Items - Mewgenics Wiki', 'Mewgenics item database with rarity, slot, effects, and build notes.'],
+    '/enemies': ['Enemies - Mewgenics Wiki', 'Bestiary of Mewgenics enemies, locations, weaknesses, and tactical notes.'],
+    '/locations': ['Locations - Mewgenics Wiki', 'Mewgenics locations, loot patterns, enemies, and route advice.'],
+    '/classes': ['Classes - Mewgenics Wiki', 'Class roles, strengths, weaknesses, and build notes.'],
+    '/mutations': ['Mutations - Mewgenics Wiki', 'Mutation index with body-part effects and breeding notes.'],
+    '/biomes': ['Biomes - Mewgenics Wiki', 'Biome hazards, route tiers, and team planning notes.'],
+    '/status': ['Status Effects - Mewgenics Wiki', 'Status effects, sources, duration, and tactical impact.'],
+    '/genes': ['Gene Index - Mewgenics Wiki', 'Dominant and recessive gene effects used in breeding decisions.'],
+    '/strategies': ['Strategies - Mewgenics Wiki', 'Community builds, team comps, and tactical route plans.'],
+    '/patches': ['Patch Notes - Mewgenics Wiki', 'Mewgenics patch notes and balance history.'],
+    '/about': ['About - Mewgenics Wiki', 'About this unofficial GameWikiHub Mewgenics wiki.'],
+    '/privacy-policy': ['Privacy Policy - Mewgenics Wiki', 'Privacy policy for GameWikiHub Mewgenics Wiki.'],
+    '/contact': ['Contact - Mewgenics Wiki', 'Contact information for corrections, removals, and wiki suggestions.']
+  };
+  if (lists[clean]) return lists[clean];
+
+  const [section, id] = clean.split('/').filter(Boolean);
+  const maps = {
+    cats: ['cats', 'name', 'lore'],
+    abilities: ['abilities', 'name', 'description'],
+    items: ['items', 'name', 'effect'],
+    enemies: ['enemies', 'name', 'description'],
+    locations: ['locations', 'name', 'description'],
+    classes: ['classes', 'name', 'description'],
+    mutations: ['mutations', 'name', 'effect'],
+    biomes: ['biomes', 'name', 'plan'],
+    strategies: ['strategies', 'title', 'summary']
+  };
+  const spec = maps[section];
+  if (spec) {
+    const item = (D[spec[0]] || []).find((x) => x.id === id);
+    if (item) return [`${item[spec[1]]} - Mewgenics Wiki`, item[spec[2]] || item[spec[1]]];
+  }
+  return ['Mewgenics Wiki', 'Unofficial Mewgenics wiki.'];
+}
+
+function headBlock(route) {
+  const [title, descriptionRaw] = routeInfo(route);
+  const description = String(descriptionRaw || '').slice(0, 160);
+  const canonical = BASE_URL + (route === '/' ? '/' : route);
+  return [
+    `<title>${escText(title)}</title>`,
+    `<meta name="description" content="${escAttr(description)}" />`,
+    `<link rel="canonical" href="${escAttr(canonical)}" />`,
+    `<meta property="og:site_name" content="Mewgenics Wiki" />`,
+    `<meta property="og:title" content="${escAttr(title)}" />`,
+    `<meta property="og:description" content="${escAttr(description)}" />`,
+    `<meta property="og:type" content="website" />`,
+    `<meta property="og:url" content="${escAttr(canonical)}" />`,
+    `<meta property="og:image" content="${BASE_URL}/assets/images/game/screenshots/library-hero.jpg" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:title" content="${escAttr(title)}" />`,
+    `<meta name="twitter:description" content="${escAttr(description)}" />`
+  ].join('\n    ');
+}
+
+function buildPage(template, route) {
+  const rendered = renderRoute(route);
+  let html = template;
+  html = html.replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/>\s*/g, '');
+  html = html.replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/>\s*/g, '');
+  html = html.replace(/<meta\s+property="og:[^"]+"\s+content="[^"]*"\s*\/>\s*/g, '');
+  html = html.replace(/<meta\s+name="twitter:[^"]+"\s+content="[^"]*"\s*\/>\s*/g, '');
+  html = html.replace(/<title>[\s\S]*?<\/title>/, headBlock(route));
+  html = html.replace(/<aside class="left" id="leftNav">[\s\S]*?<\/aside>/, '<aside class="left" id="leftNav">' + rendered.left + '</aside>');
+  html = html.replace(/<aside class="right" id="rightNav">[\s\S]*?<\/aside>/, '<aside class="right" id="rightNav">' + rendered.right + '</aside>');
+  html = html.replace(/<main id="main">[\s\S]*?<\/main>/, '<main id="main">' + rendered.main + '</main>');
+  return html;
+}
+
+function routes() {
+  return ['/', '/getting-started', '/genetics', '/breeding', '/combat', '/cats', '/abilities', '/items', '/enemies', '/locations', '/classes', '/mutations', '/biomes', '/status', '/genes', '/strategies', '/patches', '/about', '/privacy-policy', '/contact']
+    .concat(D.cats.map((x) => '/cats/' + x.id))
+    .concat(D.abilities.map((x) => '/abilities/' + x.id))
+    .concat(D.items.map((x) => '/items/' + x.id))
+    .concat(D.enemies.map((x) => '/enemies/' + x.id))
+    .concat(D.locations.map((x) => '/locations/' + x.id))
+    .concat((D.classes || []).map((x) => '/classes/' + x.id))
+    .concat((D.mutations || []).map((x) => '/mutations/' + x.id))
+    .concat((D.biomes || []).map((x) => '/biomes/' + x.id))
+    .concat((D.strategies || []).map((x) => '/strategies/' + x.id));
+}
+
+function outPath(route) {
+  return route === '/' ? path.join(ROOT, 'index.html') : path.join(ROOT, route.replace(/^\//, ''), 'index.html');
+}
+
+function writeSitemap(allRoutes) {
+  const today = new Date().toISOString().slice(0, 10);
+  const urls = allRoutes.map((route) => {
+    const depth = route.split('/').filter(Boolean).length;
+    const loc = BASE_URL + (route === '/' ? '/' : route);
+    const priority = route === '/' ? '1.0' : depth === 1 ? '0.8' : '0.7';
+    return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${route === '/' ? 'daily' : 'weekly'}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
+  }).join('\n');
+  fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`, 'utf8');
+}
+
+function run() {
+  const template = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const allRoutes = routes();
+  allRoutes.forEach((route) => {
+    const file = outPath(route);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, buildPage(template, route), 'utf8');
+  });
+  writeSitemap(allRoutes);
+  console.log('Static prerender complete: ' + allRoutes.length + ' HTML files generated.');
+}
+
+run();

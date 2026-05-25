@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Status Effects - Mewgenics Wiki</title>
+    <meta name="description" content="Status effects, sources, duration, and tactical impact." />
+    <link rel="canonical" href="https://mewgenics.gamewikihub.com/status" />
+    <meta property="og:site_name" content="Mewgenics Wiki" />
+    <meta property="og:title" content="Status Effects - Mewgenics Wiki" />
+    <meta property="og:description" content="Status effects, sources, duration, and tactical impact." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mewgenics.gamewikihub.com/status" />
+    <meta property="og:image" content="https://mewgenics.gamewikihub.com/assets/images/game/screenshots/library-hero.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Status Effects - Mewgenics Wiki" />
+    <meta name="twitter:description" content="Status effects, sources, duration, and tactical impact." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito+Sans:wght@500;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23f6e7b7'/%3E%3Cpath d='M22 44 29 21 43 37h14l14-16 7 23c10 22-6 39-28 39S12 66 22 44Z' fill='%23ef3956' stroke='%23170d0d' stroke-width='7'/%3E%3Ccircle cx='40' cy='52' r='5' fill='%23170d0d'/%3E%3Ccircle cx='61' cy='52' r='5' fill='%23170d0d'/%3E%3Cpath d='M47 65h9m-17 7c7 6 17 6 24 0' stroke='%23170d0d' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E"
+    />
+
+    <!-- ============================================
+     Google AdSense
+     To enable ads: replace ca-pub-XXXXXXXXXXXXXXXX
+     with your publisher ID, then uncomment.
+     ============================================ -->
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1319817671788428"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <header class="site">
+      <a class="logo" href="/">
+        <span class="logo-mark" aria-hidden="true">M</span>
+        <span>MEWGENICS<small>WIKI - unofficial</small></span>
+      </a>
+      <div class="search">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search cats, genes, items, abilities…"
+          autocomplete="off"
+        />
+        <div class="search-results" id="searchResults"></div>
+      </div>
+      <nav class="top">
+        <a href="/cats">Cats</a>
+        <a href="/classes">Classes</a>
+        <a href="/mutations">Mutations</a>
+        <a href="/abilities">Abilities</a>
+        <a href="/items">Items</a>
+        <a href="/enemies">Enemies</a>
+        <a href="/combat">Combat</a>
+        <a href="/biomes">Biomes</a>
+        <a href="/about">About</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        ☰
+      </button>
+    </header>
+
+    <div class="layout">
+      <aside class="left" id="leftNav">
+      <h3>Game Basics</h3>
+      <ul>
+        <li><a href="/" data-r="/">Overview</a></li>
+        <li><a href="/getting-started" data-r="/getting-started">Getting Started</a></li>
+      </ul>
+      <h3>Mechanics</h3>
+      <ul>
+        <li><a href="/cats" data-r="/cats">Cats</a></li>
+        <li><a href="/genetics" data-r="/genetics">Genetics</a></li>
+        <li><a href="/breeding" data-r="/breeding">Breeding</a></li>
+        <li><a href="/combat" data-r="/combat">Combat</a></li>
+        <li><a href="/classes" data-r="/classes">Classes</a></li>
+        <li><a href="/abilities" data-r="/abilities">Abilities</a></li>
+      </ul>
+      <h3>Database</h3>
+      <ul>
+        <li><a href="/items" data-r="/items">Items</a></li>
+        <li><a href="/enemies" data-r="/enemies">Enemies</a></li>
+        <li><a href="/locations" data-r="/locations">Locations</a></li>
+        <li><a href="/biomes" data-r="/biomes">Biomes</a></li>
+        <li><a href="/status" data-r="/status">Status Effects</a></li>
+        <li><a href="/mutations" data-r="/mutations">Mutations</a></li>
+        <li><a href="/genes" data-r="/genes">Gene Index</a></li>
+      </ul>
+      <h3>Community</h3>
+      <ul>
+        <li><a href="/strategies" data-r="/strategies">Strategies</a></li>
+        <li><a href="/patches" data-r="/patches">Patch Notes</a></li>
+      </ul>
+      <h3>Site Info</h3>
+      <ul>
+        <li><a href="/about" data-r="/about">About</a></li>
+        <li><a href="/privacy-policy" data-r="/privacy-policy">Privacy Policy</a></li>
+        <li><a href="/contact" data-r="/contact">Contact</a></li>
+      </ul>
+    </aside>
+      <main id="main">
+      
+      <div class="ad-slot ad-banner" role="complementary" aria-label="Advertisement">
+        <span class="ad-label">Advertisement</span>
+        <ins class="adsbygoogle"
+          style="display:block;width:100%;height:90px;"
+          data-ad-client="ca-pub-1319817671788428"
+          data-ad-slot="6141169453"
+          
+          data-full-width-responsive="true"></ins>
+      </div>
+    
+      <div class="page">
+        <h1>Status Effects</h1>
+        <div class="breadcrumb">Home / Status Effects</div>
+        <p>All status effects in combat. Sourced from abilities, items, and enemies.</p>
+        <table class="data">
+          <thead><tr>
+            <th>Effect</th><th>Type</th><th>Source</th><th class="num">Duration</th><th>What it does</th>
+          </tr></thead>
+          <tbody>
+            
+              <tr>
+                <td><strong>Burn</strong></td>
+                <td><span class="tag fire">fire</span></td>
+                <td>Fire abilities</td>
+                <td class="num">3 turns</td>
+                <td>2 damage per turn at end of turn.</td>
+              </tr>
+            
+              <tr>
+                <td><strong>Soak</strong></td>
+                <td><span class="tag water">water</span></td>
+                <td>Water abilities</td>
+                <td class="num">2 turns</td>
+                <td>Target takes +50% fire damage. Removes Burn on apply.</td>
+              </tr>
+            
+              <tr>
+                <td><strong>Root</strong></td>
+                <td><span class="tag earth">earth</span></td>
+                <td>Earth abilities</td>
+                <td class="num">1 turns</td>
+                <td>Target cannot move. Can still attack.</td>
+              </tr>
+            
+              <tr>
+                <td><strong>Curse</strong></td>
+                <td><span class="tag dark">dark</span></td>
+                <td>Dark abilities</td>
+                <td class="num">3 turns</td>
+                <td>Healing received -25%. Stacks up to 3x.</td>
+              </tr>
+            
+              <tr>
+                <td><strong>Stealth</strong></td>
+                <td><span class="tag dark">dark</span></td>
+                <td>Shadow Step</td>
+                <td class="num">1 turns</td>
+                <td>Cannot be targeted by single-target attacks.</td>
+              </tr>
+            
+              <tr>
+                <td><strong>Stone Armor</strong></td>
+                <td><span class="tag earth">earth</span></td>
+                <td>Stone Skin</td>
+                <td class="num">2 turns</td>
+                <td>+5 defense.</td>
+              </tr>
+            
+              <tr>
+                <td><strong>Marked</strong></td>
+                <td><span class="tag dark">dark</span></td>
+                <td>Death Mark</td>
+                <td class="num">1 turns</td>
+                <td>Next attack on this target deals double damage and ignores armor.</td>
+              </tr>
+            
+              <tr>
+                <td><strong>Foresee</strong></td>
+                <td><span class="tag dark">dark</span></td>
+                <td>Foresee</td>
+                <td class="num">∞</td>
+                <td>Once per fight, undo a missed attack.</td>
+              </tr>
+            
+              <tr>
+                <td><strong>Healed</strong></td>
+                <td><span class="tag water">water</span></td>
+                <td>Heal Lick</td>
+                <td class="num">Instant</td>
+                <td>+10 HP. Cleanses Burn.</td>
+              </tr>
+            
+              <tr>
+                <td><strong>Cleanse</strong></td>
+                <td><span class="tag light">light</span></td>
+                <td>Bless</td>
+                <td class="num">Instant</td>
+                <td>Removes one negative status effect.</td>
+              </tr>
+            
+          </tbody>
+        </table>
+      </div>
+      
+      <div class="ad-slot ad-in-article" role="complementary" aria-label="Advertisement">
+        <span class="ad-label">Advertisement</span>
+        <ins class="adsbygoogle"
+          style="display:block;"
+          data-ad-client="ca-pub-1319817671788428"
+          data-ad-slot="6141169453"
+          data-ad-format="auto"
+          data-full-width-responsive="true"></ins>
+      </div>
+    
+    </main>
+      <aside class="right" id="rightNav">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="/cats">All cats</a></li>
+        <li><a href="/classes">Classes</a></li>
+        <li><a href="/abilities">All abilities</a></li>
+        <li><a href="/mutations">Mutations</a></li>
+        <li><a href="/items">All items</a></li>
+        <li><a href="/enemies">Bestiary</a></li>
+        <li><a href="/strategies">Strategies</a></li>
+      </ul>
+      
+      <h3>Did you know?</h3>
+      <p class="qd">Breeding power comes from stat inheritance, skill inheritance, mutations, and disorder control — not just one lucky cat.</p>
+      <h3>Contribute</h3>
+      <p class="qd">Found wrong info? Edit <code>js/data.js</code> in the GitHub repo and open a PR.</p>
+      
+      <div class="ad-slot ad-rectangle" role="complementary" aria-label="Advertisement">
+        <span class="ad-label">Advertisement</span>
+        <ins class="adsbygoogle"
+          style="display:block;"
+          data-ad-client="ca-pub-1319817671788428"
+          data-ad-slot="6141169453"
+          data-ad-format="auto"
+          data-full-width-responsive="true"></ins>
+      </div>
+    
+    </aside>
+    </div>
+
+    <footer class="site">
+      <nav class="footer-links" aria-label="Site information">
+        <a href="/about">About</a>
+        <a href="/privacy-policy">Privacy Policy</a>
+        <a href="/contact">Contact</a>
+        <a href="https://www.mewgenics.info/" rel="noopener">Official Site</a>
+        <a href="https://mewgenics.wiki.gg/" rel="noopener">Official Wiki</a>
+        <a href="https://store.steampowered.com/app/686060/Mewgenics/" rel="noopener">Steam</a>
+      </nav>
+      <p>
+        Unofficial fan wiki - Mewgenics is © its respective developers -
+        GameWikiHub - &copy; 2026. All rights reserved.
+      </p>
+    </footer>
+
+    <script defer src="/js/data.js"></script>
+    <script defer src="/js/app.js"></script>
+  </body>
+</html>

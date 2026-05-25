@@ -23,6 +23,98 @@
   const link = (href, text, attrs = '') => `<a href="${esc(href)}" ${attrs}>${esc(text)}</a>`;
   const titleCase = (s) => String(s || '').replace(/[-_]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 
+  const IMG = {
+    hero: '/assets/images/game/screenshots/library-hero.jpg',
+    screenshots: [
+      '/assets/images/game/screenshots/gameplay-116.jpg',
+      '/assets/images/game/screenshots/gameplay-118.jpg',
+      '/assets/images/game/screenshots/gameplay-130.jpg'
+    ],
+    classes: {
+      fighter: '/assets/images/game/classes/fighter.png',
+      tank: '/assets/images/game/classes/tank.png',
+      mage: '/assets/images/game/classes/mage.png',
+      hunter: '/assets/images/game/classes/hunter.png',
+      druid: '/assets/images/game/classes/druid.png',
+      thief: '/assets/images/game/classes/thief.png'
+    },
+    abilities: {
+      fireball: '/assets/images/game/abilities/bbq.svg',
+      singe: '/assets/images/game/abilities/bbq.svg',
+      'heal-lick': '/assets/images/game/abilities/blessed.svg',
+      soak: '/assets/images/game/abilities/air-burst.svg',
+      'stone-skin': '/assets/images/game/abilities/bark-skin.svg',
+      thump: '/assets/images/game/abilities/bark-skin.svg',
+      'shadow-step': '/assets/images/game/abilities/blink.svg',
+      'curse-claw': '/assets/images/game/abilities/blink.svg',
+      'lucky-strike': '/assets/images/game/abilities/blessed.svg',
+      gust: '/assets/images/game/abilities/air-burst.svg',
+      bless: '/assets/images/game/abilities/blessed.svg',
+      'root-bind': '/assets/images/game/abilities/bark-skin.svg',
+      foresee: '/assets/images/game/abilities/blink.svg',
+      'death-mark': '/assets/images/game/abilities/blink.svg',
+      'tail-whip': '/assets/images/game/abilities/air-burst.svg'
+    },
+    items: {
+      'spiked-collar': '/assets/images/game/items/snakeskin-hat.svg',
+      'lucky-bell': '/assets/images/game/items/snack.svg',
+      'tuna-treat': '/assets/images/game/items/snack.svg',
+      catnip: '/assets/images/game/items/snack.svg',
+      'cursed-idol': '/assets/images/game/items/alien-blaster.svg',
+      'mossy-cloak': '/assets/images/game/items/snakeskin-hat.svg',
+      'silver-whisker': '/assets/images/game/items/rifle.svg',
+      'ember-charm': '/assets/images/game/items/air-horn.svg',
+      'tide-charm': '/assets/images/game/items/air-horn.svg',
+      'gravekeeper-mask': '/assets/images/game/items/snakeskin-hat.svg',
+      'feather-bow': '/assets/images/game/items/rifle.svg',
+      'iron-collar': '/assets/images/game/items/snakeskin-hat.svg',
+      'salmon-supreme': '/assets/images/game/items/snack.svg',
+      'phoenix-feather': '/assets/images/game/items/air-horn.svg',
+      'whisker-of-the-empress': '/assets/images/game/items/alien-blaster.svg'
+    },
+    enemies: {
+      rat: '/assets/images/game/enemies/boomer.png',
+      'cursed-crow': '/assets/images/game/enemies/angelic-cat.png',
+      'fire-imp': '/assets/images/game/enemies/boomer.png',
+      'tree-husk': '/assets/images/game/enemies/amoeba.png',
+      'ghost-cat': '/assets/images/game/enemies/angelic-cat.png',
+      'sand-wyrm': '/assets/images/game/enemies/amoeba.png',
+      'moss-pup': '/assets/images/game/enemies/amoeba.png',
+      'crypt-king': '/assets/images/game/enemies/angelic-cat.png'
+    },
+    biomes: {
+      alley: '/assets/images/game/biomes/alley.png',
+      sewer: '/assets/images/game/biomes/alley.png',
+      graveyard: '/assets/images/game/screenshots/gameplay-118.jpg',
+      caves: '/assets/images/game/biomes/caves.png',
+      junkyard: '/assets/images/game/biomes/junkyard.png',
+      desert: '/assets/images/game/screenshots/gameplay-130.jpg',
+      crypts: '/assets/images/game/screenshots/gameplay-118.jpg'
+    },
+    locations: {
+      backyard: '/assets/images/game/screenshots/gameplay-116.jpg',
+      'old-forest': '/assets/images/game/biomes/alley.png',
+      'sunken-crypt': '/assets/images/game/screenshots/gameplay-118.jpg',
+      'ember-wastes': '/assets/images/game/screenshots/gameplay-130.jpg',
+      garden: '/assets/images/game/biomes/alley.png'
+    }
+  };
+
+  function attachGameImages() {
+    const classCycle = Object.values(IMG.classes);
+    D.cats.forEach((c, i) => { c.image = c.image || classCycle[i % classCycle.length]; });
+    (D.classes || []).forEach((c) => { c.image = c.image || IMG.classes[c.id]; });
+    D.abilities.forEach((a, i) => { a.image = a.image || IMG.abilities[a.id] || IMG.screenshots[i % IMG.screenshots.length]; });
+    D.items.forEach((i) => { i.image = i.image || IMG.items[i.id] || '/assets/images/game/items/snack.svg'; });
+    D.enemies.forEach((e) => { e.image = e.image || IMG.enemies[e.id] || '/assets/images/game/enemies/amoeba.png'; });
+    D.locations.forEach((l) => { l.image = l.image || IMG.locations[l.id] || IMG.screenshots[0]; });
+    (D.biomes || []).forEach((b) => { b.image = b.image || IMG.biomes[b.id] || IMG.screenshots[0]; });
+  }
+
+  attachGameImages();
+
+  const media = (image, alt, cls = 'card-media') => image ? `<img class="${cls}" src="${esc(image)}" alt="${esc(alt || '')}" loading="lazy">` : '';
+
   /* -------------------- icons & sprites --------------------
      Inline SVG icons. Cats use the cat sprite, tinted by type.
      Each entity supports an optional `image` field that wins
@@ -87,7 +179,7 @@
     const isBanner = f === 'banner';
 
     return `
-      <aside class="ad-slot ad-${esc(f)}" aria-label="Advertisement">
+      <div class="ad-slot ad-${esc(f)}" role="complementary" aria-label="Advertisement">
         <span class="ad-label">Advertisement</span>
         <ins class="adsbygoogle"
           style="display:block;${isBanner ? 'width:100%;height:90px;' : ''}"
@@ -95,7 +187,7 @@
           data-ad-slot="6141169453"
           ${isBanner ? '' : 'data-ad-format="auto"'}
           data-full-width-responsive="true"></ins>
-      </aside>
+      </div>
     `;
   }
 
@@ -147,7 +239,6 @@
         <li><a href="/privacy-policy" data-r="/privacy-policy">Privacy Policy</a></li>
         <li><a href="/contact" data-r="/contact">Contact</a></li>
       </ul>
-      ${adSlot('half-page')}
     `;
     leftNav.querySelectorAll('a').forEach((a) => {
       const r = a.getAttribute('data-r');
@@ -272,16 +363,20 @@
     main.innerHTML = `
       ${adSlot('banner')}
       <div class="hero">
-        <h1>Welcome to the Mewgenics Wiki</h1>
-        <p>Your unofficial community guide to the turn-based tactics + cat-breeding roguelite. Browse mechanics, hunt down rare genes, and plan your next litter of murder-cats.</p>
-        <div class="meta">
-          <span><strong>Genre:</strong> Tactics / Roguelite</span>
-          <span><strong>Players:</strong> 1</span>
-          <span><strong>Last patch:</strong> ${esc(D.patches[0].version)} · ${esc(D.patches[0].date)}</span>
+        <div class="hero-copy">
+          <p class="eyebrow">Unofficial cat-breeding battle files</p>
+          <h1>Mewgenics Wiki</h1>
+          <p>Your community guide to turn-based scraps, bloodline planning, mutations, disorders, loot, and every bad decision a cat can inherit.</p>
+          <div class="meta">
+            <span><strong>Genre:</strong> Tactics / Roguelite</span>
+            <span><strong>Players:</strong> 1</span>
+            <span><strong>Last patch:</strong> ${esc(D.patches[0].version)} - ${esc(D.patches[0].date)}</span>
+          </div>
         </div>
+        <img src="${IMG.hero}" alt="Official Mewgenics game art" loading="eager" />
       </div>
 
-      <h3>Jump in</h3>
+      <h3 class="section-kicker">Jump in</h3>
       <div class="cards">
         <a class="card" href="/getting-started"><div class="icon">${SVG.paw}</div><h4>Getting Started</h4><p>Your first run, in plain English.</p></a>
         <a class="card" href="/cats"><div class="icon">${SVG.cat}</div><h4>Cats Database</h4><p>${D.cats.length} entries with stats and abilities.</p></a>
@@ -297,7 +392,24 @@
         <a class="card" href="/strategies"><div class="icon">${SVG.book}</div><h4>Strategies</h4><p>Builds &amp; comp ideas.</p></a>
       </div>
 
-      ${adSlot('in-article')}
+      <div class="page">
+        <h2>Run Planner</h2>
+        <div class="breadcrumb">Fast routes through the parts of the game players check most.</div>
+        <div class="cards">
+          <a class="card" href="/breeding"><h4>Bloodline checklist</h4><p>Track dominant genes, recessive traits, mutation risk, disorders, and which parents should be retired before a bad litter snowballs.</p></a>
+          <a class="card" href="/combat"><h4>Battle fundamentals</h4><p>Plan AP use, movement lanes, status chains, and target priority before fights start eating your strongest cats.</p></a>
+          <a class="card" href="/biomes"><h4>Biome scouting</h4><p>Compare route hazards, loot pressure, enemy types, and which team shapes handle each biome cleanly.</p></a>
+          <a class="card" href="/genes"><h4>Gene reference</h4><p>Use the gene table when deciding whether a promising kitten is a keeper, a breeder, or a short-lived tactical experiment.</p></a>
+        </div>
+        <h3>Recommended first reads</h3>
+        <div class="chip-list">
+          <a class="chip" href="/getting-started">Getting Started</a>
+          <a class="chip" href="/cats/sir-whiskers">Sir Whiskers</a>
+          <a class="chip" href="/abilities/soak">Soak</a>
+          <a class="chip" href="/items/spiked-collar">Spiked Collar</a>
+          <a class="chip" href="/strategies/burn-stack">Burn Stack</a>
+        </div>
+      </div>
 
       <div class="page">
         <h2>Featured</h2>
@@ -310,6 +422,24 @@
           <ul>${D.patches[0].changes.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
         </div>
         <p><a href="/patches">View full patch history →</a></p>
+      </div>
+
+      ${adSlot('in-article')}
+
+      <div class="page">
+        <h2>Database Snapshot</h2>
+        <div class="breadcrumb">Current local content generated into static route folders.</div>
+        <table class="data">
+          <thead><tr><th>Section</th><th class="num">Entries</th><th>Use it for</th></tr></thead>
+          <tbody>
+            <tr><td><a href="/cats">Cats</a></td><td class="num">${D.cats.length}</td><td>Stats, traits, roles, synergies, counters, and inherited genes.</td></tr>
+            <tr><td><a href="/abilities">Abilities</a></td><td class="num">${D.abilities.length}</td><td>AP costs, range, damage, status effects, and which cats use them.</td></tr>
+            <tr><td><a href="/items">Items</a></td><td class="num">${D.items.length}</td><td>Gear slots, rarity, build notes, and where items matter.</td></tr>
+            <tr><td><a href="/enemies">Bestiary</a></td><td class="num">${D.enemies.length}</td><td>Threat ratings, locations, weaknesses, and encounter planning.</td></tr>
+            <tr><td><a href="/mutations">Mutations</a></td><td class="num">${(D.mutations || []).length}</td><td>Body-part effects, breeding notes, and tactical tradeoffs.</td></tr>
+            <tr><td><a href="/biomes">Biomes</a></td><td class="num">${(D.biomes || []).length}</td><td>Route hazards, tier planning, and team composition advice.</td></tr>
+          </tbody>
+        </table>
       </div>
     `;
   }
@@ -908,6 +1038,7 @@
         <div class="cards">
           ${D.locations.map(l => `
             <a class="card" href="/locations/${esc(l.id)}">
+              ${media(l.image, l.name)}
               <h4>${esc(l.name)} ${tag(l.tier, l.tier === 'high' ? 'epic' : (l.tier === 'mid' ? 'rare' : (l.tier === 'low' ? 'uncommon' : 'common')))}</h4>
               <p>${esc(l.description.slice(0, 100))}…</p>
             </a>
@@ -926,6 +1057,7 @@
       <div class="page">
         <div class="breadcrumb"><a href="/locations">Locations</a> / ${esc(l.name)}</div>
         <h1>${esc(l.name)} ${tag(l.tier)}</h1>
+        ${media(l.image, l.name, 'article-media')}
         <p>${esc(l.description)}</p>
         <div class="callout tip"><strong>Tip:</strong> ${esc(l.tips)}</div>
         <h3>Enemies</h3>
@@ -959,6 +1091,7 @@
         <div class="cards">
           ${(D.classes || []).map(c => `
             <a class="card" href="/classes/${esc(c.id)}">
+              ${media(c.image, c.name)}
               <h4>${esc(c.name)} ${tag(c.difficulty)}</h4>
               <p><strong>${esc(c.role)}</strong></p>
               <p>${esc(c.summary)}</p>
@@ -977,14 +1110,26 @@
       ${adSlot('banner')}
       <div class="page">
         <div class="breadcrumb"><a href="/classes">Classes</a> / ${esc(c.name)}</div>
-        <h1>${esc(c.name)} ${tag(c.difficulty)}</h1>
-        <p><strong>Role:</strong> ${esc(c.role)}</p>
-        <p>${esc(c.summary)}</p>
-        <h3>Core stats</h3>
-        <div class="chip-list">${(c.coreStats || []).map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div>
-        <h3>Build notes</h3>
-        <ul>${(c.tips || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-        <div class="callout tip">Use this page as a planning reference, then confirm exact skill names and numbers against your current patch.</div>
+        <div class="detail-grid">
+          <div>
+            <h1>${esc(c.name)} ${tag(c.difficulty)}</h1>
+            <p><strong>Role:</strong> ${esc(c.role)}</p>
+            <p>${esc(c.summary)}</p>
+            <h3>Core stats</h3>
+            <div class="chip-list">${(c.coreStats || []).map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div>
+            <h3>Build notes</h3>
+            <ul>${(c.tips || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+            <div class="callout tip">Use this page as a planning reference, then confirm exact skill names and numbers against your current patch.</div>
+          </div>
+          <div class="infobox">
+            ${spriteLarge('cat', c.id, c.image, c.name)}
+            <h4>${esc(c.name)}</h4>
+            <dl>
+              <dt>Role</dt><dd>${esc(c.role)}</dd>
+              <dt>Difficulty</dt><dd>${tag(c.difficulty)}</dd>
+            </dl>
+          </div>
+        </div>
       </div>
       ${adSlot('in-article')}
     `;
@@ -1040,6 +1185,7 @@
         <div class="cards">
           ${(D.biomes || []).map(b => `
             <a class="card" href="/biomes/${esc(b.id)}">
+              ${media(b.image, b.name)}
               <h4>${esc(b.name)} ${tag(b.tier)}</h4>
               <p>${esc(b.plan)}</p>
             </a>`).join('')}
@@ -1057,6 +1203,7 @@
       <div class="page">
         <div class="breadcrumb"><a href="/biomes">Biomes</a> / ${esc(b.name)}</div>
         <h1>${esc(b.name)} ${tag(b.tier)}</h1>
+        ${media(b.image, b.name, 'article-media')}
         <p>${esc(b.plan)}</p>
         <h3>Common hazards</h3>
         <ul>${(b.hazards || []).map(h => `<li>${esc(h)}</li>`).join('')}</ul>
