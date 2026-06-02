@@ -400,6 +400,68 @@ main {
   margin-bottom: 24px;
 }
 
+.lede {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--text);
+  max-width: 78ch;
+}
+
+.guide-page h2 {
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.guide-body p {
+  max-width: 82ch;
+}
+
+.guide-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 22px;
+}
+
+.guide-meta span,
+.guide-priority,
+.guide-date {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--bg-3);
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.guide-card {
+  min-height: 190px;
+}
+
+.guide-card h4 {
+  margin-top: 12px;
+  font-size: 18px;
+}
+
+.guide-date {
+  margin-top: 14px;
+  color: var(--muted);
+}
+
 .page h1,
 .page h2 {
   margin: 0 0 4px;

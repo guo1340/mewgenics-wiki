@@ -8,6 +8,7 @@
     require('./data/items.js');
     require('./data/enemies.js');
     require('./data/locations.js');
+    require('./data/guides.js');
     require('./data/strategies.js');
     require('./data/classes.js');
     require('./data/mutations.js');

@@ -208,6 +208,8 @@
       <ul>
         <li><a href="/" data-r="/">Overview</a></li>
         <li><a href="/getting-started" data-r="/getting-started">Getting Started</a></li>
+        <li><a href="/guides" data-r="/guides">Guides</a></li>
+        <li><a href="/guides/beginner-guide" data-r="/guides/beginner-guide">Beginner Guide</a></li>
       </ul>
       <h3>Mechanics</h3>
       <ul>
@@ -271,6 +273,7 @@
         <li><a href="/items">All items</a></li>
         <li><a href="/enemies">Bestiary</a></li>
         <li><a href="/strategies">Strategies</a></li>
+        <li><a href="/guides">Guides</a></li>
       </ul>
       ${extra}
       <h3>Did you know?</h3>
@@ -322,6 +325,7 @@
     else if (route === '/breeding') renderStaticPage('breeding');
     else if (route === '/combat') renderStaticPage('combat');
     else if (route === '/classes') renderClassesList();
+    else if (route === '/guides') renderGuidesList();
     else if (route === '/mutations') renderMutationsList();
     else if (route === '/biomes') renderBiomesList();
     else if (route === '/cats') renderCatsList();
@@ -336,6 +340,7 @@
     else if (route === '/about') renderInfoPage('about');
     else if (route === '/privacy-policy') renderInfoPage('privacy-policy');
     else if (route === '/contact') renderInfoPage('contact');
+    else if (route.startsWith('/guides/')) renderGuideDetail(route.slice(8));
     else if (route.startsWith('/cats/')) renderCatDetail(route.slice(6));
     else if (route.startsWith('/abilities/')) renderAbilityDetail(route.slice(11));
     else if (route.startsWith('/items/')) renderItemDetail(route.slice(7));
@@ -368,6 +373,44 @@
           </div>
         </div>
         <img src="${IMG.hero}" alt="Official Mewgenics game art" loading="eager" />
+      </div>
+
+      <h3 class="section-kicker">Featured Guides</h3>
+      <div class="cards featured-guides">
+        <a class="card" href="/guides/beginner-guide"><div class="icon">${SVG.book}</div><h4>Beginner Guide</h4><p>What to do in the first hours, which mistakes matter, and when to protect a bloodline instead of forcing a run.</p></a>
+        <a class="card" href="/guides/genetics-guide"><div class="icon">${SVG.dna}</div><h4>Genetics Guide</h4><p>Inheritance priorities, breeding goals, and how to think about clean long-term lines.</p></a>
+        <a class="card" href="/guides/mutations-guide"><div class="icon">${SVG.sparkle}</div><h4>Mutation Guide</h4><p>Which mutations are worth building around, which ones need caution, and how to avoid polluting a line.</p></a>
+        <a class="card" href="/guides/team-building"><div class="icon">${SVG.swords}</div><h4>Team Building Guide</h4><p>Balanced teams, carries, support cats, tanks, and when to specialize.</p></a>
+      </div>
+
+      <div class="page">
+        <h2>New Player Resources</h2>
+        <div class="cards">
+          <a class="card" href="/guides/beginner-guide"><h4>Start here first</h4><p>A practical first-hours plan for avoiding the most expensive beginner mistakes.</p></a>
+          <a class="card" href="/combat"><h4>Combat basics</h4><p>Learn target priority, movement, status control, and why action economy wins fights.</p></a>
+          <a class="card" href="/breeding"><h4>Breeding basics</h4><p>Understand why strong parents and clean goals matter more than random pairing.</p></a>
+          <a class="card" href="/classes"><h4>Pick simple classes</h4><p>Fighter, Tank, Hunter, and Mage-style roles are easier first than fragile combo teams.</p></a>
+        </div>
+      </div>
+
+      <div class="page">
+        <h2>Popular Pages</h2>
+        <div class="chip-list">
+          <a class="chip" href="/guides/beginner-guide">Beginner Priorities</a>
+          <a class="chip" href="/guides/team-building">Best Early Team Structure</a>
+          <a class="chip" href="/guides/mutations-guide">Most Useful Mutations</a>
+          <a class="chip" href="/guides/genetics-guide">Genetics Priorities</a>
+          <a class="chip" href="/strategies">Community Strategies</a>
+        </div>
+      </div>
+
+      <div class="page">
+        <h2>Community Favorites</h2>
+        <div class="cards">
+          <a class="card" href="/strategies/burn-stack"><h4>Burn Stack</h4><p>Simple, explosive, and easy to understand once you learn how Soak amplifies fire pressure.</p></a>
+          <a class="card" href="/strategies/rooted-tank"><h4>Rooted Tank</h4><p>A slower but forgiving team shape for players who prefer control and survival.</p></a>
+          <a class="card" href="/strategies/mark-and-execute"><h4>Mark and Execute</h4><p>A burst plan built around timing, Luck scaling, and deleting priority threats.</p></a>
+        </div>
       </div>
 
       <h3 class="section-kicker">Jump in</h3>
@@ -464,6 +507,57 @@
         <div class="breadcrumb">Home / ${esc(p.title)}</div>
         ${p.body}
       </div>
+      ${adSlot('in-article')}
+    `;
+  }
+
+  /* ============================================================
+     GUIDES
+     ============================================================ */
+  function renderGuidesList() {
+    const guides = D.guides || [];
+    main.innerHTML = `
+      ${adSlot('banner')}
+      <div class="page guide-page">
+        <h1>Mewgenics Strategy Guides</h1>
+        <div class="breadcrumb">Home / Guides</div>
+        <p class="lede">These are the high-value strategy pages: beginner planning, genetics, mutations, team building, and decision-making topics that help players decide what to actually do.</p>
+        <div class="guide-grid">
+          ${guides.map(g => `
+            <a class="card guide-card" href="/guides/${esc(g.id)}">
+              <span class="guide-priority">${esc(g.priority || g.category || 'Guide')}</span>
+              <h4>${esc(g.title)}</h4>
+              <p>${esc(g.summary)}</p>
+              <span class="guide-date">Updated ${esc(g.updated || '')}</span>
+            </a>
+          `).join('')}
+        </div>
+      </div>
+      ${adSlot('in-article')}
+    `;
+  }
+
+  function renderGuideDetail(id) {
+    const guide = (D.guides || []).find(g => g.id === id);
+    if (!guide) return render404(id);
+    const related = (guide.related || []).map(r => `
+      <a class="chip" href="${esc(r.href)}">${esc(r.title)}</a>
+    `).join('');
+    main.innerHTML = `
+      ${adSlot('banner')}
+      <article class="page guide-page">
+        <div class="breadcrumb"><a href="/">Home</a> / <a href="/guides">Guides</a> / ${esc(guide.title)}</div>
+        <p class="eyebrow">${esc(guide.category || 'Guide')}</p>
+        <h1>${esc(guide.title)}</h1>
+        <p class="lede">${esc(guide.summary)}</p>
+        <div class="guide-meta">
+          <span>${esc(guide.priority || 'Strategy')}</span>
+          <span>Updated ${esc(guide.updated || '2026-06-02')}</span>
+        </div>
+        <div class="guide-body">${guide.body}</div>
+        <h2>Related Articles</h2>
+        <div class="chip-list">${related}</div>
+      </article>
       ${adSlot('in-article')}
     `;
   }
@@ -1407,7 +1501,15 @@
      SEARCH (across all entities)
      ============================================================ */
   function buildSearchIndex() {
-    if (Array.isArray(D.searchIndex)) return D.searchIndex;
+    if (Array.isArray(D.searchIndex)) {
+      const index = D.searchIndex.slice();
+      (D.guides || []).forEach(g => {
+        if (!index.some(it => it.href === '/guides/' + g.id)) {
+          index.push({ title: g.title, sub: 'Guide', href: '/guides/' + g.id });
+        }
+      });
+      return index;
+    }
     const index = [];
     (D.cats || []).forEach(c       => index.push({ title: c.name, sub: 'Cat',      href: '/cats/' + c.id }));
     (D.abilities || []).forEach(a  => index.push({ title: a.name, sub: 'Ability',  href: '/abilities/' + a.id }));
@@ -1420,6 +1522,7 @@
     (D.statuses || []).forEach(s   => index.push({ title: s.name, sub: 'Status',   href: '/status' }));
     (D.genes || []).forEach(g      => index.push({ title: g.name, sub: 'Gene',     href: '/genes' }));
     (D.strategies || []).forEach(s => index.push({ title: s.title, sub: 'Strategy', href: '/strategies/' + s.id }));
+    (D.guides || []).forEach(g => index.push({ title: g.title, sub: 'Guide', href: '/guides/' + g.id }));
     (D.patches || []).forEach(p    => index.push({ title: 'Patch ' + p.version, sub: 'Patch', href: '/patches' }));
     Object.entries(D.pages || {}).forEach(([k, v]) => index.push({ title: v.title, sub: 'Page', href: '/' + k }));
     index.push({ title: 'About GameWikiHub Mewgenics Wiki', sub: 'Site Info', href: '/about' });

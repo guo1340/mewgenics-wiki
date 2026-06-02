@@ -132,6 +132,7 @@ function routeInfo(route) {
     '/status': ['Status Effects - Mewgenics Wiki', 'Status effects, sources, duration, and tactical impact.'],
     '/genes': ['Gene Index - Mewgenics Wiki', 'Dominant and recessive gene effects used in breeding decisions.'],
     '/strategies': ['Strategies - Mewgenics Wiki', 'Community builds, team comps, and tactical route plans.'],
+    '/guides': ['Mewgenics Strategy Guides - Mewgenics Wiki', 'Player-focused Mewgenics guides for beginners, genetics, mutations, team building, rankings, and common mistakes.'],
     '/patches': ['Patch Notes - Mewgenics Wiki', 'Mewgenics patch notes and balance history.'],
     '/about': ['About - Mewgenics Wiki', 'About this unofficial GameWikiHub Mewgenics wiki.'],
     '/privacy-policy': ['Privacy Policy - Mewgenics Wiki', 'Privacy policy for GameWikiHub Mewgenics Wiki.'],
@@ -151,6 +152,10 @@ function routeInfo(route) {
     biomes: ['biomes', 'name', 'plan'],
     strategies: ['strategies', 'title', 'summary']
   };
+  if (section === 'guides') {
+    const guide = (D.guides || []).find((x) => x.id === id);
+    if (guide) return [`${guide.title} - Mewgenics Wiki`, guide.summary || guide.title];
+  }
   const spec = maps[section];
   if (spec) {
     const item = (D[spec[0]] || []).find((x) => x.id === id);
@@ -203,7 +208,9 @@ function routes() {
     .concat((D.classes || []).map((x) => '/classes/' + x.id))
     .concat((D.mutations || []).map((x) => '/mutations/' + x.id))
     .concat((D.biomes || []).map((x) => '/biomes/' + x.id))
-    .concat((D.strategies || []).map((x) => '/strategies/' + x.id));
+    .concat((D.strategies || []).map((x) => '/strategies/' + x.id))
+    .concat(['/guides'])
+    .concat((D.guides || []).map((x) => '/guides/' + x.id));
 }
 
 function outPath(route) {
