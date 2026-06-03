@@ -1,0 +1,100 @@
+(function(root) {
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  function activeClass(route, target) {
+    if (route === target) return ' class="active"';
+    if (target !== '/' && route.indexOf(target + '/') === 0) return ' class="active"';
+    return '';
+  }
+
+  function navLink(route, href, label) {
+    return '<li><a href="' + esc(href) + '" data-r="' + esc(href) + '"' + activeClass(route, href) + '>' + esc(label) + '</a></li>';
+  }
+
+  function renderLeftNav(activeRoute) {
+    const route = activeRoute || '/';
+    return [
+      '<h3>Game Basics</h3>',
+      '<ul>',
+        navLink(route, '/', 'Overview'),
+        navLink(route, '/getting-started', 'Getting Started'),
+        navLink(route, '/guides', 'Guides'),
+        navLink(route, '/guides/beginner-guide', 'Beginner Guide'),
+      '</ul>',
+      '<h3>Mechanics</h3>',
+      '<ul>',
+        navLink(route, '/cats', 'Cats'),
+        navLink(route, '/genetics', 'Genetics'),
+        navLink(route, '/breeding', 'Breeding'),
+        navLink(route, '/combat', 'Combat'),
+        navLink(route, '/classes', 'Classes'),
+        navLink(route, '/abilities', 'Abilities'),
+      '</ul>',
+      '<h3>Database</h3>',
+      '<ul>',
+        navLink(route, '/items', 'Items'),
+        navLink(route, '/enemies', 'Enemies'),
+        navLink(route, '/locations', 'Locations'),
+        navLink(route, '/biomes', 'Biomes'),
+        navLink(route, '/status', 'Status Effects'),
+        navLink(route, '/mutations', 'Mutations'),
+        navLink(route, '/genes', 'Gene Index'),
+      '</ul>',
+      '<h3>Community</h3>',
+      '<ul>',
+        navLink(route, '/strategies', 'Strategies'),
+        navLink(route, '/patches', 'Patch Notes'),
+      '</ul>'
+    ].join('');
+  }
+
+  function renderRightNav(route, adHtml) {
+    let extra = '';
+    if (route.indexOf('/cats/') === 0) {
+      extra = '<h3>This Cat</h3><ul>' +
+        '<li><a href="/cats">Back to Cats</a></li>' +
+        '<li><a href="/genetics">How genes work</a></li>' +
+        '<li><a href="/breeding">Breeding rules</a></li>' +
+      '</ul>';
+    } else if (route.indexOf('/abilities') === 0) {
+      extra = '<h3>Related</h3><ul>' +
+        '<li><a href="/combat">Combat overview</a></li>' +
+        '<li><a href="/status">Status effects</a></li>' +
+      '</ul>';
+    } else if (route.indexOf('/items') === 0) {
+      extra = '<h3>Related</h3><ul>' +
+        '<li><a href="/locations">Where loot drops</a></li>' +
+        '<li><a href="/strategies">Build guides</a></li>' +
+      '</ul>';
+    }
+
+    return [
+      '<h3>Quick Links</h3>',
+      '<ul>',
+        '<li><a href="/cats">All cats</a></li>',
+        '<li><a href="/classes">Classes</a></li>',
+        '<li><a href="/abilities">All abilities</a></li>',
+        '<li><a href="/mutations">Mutations</a></li>',
+        '<li><a href="/items">All items</a></li>',
+        '<li><a href="/enemies">Bestiary</a></li>',
+        '<li><a href="/strategies">Strategies</a></li>',
+        '<li><a href="/guides">Guides</a></li>',
+      '</ul>',
+      extra,
+      '<h3>Did you know?</h3>',
+      '<p class="qd">Breeding power comes from stat inheritance, skill inheritance, mutations, and disorder control, not just one lucky cat.</p>',
+      '<h3>Contribute</h3>',
+      '<p class="qd">Found wrong info? Edit <code>js/data/*.js</code> in the GitHub repo and open a PR.</p>',
+      adHtml || ''
+    ].join('');
+  }
+
+  root.MewgenicsSidebar = {
+    renderLeftNav: renderLeftNav,
+    renderRightNav: renderRightNav
+  };
+})(typeof window !== 'undefined' ? window : globalThis);

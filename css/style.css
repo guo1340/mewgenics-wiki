@@ -1947,6 +1947,15 @@ nav.top a {
   color: #d8cfb3;
 }
 
+nav.top a.network-link {
+  color: #c7b97f;
+}
+
+nav.top a.network-link::before {
+  content: "Hub ";
+  color: #8f3a33;
+}
+
 nav.top a:hover,
 button:hover,
 .card:hover,

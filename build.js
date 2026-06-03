@@ -34,7 +34,7 @@ function mkEl() {
 }
 
 const els = {};
-['main', 'leftNav', 'rightNav', 'searchInput', 'searchResults', 'menuToggle'].forEach((id) => {
+['siteHeader', 'main', 'leftNav', 'rightNav', 'siteFooter', 'searchInput', 'searchResults', 'menuToggle'].forEach((id) => {
   els[id] = mkEl();
 });
 
@@ -70,6 +70,10 @@ global.window = { addEventListener() {}, scrollTo() {}, adsbygoogle: null };
 global.URL = URL;
 global.setTimeout = (fn) => fn();
 
+require('./js/partials/header.js');
+require('./js/partials/sidebar.js');
+require('./js/partials/footer.js');
+require('./js/layout.js');
 require('./js/data.js');
 global.window.WikiData = window.WikiData;
 const D = window.WikiData;
@@ -96,15 +100,17 @@ function renderRoute(route) {
   });
   require('./js/app.js');
   return {
+    header: els.siteHeader._html,
     main: injectDynamicFragments(els.main._html),
     left: els.leftNav._html,
-    right: els.rightNav._html
+    right: els.rightNav._html,
+    footer: els.siteFooter._html
   };
 }
 
 function injectDynamicFragments(html) {
   Object.entries(els).forEach(([id, el]) => {
-    if (['main', 'leftNav', 'rightNav', 'searchInput', 'searchResults', 'menuToggle'].includes(id)) return;
+    if (['siteHeader', 'main', 'leftNav', 'rightNav', 'siteFooter', 'searchInput', 'searchResults', 'menuToggle'].includes(id)) return;
     const content = el._html || escText(el._text || '');
     if (!content) return;
     const pattern = new RegExp(`(<([a-zA-Z0-9-]+)\\b[^>]*\\bid="${id}"[^>]*>)[\\s\\S]*?(<\\/\\2>)`, 'g');
@@ -192,9 +198,11 @@ function buildPage(template, route) {
   html = html.replace(/<meta\s+property="og:[^"]+"\s+content="[^"]*"\s*\/>\s*/g, '');
   html = html.replace(/<meta\s+name="twitter:[^"]+"\s+content="[^"]*"\s*\/>\s*/g, '');
   html = html.replace(/<title>[\s\S]*?<\/title>/, headBlock(route));
+  html = html.replace(/<header class="site"(?: id="siteHeader")?>[\s\S]*?<\/header>/, '<header class="site" id="siteHeader">' + rendered.header + '</header>');
   html = html.replace(/<aside class="left" id="leftNav">[\s\S]*?<\/aside>/, '<aside class="left" id="leftNav">' + rendered.left + '</aside>');
   html = html.replace(/<aside class="right" id="rightNav">[\s\S]*?<\/aside>/, '<aside class="right" id="rightNav">' + rendered.right + '</aside>');
   html = html.replace(/<main id="main">[\s\S]*?<\/main>/, '<main id="main">' + rendered.main + '</main>');
+  html = html.replace(/<footer class="site"(?: id="siteFooter")?>[\s\S]*?<\/footer>/, '<footer class="site" id="siteFooter">' + rendered.footer + '</footer>');
   return html;
 }
 

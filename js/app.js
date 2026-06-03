@@ -6,6 +6,12 @@
 
 (function () {
   const D = window.WikiData;
+  const Layout = window.MewgenicsLayout;
+  if (!Layout) throw new Error('Mewgenics layout partials failed to load.');
+  const siteHeader = document.getElementById('siteHeader');
+  const siteFooter = document.getElementById('siteFooter');
+  if (siteHeader) siteHeader.innerHTML = Layout.renderHeader();
+  if (siteFooter) siteFooter.innerHTML = Layout.renderFooter();
   const main = document.getElementById('main');
   const leftNav = document.getElementById('leftNav');
   const rightNav = document.getElementById('rightNav');
@@ -203,85 +209,12 @@
 
   /* -------------------- left nav -------------------- */
   function renderLeftNav(activeRoute) {
-    leftNav.innerHTML = `
-      <h3>Game Basics</h3>
-      <ul>
-        <li><a href="/" data-r="/">Overview</a></li>
-        <li><a href="/getting-started" data-r="/getting-started">Getting Started</a></li>
-        <li><a href="/guides" data-r="/guides">Guides</a></li>
-        <li><a href="/guides/beginner-guide" data-r="/guides/beginner-guide">Beginner Guide</a></li>
-      </ul>
-      <h3>Mechanics</h3>
-      <ul>
-        <li><a href="/cats" data-r="/cats">Cats</a></li>
-        <li><a href="/genetics" data-r="/genetics">Genetics</a></li>
-        <li><a href="/breeding" data-r="/breeding">Breeding</a></li>
-        <li><a href="/combat" data-r="/combat">Combat</a></li>
-        <li><a href="/classes" data-r="/classes">Classes</a></li>
-        <li><a href="/abilities" data-r="/abilities">Abilities</a></li>
-      </ul>
-      <h3>Database</h3>
-      <ul>
-        <li><a href="/items" data-r="/items">Items</a></li>
-        <li><a href="/enemies" data-r="/enemies">Enemies</a></li>
-        <li><a href="/locations" data-r="/locations">Locations</a></li>
-        <li><a href="/biomes" data-r="/biomes">Biomes</a></li>
-        <li><a href="/status" data-r="/status">Status Effects</a></li>
-        <li><a href="/mutations" data-r="/mutations">Mutations</a></li>
-        <li><a href="/genes" data-r="/genes">Gene Index</a></li>
-      </ul>
-      <h3>Community</h3>
-      <ul>
-        <li><a href="/strategies" data-r="/strategies">Strategies</a></li>
-        <li><a href="/patches" data-r="/patches">Patch Notes</a></li>
-      </ul>
-    `;
-    leftNav.querySelectorAll('a').forEach((a) => {
-      const r = a.getAttribute('data-r');
-      if (activeRoute === r || (activeRoute.startsWith(r + '/') && r !== '/')) a.classList.add('active');
-      if (r === '/' && activeRoute === '/') a.classList.add('active');
-    });
+    leftNav.innerHTML = Layout.renderLeftNav(activeRoute);
   }
 
   /* -------------------- right nav -------------------- */
   function renderRightNav(route) {
-    let extra = '';
-    if (route.startsWith('/cats/')) {
-      extra = `<h3>This Cat</h3><ul>
-        <li><a href="/cats">Back to Cats</a></li>
-        <li><a href="/genetics">How genes work</a></li>
-        <li><a href="/breeding">Breeding rules</a></li>
-      </ul>`;
-    } else if (route.startsWith('/abilities')) {
-      extra = `<h3>Related</h3><ul>
-        <li><a href="/combat">Combat overview</a></li>
-        <li><a href="/status">Status effects</a></li>
-      </ul>`;
-    } else if (route.startsWith('/items')) {
-      extra = `<h3>Related</h3><ul>
-        <li><a href="/locations">Where loot drops</a></li>
-        <li><a href="/strategies">Build guides</a></li>
-      </ul>`;
-    }
-    rightNav.innerHTML = `
-      <h3>Quick Links</h3>
-      <ul>
-        <li><a href="/cats">All cats</a></li>
-        <li><a href="/classes">Classes</a></li>
-        <li><a href="/abilities">All abilities</a></li>
-        <li><a href="/mutations">Mutations</a></li>
-        <li><a href="/items">All items</a></li>
-        <li><a href="/enemies">Bestiary</a></li>
-        <li><a href="/strategies">Strategies</a></li>
-        <li><a href="/guides">Guides</a></li>
-      </ul>
-      ${extra}
-      <h3>Did you know?</h3>
-      <p class="qd">Breeding power comes from stat inheritance, skill inheritance, mutations, and disorder control — not just one lucky cat.</p>
-      <h3>Contribute</h3>
-      <p class="qd">Found wrong info? Edit <code>js/data/*.js</code> in the GitHub repo and open a PR.</p>
-      ${adSlot('rectangle')}
-    `;
+    rightNav.innerHTML = Layout.renderRightNav(route, adSlot('rectangle'));
   }
 
   /* ============================================================
