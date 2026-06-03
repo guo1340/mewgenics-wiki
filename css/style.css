@@ -2111,3 +2111,51 @@ footer.site {
 .sprite-lg img {
   padding: 12px;
 }
+
+/* Guide-page guardrails added after the cornerstone guide update. */
+.guide-grid {
+  align-items: stretch;
+}
+
+.guide-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 210px;
+}
+
+.guide-card h4,
+.guide-card p {
+  margin: 0;
+}
+
+.guide-card .guide-date {
+  margin-top: auto;
+}
+
+.guide-body {
+  color: #171510;
+}
+
+.guide-body h2 {
+  margin-top: 28px;
+}
+
+.guide-body p {
+  color: #171510;
+  font-size: 16px;
+}
+
+@media (max-width: 720px) {
+  .guide-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-card {
+    min-height: 0;
+  }
+
+  .guide-body p {
+    font-size: 15px;
+  }
+}

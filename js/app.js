@@ -555,7 +555,7 @@
           <span>Updated ${esc(guide.updated || '2026-06-02')}</span>
         </div>
         <div class="guide-body">${guide.body}</div>
-        <h2>Related Articles</h2>
+        <h2>More Guide Links</h2>
         <div class="chip-list">${related}</div>
       </article>
       ${adSlot('in-article')}
