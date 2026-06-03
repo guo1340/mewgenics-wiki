@@ -19,6 +19,22 @@
   const searchResults = document.getElementById('searchResults');
   const menuToggle = document.getElementById('menuToggle');
 
+  function showContentBuffer() {
+    if (!document.body || !main) return;
+    document.body.classList.add('site-loading');
+    main.setAttribute('aria-busy', 'true');
+  }
+
+  function releaseContentBuffer() {
+    if (!document.body || !main) return;
+    const done = () => {
+      document.body.classList.remove('site-loading');
+      main.removeAttribute('aria-busy');
+    };
+    const raf = window.requestAnimationFrame || ((fn) => setTimeout(fn, 0));
+    raf(() => raf(done));
+  }
+
   /* -------------------- helpers -------------------- */
   const $ = (s, p = document) => p.querySelector(s);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
@@ -248,6 +264,7 @@
   }
 
   function navigate() {
+    showContentBuffer();
     const route = parseRoute();
     renderLeftNav(route);
     renderRightNav(route);
@@ -286,6 +303,7 @@
     else render404(route);
 
     setTimeout(loadAds, 100);
+    releaseContentBuffer();
   }
 
   /* ============================================================
@@ -1516,6 +1534,7 @@
   }
 
   function hydrateStaticPage() {
+    showContentBuffer();
     const route = parseRoute();
     renderLeftNav(route);
     renderRightNav(route);
@@ -1525,6 +1544,7 @@
     else if (route === '/items') renderItemsList();
 
     setTimeout(loadAds, 100);
+    releaseContentBuffer();
   }
 
   document.addEventListener('click', (e) => {
