@@ -101,8 +101,7 @@
     "slot": "neck",
     "rarity": "rare",
     "effects": [
-      "+20% water damage",
-      "Immune to Soak"
+      "+20% water damage"
     ],
     "description": "Pearly. Pearly to the touch. Pearly to a fault.",
     "drop": "Lake Quests"

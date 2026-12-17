@@ -4,18 +4,18 @@
     <meta charset="UTF-8" />
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mewgenics Genetics Guide - Mewgenics Wiki</title>
-    <meta name="description" content="A practical genetics guide for inheritance priorities, breeding goals, clean bloodlines, risky traits, and when optimization is actually worth the effort." />
+    <title>Mewgenics Genetics Guide and Breeding Log - Mewgenics Wiki</title>
+    <meta name="description" content="Compare each kitten’s starting stat with both parents. See how often a value matched in your own sample, with separate counts for each pair and group." />
     <link rel="canonical" href="https://mewgenics.gamewikihub.com/guides/genetics-guide/" />
     <meta property="og:site_name" content="Mewgenics Wiki" />
-    <meta property="og:title" content="Mewgenics Genetics Guide - Mewgenics Wiki" />
-    <meta property="og:description" content="A practical genetics guide for inheritance priorities, breeding goals, clean bloodlines, risky traits, and when optimization is actually worth the effort." />
+    <meta property="og:title" content="Mewgenics Genetics Guide and Breeding Log - Mewgenics Wiki" />
+    <meta property="og:description" content="Compare each kitten’s starting stat with both parents. See how often a value matched in your own sample, with separate counts for each pair and group." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://mewgenics.gamewikihub.com/guides/genetics-guide/" />
     <meta property="og:image" content="https://mewgenics.gamewikihub.com/assets/images/game/screenshots/library-hero.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Mewgenics Genetics Guide - Mewgenics Wiki" />
-    <meta name="twitter:description" content="A practical genetics guide for inheritance priorities, breeding goals, clean bloodlines, risky traits, and when optimization is actually worth the effort." />
+    <meta name="twitter:title" content="Mewgenics Genetics Guide and Breeding Log - Mewgenics Wiki" />
+    <meta name="twitter:description" content="Compare each kitten’s starting stat with both parents. See how often a value matched in your own sample, with separate counts for each pair and group." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -34,11 +34,8 @@
       </style>
     </noscript>
 
-    <script
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1319817671788428"
-      crossorigin="anonymous"
-    ></script>
+
+    <link rel="stylesheet" href="/css/breeding-log.css" />
   </head>
   <body class="site-loading">
     <header class="site" id="siteHeader"><a class="logo" href="/"><span class="logo-mark" aria-hidden="true">M</span><span>MEWGENICS<small>WIKI - unofficial</small></span></a><div class="search"><input type="text" id="searchInput" placeholder="Search cats, genes, items, abilities..." autocomplete="off" /><div class="search-results" id="searchResults"></div></div><nav class="top" aria-label="Primary navigation"><a href="/cats/">Cats</a><a href="/classes/">Classes</a><a href="/mutations/">Mutations</a><a href="/abilities/">Abilities</a><a href="/items/">Items</a><a href="/enemies/">Enemies</a><a href="/combat/">Combat</a><a href="/biomes/">Biomes</a><a href="https://gamewikihub.com/" class="network-link" target="_blank" rel="noopener noreferrer">GameWikiHub</a><a href="/about/">About</a></nav><button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">Menu</button></header>
@@ -47,74 +44,69 @@
       <aside class="left" id="leftNav"><h3>Game Basics</h3><ul><li><a href="/" data-r="/">Overview</a></li><li><a href="/getting-started/" data-r="/getting-started">Getting Started</a></li><li><a href="/guides/" data-r="/guides" class="active">Guides</a></li><li><a href="/guides/beginner-guide/" data-r="/guides/beginner-guide">Beginner Guide</a></li></ul><h3>Mechanics</h3><ul><li><a href="/cats/" data-r="/cats">Cats</a></li><li><a href="/genetics/" data-r="/genetics">Genetics</a></li><li><a href="/breeding/" data-r="/breeding">Breeding</a></li><li><a href="/combat/" data-r="/combat">Combat</a></li><li><a href="/classes/" data-r="/classes">Classes</a></li><li><a href="/abilities/" data-r="/abilities">Abilities</a></li></ul><h3>Database</h3><ul><li><a href="/items/" data-r="/items">Items</a></li><li><a href="/enemies/" data-r="/enemies">Enemies</a></li><li><a href="/locations/" data-r="/locations">Locations</a></li><li><a href="/biomes/" data-r="/biomes">Biomes</a></li><li><a href="/status/" data-r="/status">Status Effects</a></li><li><a href="/mutations/" data-r="/mutations">Mutations</a></li><li><a href="/genes/" data-r="/genes">Gene Index</a></li></ul><h3>Community</h3><ul><li><a href="/strategies/" data-r="/strategies">Strategies</a></li><li><a href="/patches/" data-r="/patches">Patch Notes</a></li></ul></aside>
       <main id="main">
 
-      <div class="ad-slot ad-banner" role="complementary" aria-label="Advertisements">
-        <span class="ad-label">Advertisements</span>
-        <ins class="adsbygoogle"
-          style="display:block;width:100%;height:90px;"
-          data-ad-client="ca-pub-1319817671788428"
-          data-ad-slot="6141169453"
-
-          data-full-width-responsive="true"></ins>
-      </div>
-
       <article class="page guide-page">
-        <div class="breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Mewgenics Genetics Guide</div>
-        <p class="eyebrow">Cornerstone Guide</p>
-        <h1>Mewgenics Genetics Guide</h1>
-        <p class="lede">A practical genetics guide for inheritance priorities, breeding goals, clean bloodlines, risky traits, and when optimization is actually worth the effort.</p>
+        <div class="breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Mewgenics Genetics Guide and Breeding Log</div>
+        <p class="eyebrow">Breeding</p>
+        <h1>Mewgenics Genetics Guide and Breeding Log</h1>
+        <p class="lede">Compare each kitten’s starting stat with both parents. See how often a value matched in your own sample, with separate counts for each pair and group.</p>
         <div class="guide-meta">
-          <span>Cornerstone</span>
-          <span>Updated 2026-06-02</span>
+          <span>Local tool</span>
+          <span>Updated 2026-12-17</span>
         </div>
-        <div class="guide-body">
-        <h2>Overview</h2><p>Genetics is the part of Mewgenics that turns a decent run into a long-term plan. You are not only asking whether a cat is strong today. You are asking whether that cat should shape the next three generations. Stats, skills, passives, mutations, disorders, and body traits all matter because they can influence what your future roster looks like.</p><p>The most useful way to think about genetics is roster gardening. You preserve strong lines, prune bad traits, and decide when a risky branch is worth isolating for later testing. You do not need perfect formulas to improve. You need purpose.</p>
-        <h2>Why It Matters</h2><p>A player who ignores genetics has to keep rediscovering strength through random cats. A player who understands genetics can create a house where useful cats appear more often and bad outcomes are easier to contain. That difference matters more as fights become harsher and the cost of losing good cats increases.</p><p>Genetics also changes combat decisions. Sometimes the strongest cat should stay home. Sometimes a mediocre fighter is perfect for scouting because the bloodline value is low. That judgment is what separates planned progression from chaos.</p>
-        <h2>Practical Uses</h2><p>Start by identifying what you are trying to inherit. A combat carry might need class-relevant stats and a specific active skill. A support line might care more about utility and survival. A mutation project may accept lower stats if the body trait is rare enough to test.</p><p>Use separate buckets: clean main line, risky mutation line, disposable exploration stock, and retired breeders. This keeps inbreeding and mutation experiments from contaminating the cats you rely on for consistent progression.</p><p>A good early workflow is to review cats after every run and give each one a job label. Mark one or two as protected breeders, one or two as field fighters, and any strange mutation carriers as experiments. This prevents the house from becoming a pile of interesting but directionless cats. It also makes losses easier to understand: if a field fighter dies, that is painful; if your only clean parent dies, that is a planning failure.</p><p>When judging a kitten, look at the whole package before getting excited. A useful inherited ability matters more when the stats support the class that wants to cast it. A rare mutation matters more when the drawback does not fight the role. Clean but boring cats are often better parents than spectacular cats carrying several problems.</p>
-        <h2>Strengths</h2><p>Good genetics planning makes the game feel less random. You still deal with rolls, but your decisions improve the quality of those rolls. Passing down a useful skill or preserving a clean stat line can create kittens that are easier to build around than random recruits.</p><p>The system also rewards patience. A cat that seems unremarkable in combat can be valuable if it carries the right inheritance package. Genetics gives non-combat cats a real strategic purpose.</p>
-        <h2>Weaknesses</h2><p>The main weakness is over-optimization. Beginners can stall because they are waiting for perfect parents instead of playing the game. A good-enough breeding plan that produces usable fighters is better than a perfect theoretical line that never leaves the house.</p><p>Another weakness is tunnel vision. If you focus only on one stat or one mutation, you may miss disorders, poor role fit, fragile survivability, or a skill package that does not support the intended team.</p><p>There is also a real opportunity cost. Every breeding slot and every protected cat competes with active progression. If your house is full of projects that never become field-ready, you are not building power; you are storing maybes. Keep enough fighters moving through content so your breeding choices are informed by actual combat pressure.</p>
-        <h2>Community Opinions</h2><p>Community advice tends to respect genetics as the heart of long-term power, but players disagree about how early to optimize. The balanced approach is to track good parents immediately while delaying strict min-maxing until you understand combat demands.</p><p>Players also debate inbreeding. It can concentrate desired traits, but it can magnify problems. Treat it as a controlled tool, not a default button.</p>
-        <h2>Common Mistakes</h2><p>The biggest mistake is breeding two cats because both are good in combat without asking what the kitten is supposed to inherit. Another is keeping every kitten with one exciting feature, even if the rest of the package is poor.</p><p>Players also forget to protect their best parents. A valuable breeder does not need to prove itself in every fight. Sometimes its job is to stay alive and make the future roster better.</p><p>A subtler mistake is merging every promising experiment into the main line too soon. If a mutation or disorder has not proven itself, keep it separate. You can always merge a good project later, but cleaning a bad trait out of several generations is much more annoying.</p>
-        <h2>Recommendations</h2><p>Write down or mentally tag what each breeding pair is for: stats, skill inheritance, mutation isolation, or disposable fighters. If you cannot name the purpose, delay the pairing.</p><p>Keep your cleanest line boring and reliable. Put risky mutations and questionable traits in a separate project line. Merge them back only when the upside clearly outweighs the inherited baggage.</p><p>For a first serious bloodline, aim for consistency rather than perfection. Preserve one reliable combat role, one support or control package, and one clean parent line. Once those are stable, start chasing more ambitious inheritance goals.</p>
-        <h2>Related Articles</h2><p>Pair this with the <a href="/breeding/">Breeding</a> page, <a href="/genes/">Gene Index</a>, <a href="/guides/mutations-guide/">Mutation Guide</a>, <a href="/guides/team-building/">Team Building Guide</a>, <a href="/guides/beginner-guide/">Beginner Guide</a>, and <a href="/classes/">Classes</a>.</p>
-      </div>
+        <div class="guide-body"><p>Write down starting stats for both parents and the kitten. A parent’s later stat gains can make a match look different. Use a new group when room Stimulation or your game version changes.</p>
+<section id="breeding-tool" hidden aria-labelledby="breeding-heading">
+<h2 id="breeding-heading">Record one kitten</h2>
+<p id="breeding-storage"></p>
+<form id="breeding-form" autocomplete="off">
+<fieldset>
+<legend>Observation</legend>
+<div class="breeding-line">
+<label>Group<input name="group" required maxlength="48" placeholder="e.g. Save 1, Stimulation 20"></label>
+<label>Starting stat<select name="stat"><option>Strength</option><option>Dexterity</option><option>Constitution</option><option>Intelligence</option><option>Charisma</option><option>Speed</option><option>Luck</option></select></label>
+</div>
+<div class="breeding-line">
+<label>First parent<input name="parentA" required maxlength="48" placeholder="e.g. Ash"></label>
+<label>Parent A value<input name="a" type="text" inputmode="numeric" required placeholder="4"></label>
+</div>
+<div class="breeding-line">
+<label>Second parent<input name="parentB" required maxlength="48" placeholder="e.g. Bean"></label>
+<label>Parent B value<input name="b" type="text" inputmode="numeric" required placeholder="7"></label>
+</div>
+<div class="breeding-line">
+<label>Kitten label<input name="kitten" required maxlength="48" placeholder="e.g. Kitten 01"></label>
+<label>Kitten value<input name="c" type="text" inputmode="numeric" required placeholder="7"></label>
+</div>
+<p>Use distinct cat labels up to 48 characters and whole values from 0 to 99. These are log limits. Enter one value per kitten, stat and group. Leave out unknown values.</p>
+<button type="submit">Add observation</button>
+</fieldset>
+</form>
+<p id="breeding-message" role="status" aria-live="polite"></p>
+<h3>Observed matches</h3>
+<div id="breeding-summary"></div>
+<details open><summary>Observations</summary><ol id="breeding-rows"></ol></details>
+<div class="breeding-actions"><button id="breeding-backup" type="button">Download JSON</button><button id="breeding-clear" type="button">Clear log</button></div>
+<p>Download saves a copy for your records. This tool has no import or cloud sync. Use game labels only. Anyone using this browser profile could see the log.</p>
+</section>
+<noscript><p>The interactive log needs JavaScript. Use the example below to keep a tally on paper.</p></noscript>
+<h2>What counts as a match?</h2>
+<p>Suppose Ash starts with Strength 4 and Bean with Strength 7. You record four kittens with starting values of 7, 4, 7 and 7. Your sample is four kittens. Three matched the higher value and one matched the lower. This tells you what happened in this group. It cannot predict the next kitten.</p>
+<p>If both parents have 5 and the kitten has 5, record one <strong>Equal parents</strong> match. There is no way to distinguish between the parents from that value alone. <strong>Neither</strong> means the entered value differs from both parents. Recheck the stat, labels and whether a modifier changed the number you read.</p>
+<h2>Compare groups fairly</h2>
+<p>Label every kitten consistently, even when it misses your target. If you only log the kittens you keep, your results describe the keepers. Use the same parent labels and values within a group. Swapping the order of the two parents preserves the count. Capitalization in labels does not matter.</p>
+<p>Track one stat at a time. Two stats on the same kitten produce two observations in separate summaries. Avoid adding those sample sizes together. A stat match cannot establish which parent passed on a mutation or ability.</p>
+<h2>Sources and scope</h2>
+<p>These examples use hypothetical values and the desktop 1.1 breeding system. The player-maintained Mewgenics Wiki documents <a href="https://mewgenics.wiki.gg/wiki/Stats">starting stats and Stimulation</a>, the <a href="https://mewgenics.wiki.gg/wiki/Breeding">kitten birth process</a> and <a href="https://mewgenics.wiki.gg/wiki/Version_History">versions and beta branches</a>. Check your own version before comparing saves.</p>
+<p><a href="/contact/">Report a correction</a> with your game version.</p></div>
         <h2>More Guide Links</h2>
         <div class="chip-list">
-      <a class="chip" href="/guides/beginner-guide/">Beginner Guide</a>
+      <a class="chip" href="/guides/">Guides</a>
 
-      <a class="chip" href="/breeding/">Breeding</a>
-
-      <a class="chip" href="/genes/">Gene Index</a>
-
-      <a class="chip" href="/guides/mutations-guide/">Mutation Guide</a>
-
-      <a class="chip" href="/guides/team-building/">Team Building Guide</a>
-
-      <a class="chip" href="/classes/">Classes</a>
+      <a class="chip" href="/cats/">Cat examples</a>
     </div>
       </article>
 
-      <div class="ad-slot ad-in-article" role="complementary" aria-label="Advertisements">
-        <span class="ad-label">Advertisements</span>
-        <ins class="adsbygoogle"
-          style="display:block;"
-          data-ad-client="ca-pub-1319817671788428"
-          data-ad-slot="6141169453"
-          data-ad-format="auto"
-          data-full-width-responsive="true"></ins>
-      </div>
-
     </main>
-      <aside class="right" id="rightNav"><h3>Quick Links</h3><ul><li><a href="/cats/">All cats</a></li><li><a href="/classes/">Classes</a></li><li><a href="/abilities/">All abilities</a></li><li><a href="/mutations/">Mutations</a></li><li><a href="/items/">All items</a></li><li><a href="/enemies/">Bestiary</a></li><li><a href="/strategies/">Strategies</a></li><li><a href="/guides/">Guides</a></li></ul><h3>Did you know?</h3><p class="qd">Breeding power comes from stat inheritance, skill inheritance, mutations, and disorder control, not just one lucky cat.</p><h3>Contribute</h3><p class="qd">Found wrong info? Edit <code>js/data/*.js</code> in the GitHub repo and open a PR.</p>
-      <div class="ad-slot ad-rectangle" role="complementary" aria-label="Advertisements">
-        <span class="ad-label">Advertisements</span>
-        <ins class="adsbygoogle"
-          style="display:block;"
-          data-ad-client="ca-pub-1319817671788428"
-          data-ad-slot="6141169453"
-          data-ad-format="auto"
-          data-full-width-responsive="true"></ins>
-      </div>
-    </aside>
+      <aside class="right" id="rightNav"><h3>Breeding log</h3><ul><li><a href="/guides/">Guides</a></li><li><a href="/cats/">Cat examples</a></li><li><a href="/contact/">Report a mistake</a></li></ul><h3>Recording tip</h3><p class="qd">Give each kitten a unique label so you can check the count later.</p></aside>
     </div>
 
     <footer class="site" id="siteFooter"><nav class="footer-links" aria-label="Site information"><a href="/about/">About</a><a href="/privacy-policy/">Privacy Policy</a><a href="/contact/">Contact</a><a href="https://www.mewgenics.info/" target="_blank" rel="noopener noreferrer">Fan Site</a><a href="https://mewgenics.wiki.gg/" target="_blank" rel="noopener noreferrer">Community Wiki</a><a href="https://store.steampowered.com/app/686060/Mewgenics/" target="_blank" rel="noopener noreferrer">Steam</a></nav><p>Unofficial fan wiki - Mewgenics is (c) its respective developers - GameWikiHub - &copy; 2026. All rights reserved.</p></footer>
@@ -126,5 +118,6 @@
     <script defer src="/js/partials/footer.js"></script>
     <script defer src="/js/layout.js"></script>
     <script defer src="/js/app.js"></script>
+    <script defer src="/js/breeding-log.js"></script>
   </body>
 </html>

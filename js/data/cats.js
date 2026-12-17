@@ -379,7 +379,7 @@
       "heal-lick"
     ],
     "lore": "Tracks tiny wet pawprints everywhere. Surprisingly stealthy despite this.",
-    "role": "Utility caster. Sets up Soak for fire-type allies."
+    "role": "Unverified profile. Check the spells on your own cat before planning a combo."
   },
   {
     "id": "oracle",

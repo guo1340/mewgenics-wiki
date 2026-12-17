@@ -56,7 +56,7 @@
       "Ember",
       "Ember Charm (rare)"
     ],
-    "tactics": "Do not bring it below 5 HP next to your team. Soak it first.",
+    "tactics": "This entry is unverified. Check the enemy tooltip before moving in close.",
     "locations": [
       "ember-wastes"
     ]

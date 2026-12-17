@@ -4,18 +4,18 @@
     <meta charset="UTF-8" />
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Status Effects - Mewgenics Wiki</title>
-    <meta name="description" content="Status effects, sources, duration, and tactical impact." />
+    <title>Status effects and timing - Mewgenics Wiki</title>
+    <meta name="description" content="Compare Burn, Poison and Bleed at 3 HP. Look up trigger timing, stack changes, movement restrictions and defensive effects." />
     <link rel="canonical" href="https://mewgenics.gamewikihub.com/status/" />
     <meta property="og:site_name" content="Mewgenics Wiki" />
-    <meta property="og:title" content="Status Effects - Mewgenics Wiki" />
-    <meta property="og:description" content="Status effects, sources, duration, and tactical impact." />
+    <meta property="og:title" content="Status effects and timing - Mewgenics Wiki" />
+    <meta property="og:description" content="Compare Burn, Poison and Bleed at 3 HP. Look up trigger timing, stack changes, movement restrictions and defensive effects." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://mewgenics.gamewikihub.com/status/" />
     <meta property="og:image" content="https://mewgenics.gamewikihub.com/assets/images/game/screenshots/library-hero.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Status Effects - Mewgenics Wiki" />
-    <meta name="twitter:description" content="Status effects, sources, duration, and tactical impact." />
+    <meta name="twitter:title" content="Status effects and timing - Mewgenics Wiki" />
+    <meta name="twitter:description" content="Compare Burn, Poison and Bleed at 3 HP. Look up trigger timing, stack changes, movement restrictions and defensive effects." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -57,99 +57,64 @@
           data-full-width-responsive="true"></ins>
       </div>
 
-      <div class="page">
-        <h1>Status Effects</h1>
-        <div class="breadcrumb">Home / Status Effects</div>
-        <p>All status effects in combat. Sourced from abilities, items, and enemies.</p>
-        <table class="data">
-          <thead><tr>
-            <th>Effect</th><th>Type</th><th>Source</th><th class="num">Duration</th><th>What it does</th>
-          </tr></thead>
-          <tbody>
+      <article class="page guide-page">
+        <div class="breadcrumb"><a href="/">Home</a> / Status effects</div>
+        <h1>When do status effects trigger?</h1>
+        <p class="lede">Burn and Poison hit when the affected unit starts its turn. Bleed usually waits for the end of the round. Check the next trigger before deciding who needs help.</p>
+        <div class="guide-body">
+          <h2>Three cats at 3 HP</h2>
+          <p>Imagine three cats, each with 2 stacks of a different effect. Assume only the damage and healing described here, with no other modifiers or extra triggers. All three take 2 damage on their first trigger, leaving 1 HP. Here is what changes next.</p>
+          <ul>
+            <li><a href="/status/#burn">Burn</a> falls to 1. The next turn start costs 1 HP.</li>
+            <li><a href="/status/#poison">Poison</a> stays at 2. A 3 HP heal in between restores 2 HP and drops Poison to 1. That cat has 3 HP before its next tick and 2 HP after it, assuming room to heal.</li>
+            <li><a href="/status/#bleed">Bleed</a> rises to 3. Help before the next round ends, or sooner if another effect triggers Bleed.</li>
+          </ul>
+          <p class="callout tip">All three effects bypass Shield and Holy Shield. If you have a Mage, see <a href="/strategies/burn-stack/">when Gust changes the outcome</a>.</p>
+          <h2>Look up a status</h2>
+          <p>These selected desktop 1.1 examples use ordinary effects unless a variant is named. Each status links to its community reference. Check the tooltip on other versions or beta branches.</p>
+          <p class="chip-list"><a class="chip" href="/status/#burn">Burn</a><a class="chip" href="/status/#poison">Poison</a><a class="chip" href="/status/#bleed">Bleed</a><a class="chip" href="/status/#health-regen">Health Regen</a><a class="chip" href="/status/#wet">Wet</a><a class="chip" href="/status/#stun">Stun</a><a class="chip" href="/status/#immobile">Immobile</a><a class="chip" href="/status/#marked">Marked</a><a class="chip" href="/status/#stealth">Stealth</a></p>
 
-              <tr>
-                <td><strong>Burn</strong></td>
-                <td><span class="tag fire">fire</span></td>
-                <td>Fire abilities</td>
-                <td class="num">3 turns</td>
-                <td>2 damage per turn at end of turn.</td>
-              </tr>
-
-              <tr>
-                <td><strong>Soak</strong></td>
-                <td><span class="tag water">water</span></td>
-                <td>Water abilities</td>
-                <td class="num">2 turns</td>
-                <td>Target takes +50% fire damage. Removes Burn on apply.</td>
-              </tr>
-
-              <tr>
-                <td><strong>Root</strong></td>
-                <td><span class="tag earth">earth</span></td>
-                <td>Earth abilities</td>
-                <td class="num">1 turns</td>
-                <td>Target cannot move. Can still attack.</td>
-              </tr>
-
-              <tr>
-                <td><strong>Curse</strong></td>
-                <td><span class="tag dark">dark</span></td>
-                <td>Dark abilities</td>
-                <td class="num">3 turns</td>
-                <td>Healing received -25%. Stacks up to 3x.</td>
-              </tr>
-
-              <tr>
-                <td><strong>Stealth</strong></td>
-                <td><span class="tag dark">dark</span></td>
-                <td>Shadow Step</td>
-                <td class="num">1 turns</td>
-                <td>Cannot be targeted by single-target attacks.</td>
-              </tr>
-
-              <tr>
-                <td><strong>Stone Armor</strong></td>
-                <td><span class="tag earth">earth</span></td>
-                <td>Stone Skin</td>
-                <td class="num">2 turns</td>
-                <td>+5 defense.</td>
-              </tr>
-
-              <tr>
-                <td><strong>Marked</strong></td>
-                <td><span class="tag dark">dark</span></td>
-                <td>Death Mark</td>
-                <td class="num">1 turns</td>
-                <td>Next attack on this target deals double damage and ignores armor.</td>
-              </tr>
-
-              <tr>
-                <td><strong>Foresee</strong></td>
-                <td><span class="tag dark">dark</span></td>
-                <td>Foresee</td>
-                <td class="num">∞</td>
-                <td>Once per fight, undo a missed attack.</td>
-              </tr>
-
-              <tr>
-                <td><strong>Healed</strong></td>
-                <td><span class="tag water">water</span></td>
-                <td>Heal Lick</td>
-                <td class="num">Instant</td>
-                <td>+10 HP. Cleanses Burn.</td>
-              </tr>
-
-              <tr>
-                <td><strong>Cleanse</strong></td>
-                <td><span class="tag light">light</span></td>
-                <td>Bless</td>
-                <td class="num">Instant</td>
-                <td>Removes one negative status effect.</td>
-              </tr>
-
-          </tbody>
-        </table>
-      </div>
+            <section id="burn" style="scroll-margin-top:13rem">
+              <h3><a href="https://mewgenics.wiki.gg/wiki/Burn_(Status)">Burn</a></h3>
+              <p><strong>Start of the affected unit’s turn.</strong> Take 1 damage per stack, then lose one stack. Water clears the whole stack. Wind adds one if the unit is already burning.</p>
+            </section>
+            <section id="poison" style="scroll-margin-top:13rem">
+              <h3><a href="https://mewgenics.wiki.gg/wiki/Poison_(Status)">Poison</a></h3>
+              <p><strong>Start of the affected unit’s turn.</strong> Take 1 damage per stack. The count stays put. A heal restores 1 less HP and removes one Poison stack.</p>
+            </section>
+            <section id="bleed" style="scroll-margin-top:13rem">
+              <h3><a href="https://mewgenics.wiki.gg/wiki/Bleed_(Status)">Bleed</a></h3>
+              <p><strong>End of the round.</strong> Take damage equal to the stack count. Each time Bleed triggers, its count goes up by one. Watch for abilities that trigger it early.</p>
+            </section>
+            <section id="health-regen" style="scroll-margin-top:13rem">
+              <h3><a href="https://mewgenics.wiki.gg/wiki/Health_Regen_(Status)">Health Regen</a></h3>
+              <p><strong>End of the affected unit’s turn.</strong> Restore 1 HP per point of ordinary Health Regen. If Burn would down your cat at turn start, plan to help it before this heal.</p>
+            </section>
+            <section id="wet" style="scroll-margin-top:13rem">
+              <h3><a href="https://mewgenics.wiki.gg/wiki/Wet_(Status)">Wet</a></h3>
+              <p><strong>Until Fire or the next turn start.</strong> A Wet unit conducts electricity. Ice can freeze it. Water applies Wet and removes Burn, so check the order of your spells.</p>
+            </section>
+            <section id="stun" style="scroll-margin-top:13rem">
+              <h3><a href="https://mewgenics.wiki.gg/wiki/Stun_(Status)">Stun</a></h3>
+              <p><strong>Next turn.</strong> One Stun makes a unit skip its next turn. Applying Stun 1 twice leaves Stun 1. Reapplying a higher count replaces the lower count.</p>
+            </section>
+            <section id="immobile" style="scroll-margin-top:13rem">
+              <h3><a href="https://mewgenics.wiki.gg/wiki/Immobile_(Status)">Immobile</a></h3>
+              <p><strong>Movement actions.</strong> The unit loses its movement action and most movement spells. Ordinary stacks fall by one at each turn end after the application turn. A permanent version also exists.</p>
+            </section>
+            <section id="marked" style="scroll-margin-top:13rem">
+              <h3><a href="https://mewgenics.wiki.gg/wiki/Marked_(Status)">Marked</a></h3>
+              <p><strong>Incoming physical damage.</strong> Physical damage cannot miss, has 100% critical chance and bypasses Shield and Holy Shield. One stack expires at the end of the marked unit’s turn. Check the damage type before spending a spell.</p>
+            </section>
+            <section id="stealth" style="scroll-margin-top:13rem">
+              <h3><a href="https://mewgenics.wiki.gg/wiki/Stealth_(Status)">Stealth</a></h3>
+              <p><strong>When hit.</strong> Ordinary Stealth gives 50% dodge chance and loses a stack when hit. Check for the variant that also loses Stealth on a basic attack.</p>
+            </section>
+        </div>
+        <h2>Sources and corrections</h2>
+        <p>Reviewed <time datetime="2026-12-17">17 December 2026</time> against the player-maintained Mewgenics Wiki. See <a href="https://mewgenics.wiki.gg/wiki/Status_Effects">stacking rules</a>, <a href="https://mewgenics.wiki.gg/wiki/Elements">element interactions</a> and <a href="https://mewgenics.wiki.gg/wiki/Version_History">version history</a>.</p>
+        <p><a href="/contact/">Report a correction</a> with the game version and tooltip.</p>
+      </article>
 
       <div class="ad-slot ad-in-article" role="complementary" aria-label="Advertisements">
         <span class="ad-label">Advertisements</span>
@@ -160,9 +125,8 @@
           data-ad-format="auto"
           data-full-width-responsive="true"></ins>
       </div>
-
     </main>
-      <aside class="right" id="rightNav"><h3>Quick Links</h3><ul><li><a href="/cats/">All cats</a></li><li><a href="/classes/">Classes</a></li><li><a href="/abilities/">All abilities</a></li><li><a href="/mutations/">Mutations</a></li><li><a href="/items/">All items</a></li><li><a href="/enemies/">Bestiary</a></li><li><a href="/strategies/">Strategies</a></li><li><a href="/guides/">Guides</a></li></ul><h3>Did you know?</h3><p class="qd">Breeding power comes from stat inheritance, skill inheritance, mutations, and disorder control, not just one lucky cat.</p><h3>Contribute</h3><p class="qd">Found wrong info? Edit <code>js/data/*.js</code> in the GitHub repo and open a PR.</p>
+      <aside class="right" id="rightNav"><h3>Combat timing</h3><ul><li><a href="/status/">Status effects</a></li><li><a href="/strategies/burn-stack/">Burn Stack</a></li><li><a href="/abilities/fireball/">Fire Blast damage</a></li><li><a href="/abilities/gust/">Gust targeting</a></li></ul><h3>Corrections</h3><p class="qd"><a href="/contact/">Report a mistake</a> with the version you play.</p>
       <div class="ad-slot ad-rectangle" role="complementary" aria-label="Advertisements">
         <span class="ad-label">Advertisements</span>
         <ins class="adsbygoogle"

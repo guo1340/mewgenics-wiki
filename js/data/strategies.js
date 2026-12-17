@@ -3,15 +3,73 @@
   root.WikiData["strategies"] = [
   {
     "id": "burn-stack",
-    "title": "The Burn Stack",
-    "author": "community",
+    "title": "Burn Stack · Fire Blast and Gust",
     "tags": [
-      "fire",
-      "damage",
-      "beginner-friendly"
+      "Mage",
+      "timing"
     ],
-    "summary": "Lean fire team that snowballs through low-mid biomes.",
-    "body": "Lead with a Fire cat. Pair with a Water cat that can apply Soak before each Fireball. Equip Ember Charm + Spiked Collar. Open every fight with Soak → Fireball through the cluster. Targets stay Burned for 3 turns; you only need to throw 1-2 Fireballs to delete most encounters in Backyard / Old Forest."
+    "summary": "Decide whether Gust is worth 3 mana by checking how much HP will remain when Burn next triggers.",
+    "example": {
+      "summary": "Decide whether Gust is worth 3 mana by checking how much HP will remain when Burn next triggers.",
+      "lead": "On a dry target with 6 HP, a normal Fire Blast leaves 3 HP. Its first Burn hit deals only 2. If a second Mage can land Gust before that turn, the extra stack can make the difference.",
+      "sections": [
+        [
+          "Check the target first",
+          "Use the standard desktop 1.1 rules for this example. Start with no Burn, no immunity, no modifiers and a safe landing tile. Ignore extra effects from gear, collisions and terrain. Check your version and the turn order first."
+        ],
+        [
+          "Base spell alone",
+          "Spend 7 mana on Fire Blast. The 3 damage leaves 3 HP and applies Burn 2. At the start of the target’s turn it takes 2 damage, leaving 1 HP and Burn 1. The last point of damage arrives at its following turn start. It can still act in between."
+        ],
+        [
+          "Move the damage forward",
+          "Target a tile next to the burning unit with base Gust. It costs 3 mana and pushes each adjacent unit one tile. Wind adds one stack to existing Burn. If both spells land before the target’s turn, Burn 3 takes its remaining 3 HP at turn start. The two casts spend 10 mana across the team. Check where allies will be pushed, too."
+        ],
+        [
+          "When to save the mana",
+          "With the same setup against 5 HP, the initial 3 and the next 2 are already enough. Against 7 HP the enemy still has 1 HP after the first boosted tick. If you need that enemy gone before it acts, find another hit."
+        ],
+        [
+          "Order can erase your setup",
+          "Wind only adds this stack if the unit is already burning. Water clears Burn and applies Wet. On a friendly cat about to take a lethal tick, that removal can be useful. Check that the Water effect itself is safe for your cat."
+        ]
+      ],
+      "next": [
+        "Compare Burn with Poison and Bleed",
+        "/status/"
+      ],
+      "sources": [
+        {
+          "label": "Fire Blast cost, damage and stacks",
+          "url": "https://mewgenics.wiki.gg/wiki/Fire_Blast"
+        },
+        {
+          "label": "Gust cost and targeting",
+          "url": "https://mewgenics.wiki.gg/wiki/Gust"
+        },
+        {
+          "label": "Mage data for Fireball and Gust",
+          "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/abilities/mage_abilities"
+        },
+        {
+          "label": "Burn timing and stack loss",
+          "url": "https://mewgenics.wiki.gg/wiki/Burn_(Status)"
+        },
+        {
+          "label": "Wind and Water interactions",
+          "url": "https://mewgenics.wiki.gg/wiki/Elements"
+        },
+        {
+          "label": "Turns and rounds",
+          "url": "https://mewgenics.wiki.gg/wiki/Battle"
+        },
+        {
+          "label": "Desktop version history and beta branches",
+          "url": "https://mewgenics.wiki.gg/wiki/Version_History"
+        }
+      ],
+      "reviewed": "2026-12-17"
+    }
   },
   {
     "id": "shadow-flank",

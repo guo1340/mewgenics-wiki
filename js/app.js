@@ -194,7 +194,7 @@
   /* Ad slots */
   function adSlot(format) {
     if (parseRoute().startsWith('/abilities/') && !lookupAbility(parseRoute().slice(11))?.sources?.length) return '';
-    if (['/about', '/privacy-policy', '/contact', '/404.html'].includes(parseRoute())) return '';
+    if (['/about', '/privacy-policy', '/contact', '/404.html', '/guides/genetics-guide'].includes(parseRoute())) return '';
     const f = format || 'rectangle';
     const isBanner = f === 'banner';
 
@@ -327,7 +327,7 @@
       <h3 class="section-kicker">Featured Guides</h3>
       <div class="cards featured-guides">
         <a class="card" href="/guides/beginner-guide/"><div class="icon">${SVG.book}</div><h4>Beginner Guide</h4><p>What to do in the first hours, which mistakes matter, and when to protect a bloodline instead of forcing a run.</p></a>
-        <a class="card" href="/guides/genetics-guide/"><div class="icon">${SVG.dna}</div><h4>Genetics Guide</h4><p>Inheritance priorities, breeding goals, and how to think about clean long-term lines.</p></a>
+        <a class="card" href="/guides/genetics-guide/"><div class="icon">${SVG.dna}</div><h4>Genetics Guide</h4><p>Record kitten stats and compare each value with both parents.</p></a>
         <a class="card" href="/guides/mutations-guide/"><div class="icon">${SVG.sparkle}</div><h4>Mutation Guide</h4><p>Which mutations are worth building around, which ones need caution, and how to avoid polluting a line.</p></a>
         <a class="card" href="/guides/team-building/"><div class="icon">${SVG.swords}</div><h4>Team Building Guide</h4><p>Balanced teams, carries, support cats, tanks, and when to specialize.</p></a>
       </div>
@@ -348,7 +348,7 @@
           <a class="chip" href="/guides/beginner-guide/">Beginner Priorities</a>
           <a class="chip" href="/guides/team-building/">Best Early Team Structure</a>
           <a class="chip" href="/guides/mutations-guide/">Most Useful Mutations</a>
-          <a class="chip" href="/guides/genetics-guide/">Genetics Priorities</a>
+          <a class="chip" href="/guides/genetics-guide/">Breeding Log</a>
           <a class="chip" href="/strategies/">Community Strategies</a>
         </div>
       </div>
@@ -356,7 +356,7 @@
       <div class="page">
         <h2>Community Favorites</h2>
         <div class="cards">
-          <a class="card" href="/strategies/burn-stack/"><h4>Burn Stack</h4><p>Simple, explosive, and easy to understand once you learn how Soak amplifies fire pressure.</p></a>
+          <a class="card" href="/strategies/burn-stack/"><h4>Burn Stack</h4><p>Check whether Gust adds enough Burn to finish a target before it acts.</p></a>
           <a class="card" href="/strategies/rooted-tank/"><h4>Rooted Tank</h4><p>A slower but forgiving team shape for players who prefer control and survival.</p></a>
           <a class="card" href="/strategies/mark-and-execute/"><h4>Mark and Execute</h4><p>A burst plan built around timing, Luck scaling, and deleting priority threats.</p></a>
         </div>
@@ -391,7 +391,7 @@
         <div class="chip-list">
           <a class="chip" href="/getting-started/">Getting Started</a>
           <a class="chip" href="/cats/sir-whiskers/">Can your Mage afford Fire Blast?</a>
-          <a class="chip" href="/abilities/soak/">Soak</a>
+          <a class="chip" href="/status/">Status timing</a>
           <a class="chip" href="/items/spiked-collar/">Spiked Collar</a>
           <a class="chip" href="/strategies/burn-stack/">Burn Stack</a>
         </div>
@@ -1296,29 +1296,33 @@
   function renderStatusList() {
     main.innerHTML = `
       ${adSlot('banner')}
-      <div class="page">
-        <h1>Status Effects</h1>
-        <div class="breadcrumb">Home / Status Effects</div>
-        <p>All status effects in combat. Sourced from abilities, items, and enemies.</p>
-        <table class="data">
-          <thead><tr>
-            <th>Effect</th><th>Type</th><th>Source</th><th class="num">Duration</th><th>What it does</th>
-          </tr></thead>
-          <tbody>
-            ${D.statuses.map(s => `
-              <tr>
-                <td><strong>${esc(s.name)}</strong></td>
-                <td>${tag(s.type, s.type)}</td>
-                <td>${esc(s.source)}</td>
-                <td class="num">${s.duration === 999 ? '∞' : s.duration === 0 ? 'Instant' : s.duration + ' turns'}</td>
-                <td>${esc(s.effect)}</td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
-      </div>
-      ${adSlot('in-article')}
-    `;
+      <article class="page guide-page">
+        <div class="breadcrumb"><a href="/">Home</a> / Status effects</div>
+        <h1>When do status effects trigger?</h1>
+        <p class="lede">Burn and Poison hit when the affected unit starts its turn. Bleed usually waits for the end of the round. Check the next trigger before deciding who needs help.</p>
+        <div class="guide-body">
+          <h2>Three cats at 3 HP</h2>
+          <p>Imagine three cats, each with 2 stacks of a different effect. Assume only the damage and healing described here, with no other modifiers or extra triggers. All three take 2 damage on their first trigger, leaving 1 HP. Here is what changes next.</p>
+          <ul>
+            <li><a href="/status/#burn">Burn</a> falls to 1. The next turn start costs 1 HP.</li>
+            <li><a href="/status/#poison">Poison</a> stays at 2. A 3 HP heal in between restores 2 HP and drops Poison to 1. That cat has 3 HP before its next tick and 2 HP after it, assuming room to heal.</li>
+            <li><a href="/status/#bleed">Bleed</a> rises to 3. Help before the next round ends, or sooner if another effect triggers Bleed.</li>
+          </ul>
+          <p class="callout tip">All three effects bypass Shield and Holy Shield. If you have a Mage, see <a href="/strategies/burn-stack/">when Gust changes the outcome</a>.</p>
+          <h2>Look up a status</h2>
+          <p>These selected desktop 1.1 examples use ordinary effects unless a variant is named. Each status links to its community reference. Check the tooltip on other versions or beta branches.</p>
+          <p class="chip-list">${D.statuses.map(s => `<a class="chip" href="/status/#${esc(s.id)}">${esc(s.name)}</a>`).join('')}</p>
+          ${D.statuses.map(s => `
+            <section id="${esc(s.id)}" style="scroll-margin-top:13rem">
+              <h3><a href="${esc(s.url)}">${esc(s.name)}</a></h3>
+              <p><strong>${esc(s.timing)}.</strong> ${esc(s.effect)}</p>
+            </section>`).join('')}
+        </div>
+        <h2>Sources and corrections</h2>
+        <p>Reviewed <time datetime="2026-12-17">17 December 2026</time> against the player-maintained Mewgenics Wiki. See <a href="https://mewgenics.wiki.gg/wiki/Status_Effects">stacking rules</a>, <a href="https://mewgenics.wiki.gg/wiki/Elements">element interactions</a> and <a href="https://mewgenics.wiki.gg/wiki/Version_History">version history</a>.</p>
+        <p><a href="/contact/">Report a correction</a> with the game version and tooltip.</p>
+      </article>
+      ${adSlot('in-article')}`;
   }
 
   function renderGenesList() {
@@ -1354,7 +1358,7 @@
       <div class="page">
         <h1>Strategies &amp; Builds</h1>
         <div class="breadcrumb">Home / Strategies</div>
-        <p>Start with <a href="/strategies/shadow-flank/">Shadow Flank</a> for a worked example. Other team suggestions still need verification. <a href="/contact/">Report a correction</a> with your game version.</p>
+        <p>Start with <a href="/strategies/burn-stack/">Burn Stack</a> or <a href="/strategies/shadow-flank/">Shadow Flank</a> for a worked example. Other team suggestions still need verification. <a href="/contact/">Report a correction</a> with your game version.</p>
         <div class="cards">
           ${D.strategies.map(s => `
             <a class="card" href="/strategies/${esc(s.id)}/">
@@ -1511,7 +1515,7 @@
     (D.classes || []).forEach(c => index.push({ title: c.name, sub: 'Class', href: '/classes/' + c.id }));
     (D.mutations || []).forEach(m => index.push({ title: m.name, sub: 'Mutation', href: '/mutations/' + m.id }));
     (D.biomes || []).forEach(b => index.push({ title: b.name, sub: 'Biome', href: '/biomes/' + b.id }));
-    (D.statuses || []).forEach(s   => index.push({ title: s.name, sub: 'Status',   href: '/status' }));
+    (D.statuses || []).forEach(s   => index.push({ title: s.name, sub: 'Status',   href: '/status/#' + s.id }));
     (D.genes || []).forEach(g      => index.push({ title: g.name, sub: 'Gene',     href: '/genes' }));
     (D.strategies || []).forEach(s => index.push({ title: s.title, sub: 'Strategy', href: '/strategies/' + s.id }));
     (D.guides || []).forEach(g => index.push({ title: g.title, sub: 'Guide', href: '/guides/' + g.id }));
@@ -1556,7 +1560,7 @@
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === '/' && document.activeElement !== searchInput) {
+    if (e.key === '/' && document.activeElement !== searchInput && !e.target.closest?.('#breeding-form')) {
       e.preventDefault();
       searchInput.focus();
     } else if (e.key === 'Escape' && document.activeElement === searchInput) {

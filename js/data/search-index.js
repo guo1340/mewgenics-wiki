@@ -394,52 +394,47 @@
   {
     "title": "Burn",
     "sub": "Status",
-    "href": "/status"
+    "href": "/status/#burn"
   },
   {
-    "title": "Soak",
+    "title": "Poison",
     "sub": "Status",
-    "href": "/status"
+    "href": "/status/#poison"
   },
   {
-    "title": "Root",
+    "title": "Bleed",
     "sub": "Status",
-    "href": "/status"
+    "href": "/status/#bleed"
   },
   {
-    "title": "Curse",
+    "title": "Health Regen",
     "sub": "Status",
-    "href": "/status"
+    "href": "/status/#health-regen"
   },
   {
-    "title": "Stealth",
+    "title": "Wet",
     "sub": "Status",
-    "href": "/status"
+    "href": "/status/#wet"
   },
   {
-    "title": "Stone Armor",
+    "title": "Stun",
     "sub": "Status",
-    "href": "/status"
+    "href": "/status/#stun"
+  },
+  {
+    "title": "Immobile",
+    "sub": "Status",
+    "href": "/status/#immobile"
   },
   {
     "title": "Marked",
     "sub": "Status",
-    "href": "/status"
+    "href": "/status/#marked"
   },
   {
-    "title": "Foresee",
+    "title": "Stealth",
     "sub": "Status",
-    "href": "/status"
-  },
-  {
-    "title": "Healed",
-    "sub": "Status",
-    "href": "/status"
-  },
-  {
-    "title": "Cleanse",
-    "sub": "Status",
-    "href": "/status"
+    "href": "/status/#stealth"
   },
   {
     "title": "Fire affinity (F)",
@@ -492,7 +487,7 @@
     "href": "/genes"
   },
   {
-    "title": "The Burn Stack",
+    "title": "Burn Stack · Fire Blast and Gust",
     "sub": "Strategy",
     "href": "/strategies/burn-stack"
   },

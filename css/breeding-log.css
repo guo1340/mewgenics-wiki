@@ -1,0 +1,100 @@
+#breeding-tool {
+  margin: 1.4rem 0;
+  padding: clamp(.7rem, 3vw, 1.5rem);
+  border: 3px solid #241f17;
+  background: #e4dcc4;
+  box-shadow: 4px 4px #463f2f;
+  overflow-wrap: anywhere;
+}
+#breeding-tool h2 { margin-top: 0; }
+#breeding-tool p { margin: .65rem 0; font-size: .96rem; }
+#breeding-tool fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+#breeding-tool legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.breeding-line {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(9rem, 2fr);
+  gap: .75rem;
+  margin: .6rem 0;
+}
+.breeding-line label { min-width: 0; font-weight: 800; }
+.breeding-line :is(input,select) {
+  display: block;
+  margin-top: .2rem;
+  min-height: 44px;
+  width: 100%;
+  padding: .5rem;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.2;
+  border: 2px solid #473e32;
+  background: #fcf6e7;
+  color: #231c18;
+  border-radius: .15rem;
+}
+#breeding-tool button {
+  min-height: 44px;
+  color: #271f16;
+  background: transparent;
+  border: 2px solid currentColor;
+  font-weight: 800;
+}
+#breeding-tool :is(button,input,select,summary):focus-visible {
+  outline: 3px solid #305467;
+  outline-offset: 2px;
+}
+#breeding-tool button:disabled { opacity: .52; cursor: default; }
+#breeding-tool button[type=submit], #breeding-tool button:enabled:hover {
+  color: #fcf6e7;
+  background: #642c28;
+  border-color: #241f17;
+}
+#breeding-tool button[type=submit] { font-size: 1rem; }
+#breeding-tool :is(summary,#breeding-message) { font-weight: 800; color: #5a2522; }
+#breeding-tool summary { cursor: pointer; padding-block: .5rem; }
+#breeding-summary section {
+  border-top: 2px solid #574f40;
+  padding-top: .7rem;
+  margin-top: .75rem;
+}
+#breeding-summary h4 { margin: 0; font-size: 1.08rem; }
+#breeding-summary dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,7rem),1fr));
+  gap: .35rem;
+  margin: .6rem 0;
+}
+#breeding-summary dl > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #c9c0aa;
+  text-align: center;
+  padding: .4rem;
+}
+#breeding-summary dt { font-size: .88rem; font-weight: 800; }
+#breeding-summary dd { margin: 0; font-size: 1.55rem; font-weight: 900; }
+#breeding-rows { margin: 0; padding: 0; }
+#breeding-rows li, .breeding-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem;
+  justify-content: space-between;
+  padding-block: .5rem;
+  border-top: 1px dashed #574f40;
+}
+#breeding-rows li span { flex: 1 1 12rem; }
+@media (max-width: 480px) {
+  .breeding-line { grid-template-columns: 1fr; gap: .45rem; }
+  .breeding-line + .breeding-line { padding-top: .6rem; border-top: 1px dashed #574f40; }
+}
+@media print {
+  #breeding-form, #breeding-tool button, .breeding-actions, #breeding-message, #breeding-storage { display: none; }
+  #breeding-summary section, #breeding-rows li { break-inside: avoid; }
+}

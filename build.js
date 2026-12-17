@@ -135,7 +135,7 @@ function routeInfo(route) {
     '/classes': ['Classes - Mewgenics Wiki', 'Class roles, strengths, weaknesses, and build notes.'],
     '/mutations': ['Mutations - Mewgenics Wiki', 'Mutation index with body-part effects and breeding notes.'],
     '/biomes': ['Biomes - Mewgenics Wiki', 'Biome hazards, route tiers, and team planning notes.'],
-    '/status': ['Status Effects - Mewgenics Wiki', 'Status effects, sources, duration, and tactical impact.'],
+    '/status': ['Status effects and timing - Mewgenics Wiki', 'Compare Burn, Poison and Bleed at 3 HP. Look up trigger timing, stack changes, movement restrictions and defensive effects.'],
     '/genes': ['Gene Index - Mewgenics Wiki', 'Dominant and recessive gene effects used in breeding decisions.'],
     '/strategies': ['Strategies - Mewgenics Wiki', 'Community builds, team comps, and tactical route plans.'],
     '/guides': ['Mewgenics Strategy Guides - Mewgenics Wiki', 'Player-focused Mewgenics guides for beginners, genetics, mutations, team building, rankings, and common mistakes.'],
@@ -211,7 +211,11 @@ function buildPage(template, route) {
   if (route === '/') {
     html = html.replace('</body>', '  <script defer src="/js/hub-news.js"></script>\n  </body>');
   }
-  if (['/about', '/privacy-policy', '/contact'].includes(route) ||
+  if (route === '/guides/genetics-guide') {
+    html = html.replace('</head>', '  <link rel="stylesheet" href="/css/breeding-log.css" />\n  </head>');
+    html = html.replace('</body>', '  <script defer src="/js/breeding-log.js"></script>\n  </body>');
+  }
+  if (['/about', '/privacy-policy', '/contact', '/guides/genetics-guide'].includes(route) ||
       (route.startsWith('/abilities/') && !D.abilities.find(a => a.id === route.slice(11))?.sources?.length)) {
     html = html.replace(/<script\s+async\s+src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[^"]*"[^>]*><\/script>/, '');
   }
@@ -250,6 +254,7 @@ function outPath(route) {
 function writeSitemap(allRoutes) {
   // Keep the previous publication date unless the article itself changed.
   const updated = new Set(['/', '/patches', '/contact', '/abilities', ...D.abilities.map(a => '/abilities/' + a.id),
+    '/status', '/strategies/burn-stack', '/guides/beginner-guide', '/guides/genetics-guide', '/guides', '/cats/sprinkles', '/items/tide-charm', '/items', '/enemies/fire-imp',
     '/cats', '/strategies', '/strategies/shadow-flank', '/cats/tornado', '/cats/phantom', '/cats/rustback', '/cats/goldie', '/cats/midnight', '/cats/sir-whiskers']);
   const urls = allRoutes.map((route) => {
     const depth = route.split('/').filter(Boolean).length;

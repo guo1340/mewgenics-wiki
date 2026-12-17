@@ -40,82 +40,65 @@
     {
       "id": "burn",
       "name": "Burn",
-      "type": "fire",
-      "duration": 3,
-      "source": "Fire abilities",
-      "effect": "2 damage per turn at end of turn."
+      "timing": "Start of the affected unit’s turn",
+      "effect": "Take 1 damage per stack, then lose one stack. Water clears the whole stack. Wind adds one if the unit is already burning.",
+      "url": "https://mewgenics.wiki.gg/wiki/Burn_(Status)"
     },
     {
-      "id": "soak",
-      "name": "Soak",
-      "type": "water",
-      "duration": 2,
-      "source": "Water abilities",
-      "effect": "Target takes +50% fire damage. Removes Burn on apply."
+      "id": "poison",
+      "name": "Poison",
+      "timing": "Start of the affected unit’s turn",
+      "effect": "Take 1 damage per stack. The count stays put. A heal restores 1 less HP and removes one Poison stack.",
+      "url": "https://mewgenics.wiki.gg/wiki/Poison_(Status)"
     },
     {
-      "id": "root",
-      "name": "Root",
-      "type": "earth",
-      "duration": 1,
-      "source": "Earth abilities",
-      "effect": "Target cannot move. Can still attack."
+      "id": "bleed",
+      "name": "Bleed",
+      "timing": "End of the round",
+      "effect": "Take damage equal to the stack count. Each time Bleed triggers, its count goes up by one. Watch for abilities that trigger it early.",
+      "url": "https://mewgenics.wiki.gg/wiki/Bleed_(Status)"
     },
     {
-      "id": "curse",
-      "name": "Curse",
-      "type": "dark",
-      "duration": 3,
-      "source": "Dark abilities",
-      "effect": "Healing received -25%. Stacks up to 3x."
+      "id": "health-regen",
+      "name": "Health Regen",
+      "timing": "End of the affected unit’s turn",
+      "effect": "Restore 1 HP per point of ordinary Health Regen. If Burn would down your cat at turn start, plan to help it before this heal.",
+      "url": "https://mewgenics.wiki.gg/wiki/Health_Regen_(Status)"
     },
     {
-      "id": "stealth",
-      "name": "Stealth",
-      "type": "dark",
-      "duration": 1,
-      "source": "Shadow Step",
-      "effect": "Cannot be targeted by single-target attacks."
+      "id": "wet",
+      "name": "Wet",
+      "timing": "Until Fire or the next turn start",
+      "effect": "A Wet unit conducts electricity. Ice can freeze it. Water applies Wet and removes Burn, so check the order of your spells.",
+      "url": "https://mewgenics.wiki.gg/wiki/Wet_(Status)"
     },
     {
-      "id": "armor-5",
-      "name": "Stone Armor",
-      "type": "earth",
-      "duration": 2,
-      "source": "Stone Skin",
-      "effect": "+5 defense."
+      "id": "stun",
+      "name": "Stun",
+      "timing": "Next turn",
+      "effect": "One Stun makes a unit skip its next turn. Applying Stun 1 twice leaves Stun 1. Reapplying a higher count replaces the lower count.",
+      "url": "https://mewgenics.wiki.gg/wiki/Stun_(Status)"
+    },
+    {
+      "id": "immobile",
+      "name": "Immobile",
+      "timing": "Movement actions",
+      "effect": "The unit loses its movement action and most movement spells. Ordinary stacks fall by one at each turn end after the application turn. A permanent version also exists.",
+      "url": "https://mewgenics.wiki.gg/wiki/Immobile_(Status)"
     },
     {
       "id": "marked",
       "name": "Marked",
-      "type": "dark",
-      "duration": 1,
-      "source": "Death Mark",
-      "effect": "Next attack on this target deals double damage and ignores armor."
+      "timing": "Incoming physical damage",
+      "effect": "Physical damage cannot miss, has 100% critical chance and bypasses Shield and Holy Shield. One stack expires at the end of the marked unit’s turn. Check the damage type before spending a spell.",
+      "url": "https://mewgenics.wiki.gg/wiki/Marked_(Status)"
     },
     {
-      "id": "foresee",
-      "name": "Foresee",
-      "type": "dark",
-      "duration": 999,
-      "source": "Foresee",
-      "effect": "Once per fight, undo a missed attack."
-    },
-    {
-      "id": "heal-10",
-      "name": "Healed",
-      "type": "water",
-      "duration": 0,
-      "source": "Heal Lick",
-      "effect": "+10 HP. Cleanses Burn."
-    },
-    {
-      "id": "cleanse",
-      "name": "Cleanse",
-      "type": "light",
-      "duration": 0,
-      "source": "Bless",
-      "effect": "Removes one negative status effect."
+      "id": "stealth",
+      "name": "Stealth",
+      "timing": "When hit",
+      "effect": "Ordinary Stealth gives 50% dodge chance and loses a stack when hit. Check for the variant that also loses Stealth on a basic attack.",
+      "url": "https://mewgenics.wiki.gg/wiki/Stealth_(Status)"
     }
   ],
   "genes": [

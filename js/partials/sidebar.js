@@ -88,6 +88,26 @@
         adHtml || ''
       ].join('');
     }
+    if (route === '/status' || route === '/strategies/burn-stack') {
+      return [
+        '<h3>Combat timing</h3><ul>',
+        '<li><a href="/status/">Status effects</a></li>',
+        '<li><a href="/strategies/burn-stack/">Burn Stack</a></li>',
+        '<li><a href="/abilities/fireball/">Fire Blast damage</a></li>',
+        '<li><a href="/abilities/gust/">Gust targeting</a></li>',
+        '</ul><h3>Corrections</h3><p class="qd"><a href="/contact/">Report a mistake</a> with the version you play.</p>',
+        adHtml || ''
+      ].join('');
+    }
+    if (route === '/guides/genetics-guide') {
+      return [
+        '<h3>Breeding log</h3><ul>',
+        '<li><a href="/guides/">Guides</a></li>',
+        '<li><a href="/cats/">Cat examples</a></li>',
+        '<li><a href="/contact/">Report a mistake</a></li>',
+        '</ul><h3>Recording tip</h3><p class="qd">Give each kitten a unique label so you can check the count later.</p>'
+      ].join('');
+    }
     let extra = '';
     if (route.indexOf('/cats/') === 0) {
       extra = '<h3>This Cat</h3><ul>' +
