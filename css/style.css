@@ -2238,3 +2238,11 @@ body.site-loading main::after {
     font-size: 15px;
   }
 }
+
+@media (max-width: 720px) {
+  .page > table.data {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}

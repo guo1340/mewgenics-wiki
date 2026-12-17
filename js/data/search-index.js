@@ -3,8 +3,8 @@
   root.WikiData["searchIndex"] = [
   {
     "title": "Sir Whiskers",
-    "sub": "Cat",
-    "href": "/cats/sir-whiskers"
+    "sub": "Example · Can this Mage afford Fire Blast?",
+    "href": "/cats/sir-whiskers/"
   },
   {
     "title": "Mittens",
@@ -18,8 +18,8 @@
   },
   {
     "title": "Phantom",
-    "sub": "Cat",
-    "href": "/cats/phantom"
+    "sub": "Example · Shadow or Shadowstep?",
+    "href": "/cats/phantom/"
   },
   {
     "title": "Goldie",
@@ -33,8 +33,8 @@
   },
   {
     "title": "Tornado",
-    "sub": "Cat",
-    "href": "/cats/tornado"
+    "sub": "Example · Who acts first?",
+    "href": "/cats/tornado/"
   },
   {
     "title": "Mossback",

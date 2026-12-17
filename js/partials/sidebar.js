@@ -12,7 +12,7 @@
   }
 
   function navLink(route, href, label) {
-    return '<li><a href="' + esc(href) + '" data-r="' + esc(href) + '"' + activeClass(route, href) + '>' + esc(label) + '</a></li>';
+    return '<li><a href="' + esc(href === '/' ? href : href.replace(/\/?$/, '/')) + '" data-r="' + esc(href) + '"' + activeClass(route, href) + '>' + esc(label) + '</a></li>';
   }
 
   function renderLeftNav(activeRoute) {
@@ -53,25 +53,37 @@
   }
 
   function renderRightNav(route, adHtml) {
+    if (['/cats', '/cats/phantom', '/cats/sir-whiskers', '/cats/tornado', '/strategies/shadow-flank', '/strategies'].includes(route)) {
+      return [
+        '<h3>Battle examples</h3><ul>',
+        '<li><a href="/cats/phantom/">Shadow or Shadowstep?</a></li>',
+        '<li><a href="/cats/sir-whiskers/">Fire Blast mana</a></li>',
+        '<li><a href="/cats/tornado/">Turn order</a></li>',
+        '<li><a href="/strategies/shadow-flank/">Shadow Flank</a></li>',
+        '</ul>',
+        '<h3>Corrections</h3><p class="qd"><a href="/contact/">Report a mistake</a> with your game version.</p>',
+        adHtml || ''
+      ].join('');
+    }
     if (route === '/abilities' || route === '/abilities/gust') {
       return [
         '<h3>Ability guides</h3><ul>',
-        '<li><a href="/abilities">Ability index</a></li>',
-        '<li><a href="/abilities/gust">Gust and Gust+</a></li>',
+        '<li><a href="/abilities/">Ability index</a></li>',
+        '<li><a href="/abilities/gust/">Gust and Gust+</a></li>',
         '</ul><h3>Targeting tip</h3>',
         '<p class="qd">Before you cast Gust, check who stands beside the chosen tile. Your own cats can be pushed too.</p>',
-        '<h3>Corrections</h3><p class="qd"><a href="/contact">Report an issue</a> with the page and your game version.</p>',
+        '<h3>Corrections</h3><p class="qd"><a href="/contact/">Report an issue</a> with the page and your game version.</p>',
         adHtml || ''
       ].join('');
     }
     if (route.startsWith('/abilities/')) {
       return [
         '<h3>Ability guides</h3><ul>',
-        '<li><a href="/abilities">Ability index</a></li>',
-        '<li><a href="/abilities/fireball">Fire Blast damage</a></li>',
-        '<li><a href="/abilities/gust">Gust targeting</a></li>',
-        '<li><a href="/abilities/shadow-step">Shadowstep movement</a></li>',
-        '<li><a href="/abilities/tail-whip">Tail Whip reach</a></li>',
+        '<li><a href="/abilities/">Ability index</a></li>',
+        '<li><a href="/abilities/fireball/">Fire Blast damage</a></li>',
+        '<li><a href="/abilities/gust/">Gust targeting</a></li>',
+        '<li><a href="/abilities/shadow-step/">Shadowstep movement</a></li>',
+        '<li><a href="/abilities/tail-whip/">Tail Whip reach</a></li>',
         '</ul>',
         adHtml || ''
       ].join('');
@@ -79,28 +91,28 @@
     let extra = '';
     if (route.indexOf('/cats/') === 0) {
       extra = '<h3>This Cat</h3><ul>' +
-        '<li><a href="/cats">Back to Cats</a></li>' +
-        '<li><a href="/genetics">How genes work</a></li>' +
-        '<li><a href="/breeding">Breeding rules</a></li>' +
+        '<li><a href="/cats/">Back to Cats</a></li>' +
+        '<li><a href="/genetics/">How genes work</a></li>' +
+        '<li><a href="/breeding/">Breeding rules</a></li>' +
       '</ul>';
     } else if (route.indexOf('/items') === 0) {
       extra = '<h3>Related</h3><ul>' +
-        '<li><a href="/locations">Where loot drops</a></li>' +
-        '<li><a href="/strategies">Build guides</a></li>' +
+        '<li><a href="/locations/">Where loot drops</a></li>' +
+        '<li><a href="/strategies/">Build guides</a></li>' +
       '</ul>';
     }
 
     return [
       '<h3>Quick Links</h3>',
       '<ul>',
-        '<li><a href="/cats">All cats</a></li>',
-        '<li><a href="/classes">Classes</a></li>',
-        '<li><a href="/abilities">All abilities</a></li>',
-        '<li><a href="/mutations">Mutations</a></li>',
-        '<li><a href="/items">All items</a></li>',
-        '<li><a href="/enemies">Bestiary</a></li>',
-        '<li><a href="/strategies">Strategies</a></li>',
-        '<li><a href="/guides">Guides</a></li>',
+        '<li><a href="/cats/">All cats</a></li>',
+        '<li><a href="/classes/">Classes</a></li>',
+        '<li><a href="/abilities/">All abilities</a></li>',
+        '<li><a href="/mutations/">Mutations</a></li>',
+        '<li><a href="/items/">All items</a></li>',
+        '<li><a href="/enemies/">Bestiary</a></li>',
+        '<li><a href="/strategies/">Strategies</a></li>',
+        '<li><a href="/guides/">Guides</a></li>',
       '</ul>',
       extra,
       '<h3>Did you know?</h3>',

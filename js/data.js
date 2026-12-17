@@ -250,44 +250,69 @@
     {
       "id": "sir-whiskers",
       "name": "Sir Whiskers",
-      "emoji": "🐱",
-      "type": "fire",
-      "rarity": "common",
-      "sex": "M",
-      "hp": 32,
-      "speed": 4,
-      "stats": {
-        "attack": 75,
-        "defense": 40,
-        "magic": 85,
-        "speed": 55,
-        "luck": 30
-      },
-      "traits": [
-        "Pyromancer",
-        "Hot-Tempered"
-      ],
-      "genes": [
-        "FF",
-        "Hh",
-        "Tt"
-      ],
-      "abilities": [
-        "singe"
-      ],
-      "lore": "A starter cat most players accidentally turn into a carry. Fire builds snowball hard early, and Sir Whiskers abuses that better than almost anything else before midgame scaling kicks in.",
-      "role": "Check the abilities on this cat in your current run before choosing a role.",
-      "meta": "Dominates pre-Crypt with Soak setups. Falls off hard once curse debuffs become common.",
-      "community": "Many players drop him too early. He remains viable if built around sustained burn damage rather than burst.",
-      "synergies": [
-        "mittens",
-        "sprinkles",
-        "goldie"
-      ],
-      "counters": [
-        "Tree Husk (without Soak)",
-        "Curse stacking"
-      ]
+      "abilities": [],
+      "example": {
+        "topic": "Can this Mage afford Fire Blast?",
+        "summary": "Compare the mana cost of Fire Blast with current mana, mana capacity and end-of-turn recovery.",
+        "lead": "Sir Whiskers is a nickname for this example. We could not verify a fixed starter with that name in the tutorial records. Use the cat and spell values in your own run.",
+        "sections": [
+          [
+            "Check the spell before choosing a target",
+            "A Mage collar affects the abilities offered after battles. If your cat has Fire Blast, check its displayed cost. The base spell costs 7 mana and applies Burn in an area. A name alone does not tell you which spells a cat knows."
+          ],
+          [
+            "Separate a low balance from a low limit",
+            "Charisma affects maximum mana. The standard cap is three times Charisma. Intelligence affects mana recovery at the end of a turn. Check both the cap and the recovery amount before deciding to wait."
+          ],
+          [
+            "Two cats with the same current mana",
+            "Suppose each cat holds 5 mana and recovers 2 at the end of its turn. The first has 2 Charisma, so its cap is 6. It can only keep 6 mana, one short of the spell. The second has 3 Charisma and a cap of 9. With no spending or other effects, it reaches 7 and can cover the base cost."
+          ],
+          [
+            "Choose your next action",
+            "Waiting for one recovery works for the second cat. For the first, look for an affordable action or a way to raise the cap. Recheck the displayed numbers if an effect changes the cost or your stats."
+          ]
+        ],
+        "next": [
+          "Compare Fire Blast and Fire Blast+ damage",
+          "/abilities/fireball/"
+        ],
+        "sources": [
+          {
+            "label": "Tutorial cats and starting abilities",
+            "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/tutorial_cats"
+          },
+          {
+            "label": "Named special stray records",
+            "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/special_strays"
+          },
+          {
+            "label": "Random names and the list of possible names",
+            "url": "https://mewgenics.wiki.gg/wiki/Cats/Name_List"
+          },
+          {
+            "label": "Collars and class ability rewards",
+            "url": "https://mewgenics.wiki.gg/wiki/Classes"
+          },
+          {
+            "label": "Speed, initiative and mana stats",
+            "url": "https://mewgenics.wiki.gg/wiki/Stats"
+          },
+          {
+            "label": "Round order, tied initiative and default actions",
+            "url": "https://mewgenics.wiki.gg/wiki/Battle"
+          },
+          {
+            "label": "Fire Blast cost and Burn",
+            "url": "https://mewgenics.wiki.gg/wiki/Fire_Blast"
+          },
+          {
+            "label": "Mage ability data for Fireball",
+            "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/abilities/mage_abilities"
+          }
+        ],
+        "reviewed": "2026-12-17"
+      }
     },
     {
       "id": "mittens",
@@ -365,43 +390,61 @@
     {
       "id": "phantom",
       "name": "Phantom",
-      "emoji": "🐈‍⬛",
-      "type": "dark",
-      "rarity": "uncommon",
-      "sex": "F",
-      "hp": 22,
-      "speed": 6,
-      "stats": {
-        "attack": 80,
-        "defense": 25,
-        "magic": 60,
-        "speed": 95,
-        "luck": 50
-      },
-      "traits": [
-        "Stealth",
-        "Nine-Lives"
-      ],
-      "genes": [
-        "DD",
-        "mm",
-        "Ll"
-      ],
-      "abilities": [
-        "curse-claw"
-      ],
-      "lore": "You will not see Phantom coming. You will see a shape leave.",
-      "role": "Check the abilities on this cat in your current run before choosing a role.",
-      "meta": "Speed stacking became significantly stronger after AP changes in v0.7, making Phantom a staple in aggressive comps.",
-      "synergies": [
-        "tornado",
-        "oracle"
-      ],
-      "counters": [
-        "Root",
-        "Armor stacking",
-        "Slow biomes"
-      ]
+      "abilities": [],
+      "example": {
+        "topic": "Shadow or Shadowstep?",
+        "summary": "Check which teleport your cat has, what it costs and whether you can get back out.",
+        "lead": "Phantom appears in the random name list. Before trying a flank, check your cat’s own abilities. Two similar Thief effects use different resources.",
+        "sections": [
+          [
+            "Look at the movement action",
+            "If your cat has the ZIP! passive, its move becomes Shadowstep. You can teleport past intervening obstacles to a valid destination. ZIP!+ gives one extra movement use each turn. A Thief collar can affect the abilities you are offered, so look for the passive itself before committing."
+          ],
+          [
+            "Look at the spell list",
+            "Shadow is an active spell. It costs 4 mana and puts the caster behind a unit. Try the target before you spend anything on the approach. The spell needs an available landing tile directly behind the unit."
+          ],
+          [
+            "Plan the return trip",
+            "Imagine Phantom has base ZIP!, one available move and no other way to reposition. Teleporting in uses the only move. With ZIP!+ under the same conditions, two uses minus one leaves one. Check that a safe destination is within reach before counting on that exit."
+          ],
+          [
+            "When to stay put",
+            "If Shadow cannot place you behind the target and your only move would leave you exposed, wait for a better approach. A familiar name tells you nothing about the escape options in this fight."
+          ]
+        ],
+        "next": [
+          "Check the landing tile and follow-up attack",
+          "/strategies/shadow-flank/"
+        ],
+        "sources": [
+          {
+            "label": "Random names and the list of possible names",
+            "url": "https://mewgenics.wiki.gg/wiki/Cats/Name_List"
+          },
+          {
+            "label": "Collars and class ability rewards",
+            "url": "https://mewgenics.wiki.gg/wiki/Classes"
+          },
+          {
+            "label": "ZIP! and the extra movement on ZIP!+",
+            "url": "https://mewgenics.wiki.gg/wiki/ZIP!"
+          },
+          {
+            "label": "Thief passive data for Zip",
+            "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/passives/thief_passives"
+          },
+          {
+            "label": "Shadow spell, targeting and upgrade",
+            "url": "https://mewgenics.wiki.gg/wiki/Shadow"
+          },
+          {
+            "label": "Shadow and Shadow2 targeting records",
+            "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/abilities/thief_abilities"
+          }
+        ],
+        "reviewed": "2026-12-17"
+      }
     },
     {
       "id": "goldie",
@@ -469,31 +512,57 @@
     {
       "id": "tornado",
       "name": "Tornado",
-      "emoji": "🐈",
-      "type": "air",
-      "rarity": "rare",
-      "sex": "M",
-      "hp": 24,
-      "speed": 7,
-      "stats": {
-        "attack": 65,
-        "defense": 30,
-        "magic": 75,
-        "speed": 100,
-        "luck": 40
-      },
-      "traits": [
-        "Swift",
-        "Restless"
-      ],
-      "genes": [
-        "Aa",
-        "SS",
-        "tt"
-      ],
       "abilities": [],
-      "lore": "Cannot sit still. Has fallen off three different bookshelves in one combat round.",
-      "role": "Fast skirmisher. Acts twice before slow enemies move."
+      "example": {
+        "topic": "Who acts first?",
+        "summary": "Work out how Speed changes initiative and when the turn order can surprise you.",
+        "lead": "Tornado appears in the random name list. Read the turn order before relying on a fast cat to act twice. Speed helps determine who acts first. A second turn requires a separate reason.",
+        "sections": [
+          [
+            "Compare two cats",
+            "For an ordinary initiative calculation, add twice the unit’s Speed to its base initiative. Suppose both cats have a base of zero. If Tornado has Speed 7 and an ally has Speed 5, their initiatives are 14 and 10. Tornado goes first among the pair."
+          ],
+          [
+            "Check the tie",
+            "Give the ally 2 more Speed before the round starts. Both now have Speed 7 and initiative 14. Ties are resolved randomly. If the ally must act first to set up a hit, wait to see the order before committing to that plan."
+          ],
+          [
+            "Read the enemy turns too",
+            "Some enemies have fixed initiative and some get bonus turns. Speed changes can also alter the order during the round. Check the next enemy portrait after a change, especially if you were counting on two allies acting together."
+          ],
+          [
+            "Movement versus another turn",
+            "A normal turn gives one movement action and one basic attack by default. ZIP!+ grants an extra movement use. That extra move alone gives you no additional basic attack."
+          ]
+        ],
+        "next": [
+          "Compare ZIP! and ZIP!+ movement",
+          "/abilities/shadow-step/"
+        ],
+        "sources": [
+          {
+            "label": "Random names and the list of possible names",
+            "url": "https://mewgenics.wiki.gg/wiki/Cats/Name_List"
+          },
+          {
+            "label": "Speed, initiative and mana stats",
+            "url": "https://mewgenics.wiki.gg/wiki/Stats"
+          },
+          {
+            "label": "Round order, tied initiative and default actions",
+            "url": "https://mewgenics.wiki.gg/wiki/Battle"
+          },
+          {
+            "label": "ZIP! and the extra movement on ZIP!+",
+            "url": "https://mewgenics.wiki.gg/wiki/ZIP!"
+          },
+          {
+            "label": "Thief passive data for Zip",
+            "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/passives/thief_passives"
+          }
+        ],
+        "reviewed": "2026-12-17"
+      }
     },
     {
       "id": "mossback",
@@ -1085,8 +1154,8 @@
   "searchIndex": [
     {
       "title": "Sir Whiskers",
-      "sub": "Cat",
-      "href": "/cats/sir-whiskers"
+      "sub": "Example · Can this Mage afford Fire Blast?",
+      "href": "/cats/sir-whiskers/"
     },
     {
       "title": "Mittens",
@@ -1100,8 +1169,8 @@
     },
     {
       "title": "Phantom",
-      "sub": "Cat",
-      "href": "/cats/phantom"
+      "sub": "Example · Shadow or Shadowstep?",
+      "href": "/cats/phantom/"
     },
     {
       "title": "Goldie",
@@ -1115,8 +1184,8 @@
     },
     {
       "title": "Tornado",
-      "sub": "Cat",
-      "href": "/cats/tornado"
+      "sub": "Example · Who acts first?",
+      "href": "/cats/tornado/"
     },
     {
       "title": "Mossback",

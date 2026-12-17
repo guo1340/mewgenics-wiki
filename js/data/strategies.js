@@ -16,14 +16,65 @@
   {
     "id": "shadow-flank",
     "title": "Shadow Flank",
-    "author": "community",
     "tags": [
-      "dark",
-      "speed",
-      "high-skill"
+      "Thief",
+      "positioning"
     ],
-    "summary": "High-mobility assassination comp built around Shadow Step.",
-    "body": "Two Dark or Air cats with Shadow Step. Open by teleporting both behind enemy ranged units. Take them out in one round before they can act. Best with Phantom + Tornado. Falls apart if you can't one-shot the back line — bring Lucky Bell to stabilize crit damage."
+    "summary": "Use the Thief’s Shadow spell to set up a hit without spending its upgraded effect on the approach.",
+    "example": {
+      "topic": "Shadow Flank",
+      "summary": "Use the Thief’s Shadow spell to set up a hit without spending its upgraded effect on the approach.",
+      "lead": "Check the landing tile first. Shadow needs a free destination behind a unit and costs 4 mana. The names Phantom and Tornado are random possibilities, so choose your flanker by the ability it has.",
+      "sections": [
+        [
+          "Check your angle",
+          "Look directly behind the target. Try a different target if that tile is occupied or the spell does not offer it. With no range modifiers, Shadow reaches up to four tiles and Shadow+ reaches up to six. Check the highlighted destination before casting."
+        ],
+        [
+          "Count mana before moving",
+          "Suppose you have 6 mana and want to cast another spell that costs 3. Shadow uses 4, leaving only 2. With costs unchanged and no extra mana gain, you are one short. Consider an unused basic attack instead."
+        ],
+        [
+          "Make the next action count",
+          "Shadow+ increases critical chance for the next action. Moving or using a non-damaging ability can consume the bonus. If the intended attack is ready and the landing tile lets you use it, attack immediately after the teleport."
+        ],
+        [
+          "If you have ZIP! instead",
+          "ZIP! changes the movement action to Shadowstep. Look for a selectable tile that puts you in reach. Do not count on the critical chance effect from Shadow+ when using a different ability."
+        ]
+      ],
+      "next": [
+        "Compare the two teleports with Phantom",
+        "/cats/phantom/"
+      ],
+      "sources": [
+        {
+          "label": "Random names and the list of possible names",
+          "url": "https://mewgenics.wiki.gg/wiki/Cats/Name_List"
+        },
+        {
+          "label": "Shadow spell, targeting and upgrade",
+          "url": "https://mewgenics.wiki.gg/wiki/Shadow"
+        },
+        {
+          "label": "Shadow and Shadow2 targeting records",
+          "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/abilities/thief_abilities"
+        },
+        {
+          "label": "ZIP! and the extra movement on ZIP!+",
+          "url": "https://mewgenics.wiki.gg/wiki/ZIP!"
+        },
+        {
+          "label": "Thief passive data for Zip",
+          "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/passives/thief_passives"
+        },
+        {
+          "label": "Round order, tied initiative and default actions",
+          "url": "https://mewgenics.wiki.gg/wiki/Battle"
+        }
+      ],
+      "reviewed": "2026-12-17"
+    }
   },
   {
     "id": "rooted-tank",

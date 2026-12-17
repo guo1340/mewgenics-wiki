@@ -127,7 +127,7 @@ function routeInfo(route) {
     '/genetics': ['Genetics - Mewgenics Wiki', stripTags(D.pages.genetics?.body)],
     '/breeding': ['Breeding - Mewgenics Wiki', stripTags(D.pages.breeding?.body)],
     '/combat': ['Combat - Mewgenics Wiki', stripTags(D.pages.combat?.body)],
-    '/cats': ['Cats - Mewgenics Wiki', 'All known Mewgenics cats with stats, traits, genes, abilities, synergies, counters, and roles.'],
+    '/cats': ['Cats - Mewgenics Wiki', 'Choose a cat by its actual spells, mana and turn order. Read three battle examples and find older profiles awaiting verification.'],
     '/abilities': ['Abilities - Mewgenics Wiki', 'Compare Fire Blast damage, Tail Whip reach, Gust targeting and Shadowstep movement. Filter reviewed guides and unverified names.'],
     '/items': ['Items - Mewgenics Wiki', 'Mewgenics item database with rarity, slot, effects, and build notes.'],
     '/enemies': ['Enemies - Mewgenics Wiki', 'Bestiary of Mewgenics enemies, locations, weaknesses, and tactical notes.'],
@@ -165,6 +165,9 @@ function routeInfo(route) {
   const spec = maps[section];
   if (spec) {
     const item = (D[spec[0]] || []).find((x) => x.id === id);
+    if (section === 'cats' && item?.example) {
+      return [`${item.name} · ${item.example.topic} - Mewgenics Wiki`, item.example.summary];
+    }
     if (section === 'abilities' && item && !(item.lastUpdated && item.sources?.length)) {
       return [`${item.name} (unverified) - Mewgenics Wiki`, `The ${item.name} entry is unverified. Check your current in-game tooltip before relying on its effects.`];
     }
@@ -197,6 +200,11 @@ function headBlock(route) {
   ].join('\n    ');
 }
 
+// Directory pages are served at the trailing-slash URL. Leave files and fragments intact.
+function directPageLinks(html) {
+  return html.replace(/(<a\b[^>]*?\shref=["'])(\/[\w-]+(?:\/[\w-]+)*)(?=["'?#])/gi, '$1$2/');
+}
+
 function buildPage(template, route) {
   const rendered = renderRoute(route);
   let html = template.replace(/\s*<script defer src="\/js\/hub-news\.js"><\/script>/g, '');
@@ -217,7 +225,7 @@ function buildPage(template, route) {
   html = html.replace(/<aside class="right" id="rightNav">[\s\S]*?<\/aside>/, '<aside class="right" id="rightNav">' + rendered.right + '</aside>');
   html = html.replace(/<main id="main">[\s\S]*?<\/main>/, '<main id="main">' + rendered.main + '</main>');
   html = html.replace(/<footer class="site"(?: id="siteFooter")?>[\s\S]*?<\/footer>/, '<footer class="site" id="siteFooter">' + rendered.footer + '</footer>');
-  return html.replace(/[ \t]+$/gm, '');
+  return directPageLinks(html).replace(/[ \t]+$/gm, '');
 }
 
 function routes() {
@@ -242,7 +250,7 @@ function outPath(route) {
 function writeSitemap(allRoutes) {
   // Keep the previous publication date unless the article itself changed.
   const updated = new Set(['/', '/patches', '/contact', '/abilities', ...D.abilities.map(a => '/abilities/' + a.id),
-    '/cats/tornado', '/cats/phantom', '/cats/rustback', '/cats/goldie', '/cats/midnight', '/cats/sir-whiskers']);
+    '/cats', '/strategies', '/strategies/shadow-flank', '/cats/tornado', '/cats/phantom', '/cats/rustback', '/cats/goldie', '/cats/midnight', '/cats/sir-whiskers']);
   const urls = allRoutes.map((route) => {
     const depth = route.split('/').filter(Boolean).length;
     const loc = publicUrl(route);

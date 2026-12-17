@@ -42,7 +42,7 @@
   }[c]));
   const byId = (arr, id) => arr.find((x) => x.id === id);
   const tag = (text, cls) => `<span class="tag ${esc(cls || '')}">${esc(text)}</span>`;
-  const link = (href, text, attrs = '') => `<a href="${esc(href)}" ${attrs}>${esc(text)}</a>`;
+  const link = (href, text, attrs = '') => `<a href="${esc(pageHref(href))}" ${attrs}>${esc(text)}</a>`;
   const titleCase = (s) => String(s || '').replace(/[-_]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 
   const IMG = {
@@ -326,74 +326,74 @@
 
       <h3 class="section-kicker">Featured Guides</h3>
       <div class="cards featured-guides">
-        <a class="card" href="/guides/beginner-guide"><div class="icon">${SVG.book}</div><h4>Beginner Guide</h4><p>What to do in the first hours, which mistakes matter, and when to protect a bloodline instead of forcing a run.</p></a>
-        <a class="card" href="/guides/genetics-guide"><div class="icon">${SVG.dna}</div><h4>Genetics Guide</h4><p>Inheritance priorities, breeding goals, and how to think about clean long-term lines.</p></a>
-        <a class="card" href="/guides/mutations-guide"><div class="icon">${SVG.sparkle}</div><h4>Mutation Guide</h4><p>Which mutations are worth building around, which ones need caution, and how to avoid polluting a line.</p></a>
-        <a class="card" href="/guides/team-building"><div class="icon">${SVG.swords}</div><h4>Team Building Guide</h4><p>Balanced teams, carries, support cats, tanks, and when to specialize.</p></a>
+        <a class="card" href="/guides/beginner-guide/"><div class="icon">${SVG.book}</div><h4>Beginner Guide</h4><p>What to do in the first hours, which mistakes matter, and when to protect a bloodline instead of forcing a run.</p></a>
+        <a class="card" href="/guides/genetics-guide/"><div class="icon">${SVG.dna}</div><h4>Genetics Guide</h4><p>Inheritance priorities, breeding goals, and how to think about clean long-term lines.</p></a>
+        <a class="card" href="/guides/mutations-guide/"><div class="icon">${SVG.sparkle}</div><h4>Mutation Guide</h4><p>Which mutations are worth building around, which ones need caution, and how to avoid polluting a line.</p></a>
+        <a class="card" href="/guides/team-building/"><div class="icon">${SVG.swords}</div><h4>Team Building Guide</h4><p>Balanced teams, carries, support cats, tanks, and when to specialize.</p></a>
       </div>
 
       <div class="page">
         <h2>New Player Resources</h2>
         <div class="cards">
-          <a class="card" href="/guides/beginner-guide"><h4>Start here first</h4><p>A practical first-hours plan for avoiding the most expensive beginner mistakes.</p></a>
-          <a class="card" href="/combat"><h4>Combat basics</h4><p>Learn target priority, movement, status control, and why action economy wins fights.</p></a>
-          <a class="card" href="/breeding"><h4>Breeding basics</h4><p>Understand why strong parents and clean goals matter more than random pairing.</p></a>
-          <a class="card" href="/classes"><h4>Pick simple classes</h4><p>Fighter, Tank, Hunter, and Mage-style roles are easier first than fragile combo teams.</p></a>
+          <a class="card" href="/guides/beginner-guide/"><h4>Start here first</h4><p>A practical first-hours plan for avoiding the most expensive beginner mistakes.</p></a>
+          <a class="card" href="/combat/"><h4>Combat basics</h4><p>Learn target priority, movement, status control, and why action economy wins fights.</p></a>
+          <a class="card" href="/breeding/"><h4>Breeding basics</h4><p>Understand why strong parents and clean goals matter more than random pairing.</p></a>
+          <a class="card" href="/classes/"><h4>Pick simple classes</h4><p>Fighter, Tank, Hunter, and Mage-style roles are easier first than fragile combo teams.</p></a>
         </div>
       </div>
 
       <div class="page">
         <h2>Popular Pages</h2>
         <div class="chip-list">
-          <a class="chip" href="/guides/beginner-guide">Beginner Priorities</a>
-          <a class="chip" href="/guides/team-building">Best Early Team Structure</a>
-          <a class="chip" href="/guides/mutations-guide">Most Useful Mutations</a>
-          <a class="chip" href="/guides/genetics-guide">Genetics Priorities</a>
-          <a class="chip" href="/strategies">Community Strategies</a>
+          <a class="chip" href="/guides/beginner-guide/">Beginner Priorities</a>
+          <a class="chip" href="/guides/team-building/">Best Early Team Structure</a>
+          <a class="chip" href="/guides/mutations-guide/">Most Useful Mutations</a>
+          <a class="chip" href="/guides/genetics-guide/">Genetics Priorities</a>
+          <a class="chip" href="/strategies/">Community Strategies</a>
         </div>
       </div>
 
       <div class="page">
         <h2>Community Favorites</h2>
         <div class="cards">
-          <a class="card" href="/strategies/burn-stack"><h4>Burn Stack</h4><p>Simple, explosive, and easy to understand once you learn how Soak amplifies fire pressure.</p></a>
-          <a class="card" href="/strategies/rooted-tank"><h4>Rooted Tank</h4><p>A slower but forgiving team shape for players who prefer control and survival.</p></a>
-          <a class="card" href="/strategies/mark-and-execute"><h4>Mark and Execute</h4><p>A burst plan built around timing, Luck scaling, and deleting priority threats.</p></a>
+          <a class="card" href="/strategies/burn-stack/"><h4>Burn Stack</h4><p>Simple, explosive, and easy to understand once you learn how Soak amplifies fire pressure.</p></a>
+          <a class="card" href="/strategies/rooted-tank/"><h4>Rooted Tank</h4><p>A slower but forgiving team shape for players who prefer control and survival.</p></a>
+          <a class="card" href="/strategies/mark-and-execute/"><h4>Mark and Execute</h4><p>A burst plan built around timing, Luck scaling, and deleting priority threats.</p></a>
         </div>
       </div>
 
       <h3 class="section-kicker">Jump in</h3>
       <div class="cards">
-        <a class="card" href="/getting-started"><div class="icon">${SVG.paw}</div><h4>Getting Started</h4><p>Your first run, in plain English.</p></a>
-        <a class="card" href="/cats"><div class="icon">${SVG.cat}</div><h4>Cats Database</h4><p>${D.cats.length} entries with stats and abilities.</p></a>
-        <a class="card" href="/genetics"><div class="icon">${SVG.dna}</div><h4>Genetics</h4><p>How genes pass, mutate, and stack.</p></a>
-        <a class="card" href="/breeding"><div class="icon">${SVG.heart}</div><h4>Breeding</h4><p>Pairings, litters, and inheritance.</p></a>
-        <a class="card" href="/combat"><div class="icon">${SVG.swords}</div><h4>Combat</h4><p>Positioning, status and matchups.</p></a>
-        <a class="card" href="/classes"><div class="icon">${SVG.paw}</div><h4>Classes</h4><p>${(D.classes || []).length} class roles and build notes.</p></a>
-        <a class="card" href="/mutations"><div class="icon">${SVG.dna}</div><h4>Mutations</h4><p>${(D.mutations || []).length} body-part effects and breeding notes.</p></a>
-        <a class="card" href="/abilities"><div class="icon">${SVG.sparkle}</div><h4>Abilities</h4><p>Selected ability guides and review status.</p></a>
-        <a class="card" href="/items"><div class="icon">${SVG.pouch}</div><h4>Items</h4><p>${D.items.length} pieces of gear &amp; treats.</p></a>
-        <a class="card" href="/enemies"><div class="icon">${SVG.skull}</div><h4>Bestiary</h4><p>${D.enemies.length} enemies &amp; their tactics.</p></a>
-        <a class="card" href="/biomes"><div class="icon">${SVG.landmark}</div><h4>Biomes</h4><p>${(D.biomes || []).length} route plans and hazard notes.</p></a>
-        <a class="card" href="/strategies"><div class="icon">${SVG.book}</div><h4>Strategies</h4><p>Builds &amp; comp ideas.</p></a>
+        <a class="card" href="/getting-started/"><div class="icon">${SVG.paw}</div><h4>Getting Started</h4><p>Your first run, in plain English.</p></a>
+        <a class="card" href="/cats/"><div class="icon">${SVG.cat}</div><h4>Cat examples</h4><p>Compare spells, movement options and turn order.</p></a>
+        <a class="card" href="/genetics/"><div class="icon">${SVG.dna}</div><h4>Genetics</h4><p>How genes pass, mutate, and stack.</p></a>
+        <a class="card" href="/breeding/"><div class="icon">${SVG.heart}</div><h4>Breeding</h4><p>Pairings, litters, and inheritance.</p></a>
+        <a class="card" href="/combat/"><div class="icon">${SVG.swords}</div><h4>Combat</h4><p>Positioning, status and matchups.</p></a>
+        <a class="card" href="/classes/"><div class="icon">${SVG.paw}</div><h4>Classes</h4><p>${(D.classes || []).length} class roles and build notes.</p></a>
+        <a class="card" href="/mutations/"><div class="icon">${SVG.dna}</div><h4>Mutations</h4><p>${(D.mutations || []).length} body-part effects and breeding notes.</p></a>
+        <a class="card" href="/abilities/"><div class="icon">${SVG.sparkle}</div><h4>Abilities</h4><p>Selected ability guides and review status.</p></a>
+        <a class="card" href="/items/"><div class="icon">${SVG.pouch}</div><h4>Items</h4><p>${D.items.length} pieces of gear &amp; treats.</p></a>
+        <a class="card" href="/enemies/"><div class="icon">${SVG.skull}</div><h4>Bestiary</h4><p>${D.enemies.length} enemies &amp; their tactics.</p></a>
+        <a class="card" href="/biomes/"><div class="icon">${SVG.landmark}</div><h4>Biomes</h4><p>${(D.biomes || []).length} route plans and hazard notes.</p></a>
+        <a class="card" href="/strategies/"><div class="icon">${SVG.book}</div><h4>Strategies</h4><p>Builds &amp; comp ideas.</p></a>
       </div>
 
       <div class="page">
         <h2>Run Planner</h2>
         <div class="breadcrumb">Fast routes through the parts of the game players check most.</div>
         <div class="cards">
-          <a class="card" href="/breeding"><h4>Bloodline checklist</h4><p>Track dominant genes, recessive traits, mutation risk, disorders, and which parents should be retired before a bad litter snowballs.</p></a>
-          <a class="card" href="/combat"><h4>Battle fundamentals</h4><p>Plan movement lanes and target priority before a fight.</p></a>
-          <a class="card" href="/biomes"><h4>Biome scouting</h4><p>Compare route hazards, loot pressure, enemy types, and which team shapes handle each biome cleanly.</p></a>
-          <a class="card" href="/genes"><h4>Gene reference</h4><p>Use the gene table when deciding whether a promising kitten is a keeper, a breeder, or a short-lived tactical experiment.</p></a>
+          <a class="card" href="/breeding/"><h4>Bloodline checklist</h4><p>Track dominant genes, recessive traits, mutation risk, disorders, and which parents should be retired before a bad litter snowballs.</p></a>
+          <a class="card" href="/combat/"><h4>Battle fundamentals</h4><p>Plan movement lanes and target priority before a fight.</p></a>
+          <a class="card" href="/biomes/"><h4>Biome scouting</h4><p>Compare route hazards, loot pressure, enemy types, and which team shapes handle each biome cleanly.</p></a>
+          <a class="card" href="/genes/"><h4>Gene reference</h4><p>Use the gene table when deciding whether a promising kitten is a keeper, a breeder, or a short-lived tactical experiment.</p></a>
         </div>
         <h3>Recommended first reads</h3>
         <div class="chip-list">
-          <a class="chip" href="/getting-started">Getting Started</a>
-          <a class="chip" href="/cats/sir-whiskers">Sir Whiskers</a>
-          <a class="chip" href="/abilities/soak">Soak</a>
-          <a class="chip" href="/items/spiked-collar">Spiked Collar</a>
-          <a class="chip" href="/strategies/burn-stack">Burn Stack</a>
+          <a class="chip" href="/getting-started/">Getting Started</a>
+          <a class="chip" href="/cats/sir-whiskers/">Can your Mage afford Fire Blast?</a>
+          <a class="chip" href="/abilities/soak/">Soak</a>
+          <a class="chip" href="/items/spiked-collar/">Spiked Collar</a>
+          <a class="chip" href="/strategies/burn-stack/">Burn Stack</a>
         </div>
       </div>
 
@@ -408,7 +408,7 @@
           <ul>${D.patches[0].changes.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
         </div>
         <p><a href="${esc(D.patches[0].source)}">Developer announcement</a></p>
-        <p><a href="/patches">Browse the patch archive →</a></p>
+        <p><a href="/patches/">Browse the patch archive →</a></p>
       </div>
 
       ${adSlot('in-article')}
@@ -419,12 +419,12 @@
         <table class="data">
           <thead><tr><th>Section</th><th class="num">Entries</th><th>Use it for</th></tr></thead>
           <tbody>
-            <tr><td><a href="/cats">Cats</a></td><td class="num">${D.cats.length}</td><td>Stats, traits, roles, synergies, counters, and inherited genes.</td></tr>
-            <tr><td><a href="/abilities">Abilities</a></td><td class="num">${D.abilities.length}</td><td>Selected entries, including <a href="/abilities/gust">Gust and Gust+ targeting</a>.</td></tr>
-            <tr><td><a href="/items">Items</a></td><td class="num">${D.items.length}</td><td>Gear slots, rarity, build notes, and where items matter.</td></tr>
-            <tr><td><a href="/enemies">Bestiary</a></td><td class="num">${D.enemies.length}</td><td>Threat ratings, locations, weaknesses, and encounter planning.</td></tr>
-            <tr><td><a href="/mutations">Mutations</a></td><td class="num">${(D.mutations || []).length}</td><td>Body-part effects, breeding notes, and tactical tradeoffs.</td></tr>
-            <tr><td><a href="/biomes">Biomes</a></td><td class="num">${(D.biomes || []).length}</td><td>Route hazards, tier planning, and team composition advice.</td></tr>
+            <tr><td><a href="/cats/">Cats</a></td><td class="num">${D.cats.length}</td><td>Battle examples and older profiles awaiting review.</td></tr>
+            <tr><td><a href="/abilities/">Abilities</a></td><td class="num">${D.abilities.length}</td><td>Selected entries, including <a href="/abilities/gust/">Gust and Gust+ targeting</a>.</td></tr>
+            <tr><td><a href="/items/">Items</a></td><td class="num">${D.items.length}</td><td>Gear slots, rarity, build notes, and where items matter.</td></tr>
+            <tr><td><a href="/enemies/">Bestiary</a></td><td class="num">${D.enemies.length}</td><td>Threat ratings, locations, weaknesses, and encounter planning.</td></tr>
+            <tr><td><a href="/mutations/">Mutations</a></td><td class="num">${(D.mutations || []).length}</td><td>Body-part effects, breeding notes, and tactical tradeoffs.</td></tr>
+            <tr><td><a href="/biomes/">Biomes</a></td><td class="num">${(D.biomes || []).length}</td><td>Route hazards, tier planning, and team composition advice.</td></tr>
           </tbody>
         </table>
       </div>
@@ -434,7 +434,7 @@
   function renderCatCardInline(c) {
     if (!c) return '';
     return `
-      <a class="card" href="/cats/${esc(c.id)}" style="display:flex;gap:14px;align-items:center;">
+      <a class="card" href="/cats/${esc(c.id)}/" style="display:flex;gap:14px;align-items:center;">
         ${spriteMedium(c)}
         <div style="flex:1;min-width:0;">
           <h4>${esc(c.name)} ${tag(c.rarity, c.rarity)}</h4>
@@ -474,7 +474,7 @@
         <p class="lede">These are the high-value strategy pages: beginner planning, genetics, mutations, team building, and decision-making topics that help players decide what to actually do.</p>
         <div class="guide-grid">
           ${guides.map(g => `
-            <a class="card guide-card" href="/guides/${esc(g.id)}">
+            <a class="card guide-card" href="/guides/${esc(g.id)}/">
               <span class="guide-priority">${esc(g.priority || g.category || 'Guide')}</span>
               <h4>${esc(g.title)}</h4>
               <p>${esc(g.summary)}</p>
@@ -491,12 +491,12 @@
     const guide = (D.guides || []).find(g => g.id === id);
     if (!guide) return render404(id);
     const related = (guide.related || []).map(r => `
-      <a class="chip" href="${esc(r.href)}">${esc(r.title)}</a>
+      <a class="chip" href="${esc(pageHref(r.href))}">${esc(r.title)}</a>
     `).join('');
     main.innerHTML = `
       ${adSlot('banner')}
       <article class="page guide-page">
-        <div class="breadcrumb"><a href="/">Home</a> / <a href="/guides">Guides</a> / ${esc(guide.title)}</div>
+        <div class="breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / ${esc(guide.title)}</div>
         <p class="eyebrow">${esc(guide.category || 'Guide')}</p>
         <h1>${esc(guide.title)}</h1>
         <p class="lede">${esc(guide.summary)}</p>
@@ -516,6 +516,8 @@
      CATS
      ============================================================ */
   function renderCatsList() {
+    const examples = D.cats.filter(c => c.example);
+    const legacy = D.cats.filter(c => !c.example);
     const stateKey = 'cats-filters';
     const state = loadState(stateKey, { type: 'all', rarity: 'all', search: '', sort: 'name', dir: 'asc' });
 
@@ -524,7 +526,16 @@
       <div class="page">
         <h1>Cats</h1>
         <div class="breadcrumb">Home / Cats</div>
-        <p>Each cat has a unique combination of base stats, traits, and inherited genes. Click any name for full detail.</p>
+        <p>Check your cat’s actual stats and abilities before planning a turn. Cats can receive <a href="https://mewgenics.wiki.gg/wiki/Cats/Name_List">random names</a>. Use these names as examples.</p>
+        <div class="cards">
+          ${examples.map(c => `
+            <a class="card" href="/cats/${esc(c.id)}/">
+              <h4>${esc(c.name)} · ${esc(c.example.topic)}</h4>
+              <p>${esc(c.example.summary)}</p>
+            </a>`).join('')}
+        </div>
+        <h2>Older profiles awaiting review</h2>
+        <p class="callout warn">The names, labels, stats and traits in this older table are unverified. Use the values in your own save for decisions.</p>
 
         <div class="toolbar" id="catsToolbar">
           <div class="filter-group">
@@ -539,6 +550,7 @@
           <span class="result-count" id="resultCount"></span>
         </div>
 
+        <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Unverified cat profiles">
         <table class="data">
           <thead>
             <tr>
@@ -554,13 +566,14 @@
           </thead>
           <tbody id="catsBody"></tbody>
         </table>
+        </div>
       </div>
       ${adSlot('in-article')}
     `;
 
     function applyAndRender() {
       saveState(stateKey, state);
-      let rows = D.cats.slice();
+      let rows = legacy.slice();
       if (state.type !== 'all')   rows = rows.filter(c => c.type === state.type);
       if (state.rarity !== 'all') rows = rows.filter(c => c.rarity === state.rarity);
       if (state.search) {
@@ -590,7 +603,7 @@
         ? `<tr><td colspan="8"><div class="empty-result">No cats match those filters.</div></td></tr>`
         : rows.map(c => `
           <tr>
-            <td><a href="/cats/${esc(c.id)}" class="row-link">${spriteMini(c)} ${esc(c.name)}</a></td>
+            <td><a href="/cats/${esc(c.id)}/" class="row-link">${spriteMini(c)} ${esc(c.name)}</a></td>
             <td>${tag(c.type, c.type)}</td>
             <td>${tag(c.rarity, c.rarity)}</td>
             <td class="num">${c.hp}</td>
@@ -601,7 +614,7 @@
           </tr>
         `).join('');
 
-      $('#resultCount').textContent = `${rows.length} of ${D.cats.length}`;
+      $('#resultCount').textContent = `${rows.length} of ${legacy.length} older profiles`;
       document.querySelectorAll('#catsToolbar [data-f="type"]').forEach(b => b.classList.toggle('active', b.dataset.v === state.type));
       document.querySelectorAll('#catsToolbar [data-f="rarity"]').forEach(b => b.classList.toggle('active', b.dataset.v === state.rarity));
       document.querySelectorAll('th.sortable').forEach(th => {
@@ -645,7 +658,7 @@
     if (!ids || !ids.length) return '';
     const cats = ids.map(id => lookupCat(id)).filter(Boolean);
     if (!cats.length) return '';
-    return `<div><h3>${label}</h3><div class="chip-list">${cats.map(c => `<a class="chip" href="/cats/${esc(c.id)}">${spriteMini(c)} ${esc(c.name)}</a>`).join('')}</div></div>`;
+    return `<div><h3>${label}</h3><div class="chip-list">${cats.map(c => `<a class="chip" href="/cats/${esc(c.id)}/">${spriteMini(c)} ${esc(c.name)}</a>`).join('')}</div></div>`;
   }
 
   function counterSection(label, items) {
@@ -653,9 +666,30 @@
     return `<div><h3>${label}</h3><div class="chip-list">${items.map(c => `<span class="chip">${esc(c)}</span>`).join('')}</div></div>`;
   }
 
+  function renderBattleExample(example, title, category, section) {
+    const review = esc(example.reviewed);
+    main.innerHTML = `
+      ${adSlot('banner')}
+      <article class="page guide-page">
+        <div class="breadcrumb"><a href="/${section}/">${category}</a> / Battle example</div>
+        <h1>${esc(title)}</h1>
+        <p class="lede">${esc(example.lead)}</p>
+        <div class="guide-body">
+          ${example.sections.map(([heading, body]) => `<h2>${esc(heading)}</h2><p>${esc(body)}</p>`).join('')}
+        </div>
+        <p class="callout tip"><a href="${esc(example.next[1])}">${esc(example.next[0])} →</a></p>
+        <h2>Sources and corrections</h2>
+        <p>Reviewed <time datetime="${review}">${review}</time>. The examples use hypothetical values. Mechanics and game data come from the community-maintained Mewgenics Wiki.</p>
+        <ul>${example.sources.map(ref => `<li><a href="${esc(ref.url)}">${esc(ref.label)}</a></li>`).join('')}</ul>
+        <p><a href="/contact/">Report a correction</a> with the game version and tooltip you see.</p>
+      </article>
+      ${adSlot('in-article')}`;
+  }
+
   function renderCatDetail(id) {
     const c = lookupCat(id);
     if (!c) return render404(id);
+    if (c.example) return renderBattleExample(c.example, c.name + ' · ' + c.example.topic, 'Cats', 'cats');
     const maxStat = 100;
     const statBar = (label, val) => `
       <div class="stat-bar">
@@ -667,7 +701,7 @@
     main.innerHTML = `
       ${adSlot('banner')}
       <div class="page">
-        <div class="breadcrumb"><a href="/cats">Cats</a> / ${esc(c.name)}</div>
+        <div class="breadcrumb"><a href="/cats/">Cats</a> / ${esc(c.name)}</div>
         <div class="detail-grid">
           <div>
             <h1>${esc(c.name)} ${tag(c.rarity, c.rarity)}</h1>
@@ -682,16 +716,16 @@
             </div>
             <h3>Abilities</h3>
             <div class="chip-list">
-              ${!(c.abilities || []).length ? '<a href="/abilities">Check the ability index</a>' : c.abilities.map(aid => {
+              ${!(c.abilities || []).length ? '<a href="/abilities/">Check the ability index</a>' : c.abilities.map(aid => {
                 const a = lookupAbility(aid);
-                return a ? `<a class="chip" href="/abilities/${esc(a.id)}">${esc(a.name)} <small>(unverified link)</small></a>` : '';
+                return a ? `<a class="chip" href="/abilities/${esc(a.id)}/">${esc(a.name)} <small>(unverified link)</small></a>` : '';
               }).join('')}
             </div>
             <h3>Traits</h3>
             <div class="chip-list">${(c.traits || []).map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>
             <h3>Genes</h3>
             <p>${(c.genes || []).map(g => `<code>${esc(g)}</code>`).join(' · ')}</p>
-            <p style="color:var(--muted);font-size:13px;">See <a href="/genetics">Genetics</a> for how to read these.</p>
+            <p style="color:var(--muted);font-size:13px;">See <a href="/genetics/">Genetics</a> for how to read these.</p>
             <h3>Suggested role</h3>
             <p>${esc(c.role)}</p>
             ${metaSection('Meta Relevance', c.meta)}
@@ -736,7 +770,7 @@
       <div class="page">
         <h1>Abilities</h1>
         <div class="breadcrumb">Home / Abilities</div>
-        <p>Compare <a href="/abilities/gust">Gust pushes</a> and <a href="/abilities/tail-whip">Tail Whip lines</a>, count <a href="/abilities/fireball">Fire Blast damage</a> or plan a <a href="/abilities/shadow-step">Shadowstep escape</a>. This partial list keeps unverified names separate from reviewed guides.</p>
+        <p>Compare <a href="/abilities/gust/">Gust pushes</a> and <a href="/abilities/tail-whip/">Tail Whip lines</a>, count <a href="/abilities/fireball/">Fire Blast damage</a> or plan a <a href="/abilities/shadow-step/">Shadowstep escape</a>. This partial list keeps unverified names separate from reviewed guides.</p>
 
         <div class="toolbar" id="abilTb">
           <div class="filter-group">
@@ -779,7 +813,7 @@
         ? `<tr><td colspan="2"><div class="empty-result">No abilities match.</div></td></tr>`
         : rows.map(a => `
           <tr>
-            <td><a href="/abilities/${esc(a.id)}" class="row-link">${esc(a.name)}</a></td>
+            <td><a href="/abilities/${esc(a.id)}/" class="row-link">${esc(a.name)}</a></td>
             <td>${reviewed(a)
               ? a.base ? esc(a.base) : `${esc(a.class)} &middot; ${esc(titleCase(a.type))} &middot; ${a.cost} mana &middot; Range ${a.range} &middot; ${a.damage} direct damage &middot; ${esc(a.effects.join(', '))}`
               : '<small>Unverified</small>'}</td>
@@ -815,7 +849,7 @@
       main.innerHTML = `
         ${adSlot('banner')}
         <article class="page">
-          <div class="breadcrumb"><a href="/abilities">Abilities</a> / Gust</div>
+          <div class="breadcrumb"><a href="/abilities/">Abilities</a> / Gust</div>
           <h1>Gust and Gust+</h1>
           <p>${esc(a.description)}</p>
           <div class="callout tip"><strong>${esc(a.class)} · ${esc(titleCase(a.type))} · ${a.cost} mana</strong><br>Choose the tile beside the unit you want to move. A unit standing on the chosen tile is outside the push.</div>
@@ -833,7 +867,7 @@
           <h2>Sources and corrections</h2>
           <p>Reviewed <time datetime="${esc(a.lastUpdated)}">${esc(a.lastUpdated)}</time> using the ability descriptions and Mage data below.</p>
           <ul>${a.sources.map(s => `<li><a href="${esc(s.url)}">${esc(s.label)}</a> · ${esc(s.site)}</li>`).join('')}</ul>
-          <p><a href="/contact">Report a correction</a> with your game version and the tooltip you see.</p>
+          <p><a href="/contact/">Report a correction</a> with your game version and the tooltip you see.</p>
         </article>
         ${adSlot('in-article')}`;
       return;
@@ -841,19 +875,19 @@
     if (!a.lastUpdated || !a.sources?.length) {
       main.innerHTML = `
         <article class="page">
-          <div class="breadcrumb"><a href="/abilities">Abilities</a> / ${esc(a.name)}</div>
+          <div class="breadcrumb"><a href="/abilities/">Abilities</a> / ${esc(a.name)}</div>
           <h1>${esc(a.name)} (unverified)</h1>
           <p>${esc(a.description)}</p>
-          <p>Compare your tooltip with the <a href="https://mewgenics.wiki.gg/wiki/Abilities">ability list</a> and the <a href="https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/abilities${id === 'bless' ? '/special_enemy_abilities' : ''}">${id === 'bless' ? 'enemy ability records' : 'published ability data'}</a>. <a href="/contact">Send a correction</a> with the exact spelling, class and game version.</p>
+          <p>Compare your tooltip with the <a href="https://mewgenics.wiki.gg/wiki/Abilities">ability list</a> and the <a href="https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/abilities${id === 'bless' ? '/special_enemy_abilities' : ''}">${id === 'bless' ? 'enemy ability records' : 'published ability data'}</a>. <a href="/contact/">Send a correction</a> with the exact spelling, class and game version.</p>
           <h2>Reviewed guides</h2>
-          <p>Check <a href="/abilities/fireball">Fire Blast damage</a>, <a href="/abilities/tail-whip">Tail Whip reach</a>, <a href="/abilities/gust">Gust targeting</a> or <a href="/abilities/shadow-step">Shadowstep movement</a>.</p>
+          <p>Check <a href="/abilities/fireball/">Fire Blast damage</a>, <a href="/abilities/tail-whip/">Tail Whip reach</a>, <a href="/abilities/gust/">Gust targeting</a> or <a href="/abilities/shadow-step/">Shadowstep movement</a>.</p>
         </article>`;
       return;
     }
     main.innerHTML = `
       ${adSlot('banner')}
       <article class="page">
-        <div class="breadcrumb"><a href="/abilities">Abilities</a> / ${esc(a.name)}</div>
+        <div class="breadcrumb"><a href="/abilities/">Abilities</a> / ${esc(a.name)}</div>
         <h1>${esc(a.heading)}</h1>
         <p>${esc(a.description)}</p>
         <div class="callout tip"><strong>${esc(a.base)}</strong></div>
@@ -861,7 +895,7 @@
         <h2>Sources and corrections</h2>
         <p>Reviewed <time datetime="${esc(a.lastUpdated)}">${esc(a.lastUpdated)}</time>. The worked examples use hypothetical positions and unmodified values.</p>
         <ul>${a.sources.map(s => `<li><a href="${esc(s.url)}">${esc(s.label)}</a> &middot; ${esc(s.site)}</li>`).join('')}</ul>
-        <p><a href="/contact">Report a correction</a> with your game version and the tooltip you see.</p>
+        <p><a href="/contact/">Report a correction</a> with your game version and the tooltip you see.</p>
       </article>
       ${adSlot('in-article')}`;
   }
@@ -930,7 +964,7 @@
         ? `<tr><td colspan="4"><div class="empty-result">No items match.</div></td></tr>`
         : rows.map(i => `
           <tr>
-            <td><a href="/items/${esc(i.id)}" class="row-link">${esc(i.name)}</a></td>
+            <td><a href="/items/${esc(i.id)}/" class="row-link">${esc(i.name)}</a></td>
             <td>${tag(i.slot)}</td>
             <td>${tag(i.rarity, i.rarity)}</td>
             <td>${(i.effects || []).map(e => `<span class="chip">${esc(e)}</span>`).join(' ')}</td>
@@ -967,7 +1001,7 @@
     main.innerHTML = `
       ${adSlot('banner')}
       <div class="page">
-        <div class="breadcrumb"><a href="/items">Items</a> / ${esc(i.name)}</div>
+        <div class="breadcrumb"><a href="/items/">Items</a> / ${esc(i.name)}</div>
         <div class="detail-grid">
           <div>
             <h1>${esc(i.name)} ${tag(i.rarity, i.rarity)}</h1>
@@ -1009,14 +1043,14 @@
           <tbody>
             ${D.enemies.map(e => `
               <tr>
-                <td><a href="/enemies/${esc(e.id)}" class="row-link">${esc(e.name)}</a></td>
+                <td><a href="/enemies/${esc(e.id)}/" class="row-link">${esc(e.name)}</a></td>
                 <td>${tag(e.type, e.type)}</td>
                 <td class="num">${e.hp}</td>
                 <td class="num">${e.speed}</td>
                 <td>${tag(e.threat, e.threat === 'boss' ? 'legendary' : (e.threat === 'high' ? 'epic' : (e.threat === 'medium' ? 'uncommon' : 'common')))}</td>
                 <td>${(e.locations || []).map(l => {
                   const loc = lookupLocation(l);
-                  return loc ? `<a href="/locations/${esc(loc.id)}">${esc(loc.name)}</a>` : esc(l);
+                  return loc ? `<a href="/locations/${esc(loc.id)}/">${esc(loc.name)}</a>` : esc(l);
                 }).join(', ')}</td>
               </tr>
             `).join('')}
@@ -1033,7 +1067,7 @@
     main.innerHTML = `
       ${adSlot('banner')}
       <div class="page">
-        <div class="breadcrumb"><a href="/enemies">Enemies</a> / ${esc(e.name)}</div>
+        <div class="breadcrumb"><a href="/enemies/">Enemies</a> / ${esc(e.name)}</div>
         <div class="detail-grid">
           <div>
             <h1>${esc(e.name)} ${tag(e.threat, e.threat === 'boss' ? 'legendary' : '')}</h1>
@@ -1046,7 +1080,7 @@
             <div class="chip-list">
               ${(e.locations || []).map(l => {
                 const loc = lookupLocation(l);
-                return loc ? `<a class="chip" href="/locations/${esc(loc.id)}">${esc(loc.name)}</a>` : '';
+                return loc ? `<a class="chip" href="/locations/${esc(loc.id)}/">${esc(loc.name)}</a>` : '';
               }).join('')}
             </div>
             ${metaSection('Meta Notes', e.meta)}
@@ -1081,7 +1115,7 @@
         <p>The world is divided into biomes. Each has its own enemy mix, treats, and difficulty curve.</p>
         <div class="cards">
           ${D.locations.map(l => `
-            <a class="card" href="/locations/${esc(l.id)}">
+            <a class="card" href="/locations/${esc(l.id)}/">
               ${media(l.image, l.name)}
               <h4>${esc(l.name)} ${tag(l.tier, l.tier === 'high' ? 'epic' : (l.tier === 'mid' ? 'rare' : (l.tier === 'low' ? 'uncommon' : 'common')))}</h4>
               <p>${esc(l.description.slice(0, 100))}…</p>
@@ -1099,7 +1133,7 @@
     main.innerHTML = `
       ${adSlot('banner')}
       <div class="page">
-        <div class="breadcrumb"><a href="/locations">Locations</a> / ${esc(l.name)}</div>
+        <div class="breadcrumb"><a href="/locations/">Locations</a> / ${esc(l.name)}</div>
         <h1>${esc(l.name)} ${tag(l.tier)}</h1>
         ${media(l.image, l.name, 'article-media')}
         <p>${esc(l.description)}</p>
@@ -1108,7 +1142,7 @@
         <div class="chip-list">
           ${(l.enemies || []).map(eid => {
             const en = lookupEnemy(eid);
-            return en ? `<a class="chip" href="/enemies/${esc(en.id)}">${esc(en.name)} ${tag(en.threat)}</a>` : '';
+            return en ? `<a class="chip" href="/enemies/${esc(en.id)}/">${esc(en.name)} ${tag(en.threat)}</a>` : '';
           }).join('')}
         </div>
         <h3>Notable drops</h3>
@@ -1134,7 +1168,7 @@
         <p>Class role guide for building teams and long-term bloodlines. Mewgenics has many class/skill combinations; these pages focus on practical planning.</p>
         <div class="cards">
           ${(D.classes || []).map(c => `
-            <a class="card" href="/classes/${esc(c.id)}">
+            <a class="card" href="/classes/${esc(c.id)}/">
               ${media(c.image, c.name)}
               <h4>${esc(c.name)} ${tag(c.difficulty)}</h4>
               <p><strong>${esc(c.role)}</strong></p>
@@ -1153,7 +1187,7 @@
     main.innerHTML = `
       ${adSlot('banner')}
       <div class="page">
-        <div class="breadcrumb"><a href="/classes">Classes</a> / ${esc(c.name)}</div>
+        <div class="breadcrumb"><a href="/classes/">Classes</a> / ${esc(c.name)}</div>
         <div class="detail-grid">
           <div>
             <h1>${esc(c.name)} ${tag(c.difficulty)}</h1>
@@ -1190,7 +1224,7 @@
           <thead><tr><th>Mutation</th><th>Body part</th><th>Type</th><th>Effect</th></tr></thead>
           <tbody>${(D.mutations || []).map(m => `
             <tr>
-              <td><a href="/mutations/${esc(m.id)}" class="row-link">${esc(m.name)}</a></td>
+              <td><a href="/mutations/${esc(m.id)}/" class="row-link">${esc(m.name)}</a></td>
               <td>${esc(m.part)}</td>
               <td>${tag(m.polarity)}</td>
               <td>${esc(m.effect)}</td>
@@ -1208,7 +1242,7 @@
     main.innerHTML = `
       ${adSlot('banner')}
       <div class="page">
-        <div class="breadcrumb"><a href="/mutations">Mutations</a> / ${esc(m.name)}</div>
+        <div class="breadcrumb"><a href="/mutations/">Mutations</a> / ${esc(m.name)}</div>
         <h1>${esc(m.name)} ${tag(m.polarity)}</h1>
         <p><strong>Body part:</strong> ${esc(m.part)}</p>
         <p><strong>Effect:</strong> ${esc(m.effect)}</p>
@@ -1228,7 +1262,7 @@
         <p>Route planning matters because each biome pressures different parts of your team and bloodline.</p>
         <div class="cards">
           ${(D.biomes || []).map(b => `
-            <a class="card" href="/biomes/${esc(b.id)}">
+            <a class="card" href="/biomes/${esc(b.id)}/">
               ${media(b.image, b.name)}
               <h4>${esc(b.name)} ${tag(b.tier)}</h4>
               <p>${esc(b.plan)}</p>
@@ -1245,7 +1279,7 @@
     main.innerHTML = `
       ${adSlot('banner')}
       <div class="page">
-        <div class="breadcrumb"><a href="/biomes">Biomes</a> / ${esc(b.name)}</div>
+        <div class="breadcrumb"><a href="/biomes/">Biomes</a> / ${esc(b.name)}</div>
         <h1>${esc(b.name)} ${tag(b.tier)}</h1>
         ${media(b.image, b.name, 'article-media')}
         <p>${esc(b.plan)}</p>
@@ -1293,7 +1327,7 @@
       <div class="page">
         <h1>Gene Index</h1>
         <div class="breadcrumb">Home / Genes</div>
-        <p>Every gene tracked by the breeding system. See <a href="/genetics">Genetics</a> for inheritance rules and <a href="/breeding">Breeding</a> for how to combine them.</p>
+        <p>Every gene tracked by the breeding system. See <a href="/genetics/">Genetics</a> for inheritance rules and <a href="/breeding/">Breeding</a> for how to combine them.</p>
         <table class="data">
           <thead><tr>
             <th>Gene</th><th>Dominant</th><th>Recessive</th><th>Effect</th>
@@ -1320,10 +1354,10 @@
       <div class="page">
         <h1>Strategies &amp; Builds</h1>
         <div class="breadcrumb">Home / Strategies</div>
-        <p>Community-curated team comps and tactics. To submit one, edit <code>js/data/*.js</code> and open a PR.</p>
+        <p>Start with <a href="/strategies/shadow-flank/">Shadow Flank</a> for a worked example. Other team suggestions still need verification. <a href="/contact/">Report a correction</a> with your game version.</p>
         <div class="cards">
           ${D.strategies.map(s => `
-            <a class="card" href="/strategies/${esc(s.id)}">
+            <a class="card" href="/strategies/${esc(s.id)}/">
               <h4>${esc(s.title)}</h4>
               <p>${esc(s.summary)}</p>
               <div style="margin-top:8px;">${(s.tags || []).map(t => tag(t)).join(' ')}</div>
@@ -1338,10 +1372,11 @@
   function renderStrategyDetail(id) {
     const s = (D.strategies || []).find(x => x.id === id);
     if (!s) return render404(id);
+    if (s.example) return renderBattleExample(s.example, s.title, 'Strategies', 'strategies');
     main.innerHTML = `
       ${adSlot('banner')}
       <div class="page">
-        <div class="breadcrumb"><a href="/strategies">Strategies</a> / ${esc(s.title)}</div>
+        <div class="breadcrumb"><a href="/strategies/">Strategies</a> / ${esc(s.title)}</div>
         <h1>${esc(s.title)}</h1>
         <p style="color:var(--muted);">By ${esc(s.author)} · ${(s.tags || []).map(t => tag(t)).join(' ')}</p>
         <p><strong>${esc(s.summary)}</strong></p>
@@ -1411,7 +1446,7 @@
           <h3>Changes to this policy</h3>
           <p>We may update this Privacy Policy as the site grows, especially when new analytics, advertising, contact, or community features are added.</p>
           <h3>Contact</h3>
-          <p>Questions about this policy can be sent through the <a href="/contact">Contact page</a>.</p>
+          <p>Questions about this policy can be sent through the <a href="/contact/">Contact page</a>.</p>
         `
       },
       'contact': {
@@ -1490,6 +1525,11 @@
 
   const searchIndex = buildSearchIndex();
 
+  // Use directory URLs in live search and filter results as well as in static pages.
+  function pageHref(href) {
+    return href.replace(/^(\/[\w-]+(?:\/[\w-]+)*)(?=[?#]|$)/, '$1/');
+  }
+
   function runSearch(q) {
     if (!q) { searchResults.classList.remove('open'); return; }
     const ql = q.toLowerCase();
@@ -1497,7 +1537,7 @@
       .filter(it => it.title.toLowerCase().includes(ql) || it.sub.toLowerCase().includes(ql))
       .slice(0, 12);
     searchResults.innerHTML = matches.length
-      ? matches.map(m => `<a href="${esc(m.href)}">${esc(m.title)}<span class="cat">${esc(m.sub)}</span></a>`).join('')
+      ? matches.map(m => `<a href="${esc(pageHref(m.href))}">${esc(m.title)}<span class="cat">${esc(m.sub)}</span></a>`).join('')
       : '<div class="empty">No results.</div>';
     searchResults.classList.add('open');
   }
