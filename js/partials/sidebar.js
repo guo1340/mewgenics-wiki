@@ -53,6 +53,19 @@
   }
 
   function renderRightNav(route, adHtml) {
+    if (['/', '/cats', '/cats/mittens'].includes(route)) {
+      const links = [
+        ['/cats', 'Cat battle examples'],
+        ['/cats/mittens', 'Post-battle healing'],
+        ['/items/tide-charm', 'Water Feeder and Burn'],
+        ['/status', 'Status effect timing'],
+        ['/guides/genetics-guide', 'Breeding log']
+      ];
+      return '<h3>Player guides</h3><ul>' +
+        links.filter(([url]) => url !== route).map(([url, label]) => '<li><a href="' + url + '/">' + label + '</a></li>').join('') +
+        '</ul><h3>Corrections</h3><p class="qd"><a href="/contact/">Report a mistake</a> with the page and game version.</p>' +
+        (adHtml || '');
+    }
     if (['/items', '/items/tide-charm', '/items/catnip', '/locations', '/locations/backyard'].includes(route)) {
       const links = [
         ['/locations/backyard', 'Butch on The Path'],

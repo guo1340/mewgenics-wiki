@@ -71,34 +71,61 @@
   {
     "id": "mittens",
     "name": "Mittens",
-    "emoji": "🐈",
-    "type": "water",
-    "rarity": "common",
-    "sex": "F",
-    "hp": 28,
-    "speed": 5,
-    "stats": {
-      "attack": 35,
-      "defense": 50,
-      "magic": 70,
-      "speed": 70,
-      "luck": 45
-    },
-    "traits": [
-      "Healer",
-      "Calm"
-    ],
-    "genes": [
-      "ff",
-      "WW",
-      "tt"
-    ],
-    "abilities": [
-      "heal-lick",
-      "soak"
-    ],
-    "lore": "Calm and methodical. Mittens always knows which teammate is one hit from death.",
-    "role": "Frontline healer; keeps high-HP cats stable through long fights."
+    "abilities": [],
+    "example": {
+      "topic": "How much HP returns after a fight?",
+      "summary": "Compare post-battle healing at 5, 7 and 9 Constitution. See why Health Regen can help this turn and why Heat Wave changes the result.",
+      "lead": "At 5 Constitution, expect 5 HP back after an ordinary win if the cat has room to heal. If your cat needs help before the fight ends, check its Health Regen instead.",
+      "sections": [
+        [
+          "Why the name does not tell you the role",
+          "Mittens appears on the list of random birth names. We could not verify a fixed healer with that name. Use the Constitution and effects on your own cat. These examples use desktop 1.1 rules, separate from the Butch Jobs 1.2 beta."
+        ],
+        [
+          "End of turn or end of battle?",
+          "Health Regen works at the end of the cat’s own turn. Post-combat recovery happens at the end of battle. If the cat has 4 HP, 1 Health Regen and room to heal, a turn without other effects brings it to 5 HP. Do not count the post-battle heal while enemies are still attacking."
+        ],
+        [
+          "Compare the same starting HP",
+          "Suppose three cats each finish a fight at 4 HP, have room to heal and have no effects changing recovery. At 5 Constitution the first gains 5 HP and reaches 9. At 7 the second gains 6 and reaches 10. At 9 the third gains 7 and reaches 11."
+        ],
+        [
+          "Count complete pairs above 5",
+          "Below 5 Constitution, ordinary post-battle recovery equals Constitution. At 5 it starts at 5 HP, then each additional pair of Constitution points adds 1 HP. For example, 3 Constitution restores 3 HP."
+        ],
+        [
+          "When the numbers change",
+          "Check the weather and equipment before relying on that extra health. Under an unmitigated Heat Wave a standing cat gets no post-battle healing. With Bone Marrow equipped in an ordinary fight, the cat heals to full at battle end."
+        ]
+      ],
+      "next": [
+        "Compare Water Feeder healing with Burn damage",
+        "/items/tide-charm/"
+      ],
+      "sources": [
+        {
+          "label": "Random names including Mittens",
+          "url": "https://mewgenics.wiki.gg/wiki/Cats/Name_List"
+        },
+        {
+          "label": "Constitution and post-battle healing",
+          "url": "https://mewgenics.wiki.gg/wiki/Stats"
+        },
+        {
+          "label": "Health Regen, post-combat recovery, Heat Wave and Bone Marrow",
+          "url": "https://mewgenics.wiki.gg/wiki/Health"
+        },
+        {
+          "label": "Desktop 1.1 and beta version history",
+          "url": "https://mewgenics.wiki.gg/wiki/Version_History"
+        },
+        {
+          "label": "Steam announcement for the separate Butch Jobs beta",
+          "url": "https://store.steampowered.com/news/app/686060/view/687524885344290634"
+        }
+      ],
+      "reviewed": "2026-12-17"
+    }
   },
   {
     "id": "box",
@@ -132,10 +159,7 @@
     "lore": "Refuses to leave a cardboard box ever, anywhere. Surprisingly hard to kill while inside.",
     "role": "Treat Box as an example. Check the abilities on your own cat before planning around damage reduction.",
     "community": "Many players drop Box too early. He scales surprisingly well with sustain items and can frontline Ember Wastes if paired with cleanse support.",
-    "synergies": [
-      "mittens",
-      "biscuit"
-    ],
+    "synergies": [],
     "counters": [
       "Curse",
       "High-speed physical burst"

@@ -175,12 +175,6 @@
     return `<div class="${cls}">${map[kind] || SVG.orb}</div>`;
   }
 
-  // Medium sprite (used in featured card on home)
-  function spriteMedium(c) {
-    if (c.image) return `<div class="sprite ${esc(c.type)} sprite-md"><img src="${esc(c.image)}" alt="${esc(c.name)}"></div>`;
-    return `<div class="sprite ${esc(c.type)} sprite-md">${SVG.cat}</div>`;
-  }
-
   // Tiny sprite (used in tables, chips)
   function spriteMini(c) {
     if (c.image) return `<span class="sprite-mini ${esc(c.type)}"><img src="${esc(c.image)}" alt=""></span>`;
@@ -308,97 +302,37 @@
       ${adSlot('banner')}
       <div class="hero">
         <div class="hero-copy">
-          <p class="eyebrow">Unofficial cat-breeding battle files</p>
+          <p class="eyebrow">Unofficial player guides</p>
           <h1>Mewgenics Wiki</h1>
-          <p>Your community guide to turn-based scraps, bloodline planning, mutations, disorders, loot, and every bad decision a cat can inherit.</p>
+          <p>Plan your first adventure, check a turn in progress or compare kittens after a trip home.</p>
           <div class="meta">
-            <span><strong>Genre:</strong> Tactics / Roguelite</span>
-            <span><strong>Players:</strong> 1</span>
             <span><a href="https://gamewikihub.com/news/#mewgenics" data-gwh-news="mewgenics"><strong>Mewgenics news &amp; updates &rarr;</strong></a></span>
           </div>
         </div>
-        <img src="${IMG.hero}" alt="Official Mewgenics game art" loading="eager" />
+        <img src="${IMG.hero}" alt="Mewgenics" loading="eager" />
       </div>
 
-      <h3 class="section-kicker">Featured Guides</h3>
+      <h2 class="section-kicker">What are you planning?</h2>
       <div class="cards featured-guides">
-        <a class="card" href="/guides/beginner-guide/"><div class="icon">${SVG.book}</div><h4>Beginner Guide</h4><p>What to do in the first hours, which mistakes matter, and when to protect a bloodline instead of forcing a run.</p></a>
-        <a class="card" href="/guides/genetics-guide/"><div class="icon">${SVG.dna}</div><h4>Genetics Guide</h4><p>Record kitten stats and compare each value with both parents.</p></a>
-        <a class="card" href="/guides/mutations-guide/"><div class="icon">${SVG.sparkle}</div><h4>Mutation Guide</h4><p>Which mutations are worth building around, which ones need caution, and how to avoid polluting a line.</p></a>
-        <a class="card" href="/guides/team-building/"><div class="icon">${SVG.swords}</div><h4>Team Building Guide</h4><p>Balanced teams, carries, support cats, tanks, and when to specialize.</p></a>
+        <a class="card" href="/guides/beginner-guide/"><div class="icon">${SVG.book}</div><h3>Beginner guide</h3><p>Start with the tutorial pair, check mana costs and count Food before you end the day.</p></a>
+        <a class="card" href="/status/"><div class="icon">${SVG.sparkle}</div><h3>Status effect timing</h3><p>With only 3 HP left, does a cat get to act? Compare Burn, Poison and Bleed.</p></a>
+        <a class="card" href="/guides/genetics-guide/"><div class="icon">${SVG.dna}</div><h3>Genetics and breeding log</h3><p>Record each kitten’s starting stat and count matches with either parent for each pair.</p></a>
       </div>
 
       <div class="page">
-        <h2>New Player Resources</h2>
+        <h2>Decide your next move</h2>
+        <p>Use your cat’s own stats in these desktop 1.1 examples. If you play on a beta branch, compare the tooltips first.</p>
         <div class="cards">
-          <a class="card" href="/guides/beginner-guide/"><h4>Start here first</h4><p>A practical first-hours plan for avoiding the most expensive beginner mistakes.</p></a>
-          <a class="card" href="/combat/"><h4>Combat basics</h4><p>Learn target priority, movement, status control, and why action economy wins fights.</p></a>
-          <a class="card" href="/breeding/"><h4>Breeding basics</h4><p>Understand why strong parents and clean goals matter more than random pairing.</p></a>
-          <a class="card" href="/classes/"><h4>Pick simple classes</h4><p>Fighter, Tank, Hunter, and Mage-style roles are easier first than fragile combo teams.</p></a>
+          <a class="card" href="/cats/sir-whiskers/"><h3>Can I cast Fire Blast?</h3><p>Check the mana cap before waiting a turn for more mana.</p></a>
+          <a class="card" href="/cats/tornado/"><h3>Who acts first?</h3><p>Compare Speed with the initiative order before choosing a target.</p></a>
+          <a class="card" href="/items/tide-charm/"><h3>Will Water Feeder save me?</h3><p>Check when Burn deals damage and when the wearer heals.</p></a>
+          <a class="card" href="/cats/mittens/"><h3>How much HP comes back?</h3><p>Compare end-of-turn healing with recovery after a win.</p></a>
         </div>
+        <p><a href="/cats/">Browse cat battle examples →</a></p>
       </div>
 
       <div class="page">
-        <h2>Popular Pages</h2>
-        <div class="chip-list">
-          <a class="chip" href="/guides/beginner-guide/">Beginner Priorities</a>
-          <a class="chip" href="/guides/team-building/">Best Early Team Structure</a>
-          <a class="chip" href="/guides/mutations-guide/">Most Useful Mutations</a>
-          <a class="chip" href="/guides/genetics-guide/">Breeding Log</a>
-          <a class="chip" href="/strategies/">Community Strategies</a>
-        </div>
-      </div>
-
-      <div class="page">
-        <h2>Community Favorites</h2>
-        <div class="cards">
-          <a class="card" href="/strategies/burn-stack/"><h4>Burn Stack</h4><p>Check whether Gust adds enough Burn to finish a target before it acts.</p></a>
-          <a class="card" href="/strategies/rooted-tank/"><h4>Rooted Tank</h4><p>A slower but forgiving team shape for players who prefer control and survival.</p></a>
-          <a class="card" href="/strategies/mark-and-execute/"><h4>Mark and Execute</h4><p>A burst plan built around timing, Luck scaling, and deleting priority threats.</p></a>
-        </div>
-      </div>
-
-      <h3 class="section-kicker">Jump in</h3>
-      <div class="cards">
-        <a class="card" href="/getting-started/"><div class="icon">${SVG.paw}</div><h4>Getting Started</h4><p>Your first run, in plain English.</p></a>
-        <a class="card" href="/cats/"><div class="icon">${SVG.cat}</div><h4>Cat examples</h4><p>Compare spells, movement options and turn order.</p></a>
-        <a class="card" href="/genetics/"><div class="icon">${SVG.dna}</div><h4>Genetics</h4><p>How genes pass, mutate, and stack.</p></a>
-        <a class="card" href="/breeding/"><div class="icon">${SVG.heart}</div><h4>Breeding</h4><p>Pairings, litters, and inheritance.</p></a>
-        <a class="card" href="/combat/"><div class="icon">${SVG.swords}</div><h4>Combat</h4><p>Positioning, status and matchups.</p></a>
-        <a class="card" href="/classes/"><div class="icon">${SVG.paw}</div><h4>Classes</h4><p>${(D.classes || []).length} class roles and build notes.</p></a>
-        <a class="card" href="/mutations/"><div class="icon">${SVG.dna}</div><h4>Mutations</h4><p>${(D.mutations || []).length} body-part effects and breeding notes.</p></a>
-        <a class="card" href="/abilities/"><div class="icon">${SVG.sparkle}</div><h4>Abilities</h4><p>Selected ability guides and review status.</p></a>
-        <a class="card" href="/items/"><div class="icon">${SVG.pouch}</div><h4>Items</h4><p>${D.items.length} pieces of gear &amp; treats.</p></a>
-        <a class="card" href="/enemies/"><div class="icon">${SVG.skull}</div><h4>Bestiary</h4><p>${D.enemies.length} enemies &amp; their tactics.</p></a>
-        <a class="card" href="/biomes/"><div class="icon">${SVG.landmark}</div><h4>Biomes</h4><p>${(D.biomes || []).length} route plans and hazard notes.</p></a>
-        <a class="card" href="/strategies/"><div class="icon">${SVG.book}</div><h4>Strategies</h4><p>Builds &amp; comp ideas.</p></a>
-      </div>
-
-      <div class="page">
-        <h2>Run Planner</h2>
-        <div class="breadcrumb">Fast routes through the parts of the game players check most.</div>
-        <div class="cards">
-          <a class="card" href="/breeding/"><h4>Bloodline checklist</h4><p>Track dominant genes, recessive traits, mutation risk, disorders, and which parents should be retired before a bad litter snowballs.</p></a>
-          <a class="card" href="/combat/"><h4>Battle fundamentals</h4><p>Plan movement lanes and target priority before a fight.</p></a>
-          <a class="card" href="/biomes/"><h4>Biome scouting</h4><p>Compare route hazards, loot pressure, enemy types, and which team shapes handle each biome cleanly.</p></a>
-          <a class="card" href="/genes/"><h4>Gene reference</h4><p>Use the gene table when deciding whether a promising kitten is a keeper, a breeder, or a short-lived tactical experiment.</p></a>
-        </div>
-        <h3>Recommended first reads</h3>
-        <div class="chip-list">
-          <a class="chip" href="/getting-started/">Getting Started</a>
-          <a class="chip" href="/cats/sir-whiskers/">Can your Mage afford Fire Blast?</a>
-          <a class="chip" href="/status/">Status timing</a>
-          <a class="chip" href="/items/spiked-collar/">Spiked Collar</a>
-          <a class="chip" href="/strategies/burn-stack/">Burn Stack</a>
-        </div>
-      </div>
-
-      <div class="page">
-        <h2>Featured</h2>
-        <div class="breadcrumb">Hand-picked starting points.</div>
-        <h3>Featured cat</h3>
-        ${renderCatCardInline(lookupCat('midnight'))}
-        <h3>From the patch archive</h3>
+        <h2>From the patch archive</h2>
         <div class="patch">
           <div class="patch-meta"><span class="ver">${esc(D.patches[0].version)}</span><span>${esc(D.patches[0].date)}</span></div>
           <ul>${D.patches[0].changes.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
@@ -410,39 +344,19 @@
       ${adSlot('in-article')}
 
       <div class="page">
-        <h2>Database Snapshot</h2>
-        <div class="breadcrumb">Current local content generated into static route folders.</div>
-        <table class="data">
-          <thead><tr><th>Section</th><th class="num">Entries</th><th>Use it for</th></tr></thead>
-          <tbody>
-            <tr><td><a href="/cats/">Cats</a></td><td class="num">${D.cats.length}</td><td>Battle examples and older profiles awaiting review.</td></tr>
-            <tr><td><a href="/abilities/">Abilities</a></td><td class="num">${D.abilities.length}</td><td>Selected entries, including <a href="/abilities/gust/">Gust and Gust+ targeting</a>.</td></tr>
-            <tr><td><a href="/items/">Items</a></td><td class="num">${D.items.length}</td><td>Gear slots, rarity, build notes, and where items matter.</td></tr>
-            <tr><td><a href="/enemies/">Bestiary</a></td><td class="num">${D.enemies.length}</td><td>Threat ratings, locations, weaknesses, and encounter planning.</td></tr>
-            <tr><td><a href="/mutations/">Mutations</a></td><td class="num">${(D.mutations || []).length}</td><td>Body-part effects, breeding notes, and tactical tradeoffs.</td></tr>
-            <tr><td><a href="/biomes/">Biomes</a></td><td class="num">${(D.biomes || []).length}</td><td>Route hazards, tier planning, and team composition advice.</td></tr>
-          </tbody>
-        </table>
+        <h2>Check a specific mechanic</h2>
+        <div class="chip-list">
+          <a class="chip" href="/items/catnip/">Catnip and mana</a>
+          <a class="chip" href="/cats/sprinkles/">Water Bottle refills</a>
+          <a class="chip" href="/enemies/fire-imp/">Boomer explosions</a>
+          <a class="chip" href="/strategies/burn-stack/">Gust and Burn</a>
+          <a class="chip" href="/locations/backyard/">Butch on The Path</a>
+        </div>
+        <p>Each example links to its sources. <a href="/contact/">Report a correction</a> with the page and game version.</p>
       </div>
     `;
   }
 
-  function renderCatCardInline(c) {
-    if (!c) return '';
-    return `
-      <a class="card" href="/cats/${esc(c.id)}/" style="display:flex;gap:14px;align-items:center;">
-        ${spriteMedium(c)}
-        <div style="flex:1;min-width:0;">
-          <h4>${esc(c.name)} ${tag(c.rarity, c.rarity)}</h4>
-          <p>${esc(c.lore)}</p>
-        </div>
-      </a>
-    `;
-  }
-
-  /* ============================================================
-     STATIC PAGES
-     ============================================================ */
   function renderStaticPage(slug) {
     const p = D.pages[slug];
     if (!p) return render404(slug);
@@ -514,129 +428,68 @@
   function renderCatsList() {
     const examples = D.cats.filter(c => c.example);
     const legacy = D.cats.filter(c => !c.example);
-    const stateKey = 'cats-filters';
-    const state = loadState(stateKey, { type: 'all', rarity: 'all', search: '', sort: 'name', dir: 'asc' });
 
     main.innerHTML = `
       ${adSlot('banner')}
       <div class="page">
-        <h1>Cats</h1>
-        <div class="breadcrumb">Home / Cats</div>
-        <p>Check your cat’s actual stats and abilities before planning a turn. Cats can receive <a href="https://mewgenics.wiki.gg/wiki/Cats/Name_List">random names</a>. Use these names as examples.</p>
-        <div class="cards">
-          ${examples.map(c => `
-            <a class="card" href="/cats/${esc(c.id)}/">
-              <h4>${esc(c.name)} · ${esc(c.example.topic)}</h4>
-              <p>${esc(c.example.summary)}</p>
-            </a>`).join('')}
-        </div>
-        <h2>Older profiles awaiting review</h2>
-        <p class="callout warn">The names, labels, stats and traits in this older table are unverified. Use the values in your own save for decisions.</p>
-
-        <div class="toolbar" id="catsToolbar">
-          <div class="filter-group">
-            <span class="filter-label">Type</span>
-            ${['all','fire','water','earth','dark','light','air'].map(t => `<button data-f="type" data-v="${t}">${titleCase(t)}</button>`).join('')}
+        <div class="breadcrumb"><a href="/">Home</a> / Cats</div>
+        <h1>Mewgenics cats</h1>
+        <p>Start with the action you want to take. Check the spell or item on your own cat, then use its stats in the matching example. Kittens can receive <a href="https://mewgenics.wiki.gg/wiki/Cats/Name_List">random names at birth</a>. The names here label examples and do not promise a particular build.</p>
+        <div id="catFilter" hidden>
+          <div class="toolbar">
+            <label for="catQuery">Find a name or topic</label>
+            <input id="catQuery" type="search" class="filter-search" placeholder="Mana, healing, Water…">
+            <button type="button" id="clearCats">Clear</button>
+            <span class="result-count" id="catCount" role="status"></span>
           </div>
-          <div class="filter-group">
-            <span class="filter-label">Rarity</span>
-            ${['all','common','uncommon','rare','epic','legendary'].map(t => `<button data-f="rarity" data-v="${t}">${titleCase(t)}</button>`).join('')}
+        </div>
+        <section id="catExamples">
+          <h2>Battle examples</h2>
+          <div class="cards">
+            ${examples.map(c => `
+              <a class="card" href="/cats/${esc(c.id)}/">
+                <h3>${esc(c.name)} · ${esc(c.example.topic)}</h3>
+                <p>${esc(c.example.summary)}</p>
+              </a>`).join('')}
           </div>
-          <input type="text" class="filter-search" placeholder="Filter by name…" value="${esc(state.search)}" data-f="search">
-          <span class="result-count" id="resultCount"></span>
-        </div>
-
-        <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Unverified cat profiles">
-        <table class="data">
-          <thead>
-            <tr>
-              <th class="sortable" data-sort="name">Name <span class="sort-arrow">↕</span></th>
-              <th class="sortable" data-sort="type">Type</th>
-              <th class="sortable" data-sort="rarity">Rarity</th>
-              <th class="sortable num" data-sort="hp">HP</th>
-              <th class="sortable num" data-sort="speed">Speed</th>
-              <th class="sortable num" data-sort="attack">ATK</th>
-              <th class="sortable num" data-sort="magic">MAG</th>
-              <th>Traits</th>
-            </tr>
-          </thead>
-          <tbody id="catsBody"></tbody>
-        </table>
-        </div>
+        </section>
+        <section id="oldProfiles">
+          <h2>Older profiles awaiting review</h2>
+          <p class="callout warn">The following profiles are unverified. Do not rely on their names, stats, traits or abilities to plan a run.</p>
+          <div class="chip-list">
+            ${legacy.map(c => `<a class="chip" href="/cats/${esc(c.id)}/">${esc(c.name)}</a>`).join('')}
+          </div>
+        </section>
+        <p><a href="/status/">Compare status timing</a> or <a href="/contact/">report a correction</a> with the game version you play.</p>
       </div>
-      ${adSlot('in-article')}
-    `;
+      ${adSlot('in-article')}`;
 
-    function applyAndRender() {
-      saveState(stateKey, state);
-      let rows = legacy.slice();
-      if (state.type !== 'all')   rows = rows.filter(c => c.type === state.type);
-      if (state.rarity !== 'all') rows = rows.filter(c => c.rarity === state.rarity);
-      if (state.search) {
-        const q = state.search.toLowerCase();
-        rows = rows.filter(c =>
-          c.name.toLowerCase().includes(q) ||
-          (c.traits || []).some(t => t.toLowerCase().includes(q))
-        );
-      }
-      rows.sort((a, b) => {
-        let va, vb;
-        switch (state.sort) {
-          case 'name':   va = a.name; vb = b.name; break;
-          case 'type':   va = a.type; vb = b.type; break;
-          case 'rarity': va = rarityRank(a.rarity); vb = rarityRank(b.rarity); break;
-          case 'hp':     va = a.hp; vb = b.hp; break;
-          case 'speed':  va = a.speed; vb = b.speed; break;
-          case 'attack': va = a.stats.attack; vb = b.stats.attack; break;
-          case 'magic':  va = a.stats.magic; vb = b.stats.magic; break;
+    if (window.__GW_PRERENDER__) return;
+    const input = $('#catQuery');
+    const groups = [$('#catExamples'), $('#oldProfiles')];
+    function filterCats() {
+      const term = input.value.trim().toLowerCase();
+      let total = 0;
+      for (const group of groups) {
+        let count = 0;
+        for (const link of group.querySelectorAll('a')) {
+          const match = link.textContent.toLowerCase().includes(term);
+          link.style.display = match ? '' : 'none';
+          if (match) count++;
         }
-        if (va < vb) return state.dir === 'asc' ? -1 : 1;
-        if (va > vb) return state.dir === 'asc' ? 1 : -1;
-        return 0;
-      });
-
-      $('#catsBody').innerHTML = rows.length === 0
-        ? `<tr><td colspan="8"><div class="empty-result">No cats match those filters.</div></td></tr>`
-        : rows.map(c => `
-          <tr>
-            <td><a href="/cats/${esc(c.id)}/" class="row-link">${spriteMini(c)} ${esc(c.name)}</a></td>
-            <td>${tag(c.type, c.type)}</td>
-            <td>${tag(c.rarity, c.rarity)}</td>
-            <td class="num">${c.hp}</td>
-            <td class="num">${c.speed}</td>
-            <td class="num">${c.stats.attack}</td>
-            <td class="num">${c.stats.magic}</td>
-            <td>${(c.traits || []).map(t => tag(t)).join(' ')}</td>
-          </tr>
-        `).join('');
-
-      $('#resultCount').textContent = `${rows.length} of ${legacy.length} older profiles`;
-      document.querySelectorAll('#catsToolbar [data-f="type"]').forEach(b => b.classList.toggle('active', b.dataset.v === state.type));
-      document.querySelectorAll('#catsToolbar [data-f="rarity"]').forEach(b => b.classList.toggle('active', b.dataset.v === state.rarity));
-      document.querySelectorAll('th.sortable').forEach(th => {
-        th.classList.toggle('sorted', th.dataset.sort === state.sort);
-        const arr = th.querySelector('.sort-arrow');
-        if (arr) arr.textContent = th.dataset.sort === state.sort ? (state.dir === 'asc' ? '↑' : '↓') : '↕';
-      });
+        group.hidden = count === 0;
+        total += count;
+      }
+      $('#catCount').textContent = total ? total + (total === 1 ? ' result' : ' results') : 'No matches. Try a different name or topic.';
     }
-
-    document.querySelectorAll('#catsToolbar [data-f="type"]').forEach(b => {
-      b.onclick = () => { state.type = b.dataset.v; applyAndRender(); };
-    });
-    document.querySelectorAll('#catsToolbar [data-f="rarity"]').forEach(b => {
-      b.onclick = () => { state.rarity = b.dataset.v; applyAndRender(); };
-    });
-    const si = $('#catsToolbar input.filter-search');
-    si.oninput = () => { state.search = si.value; applyAndRender(); };
-    document.querySelectorAll('th.sortable').forEach(th => {
-      th.onclick = () => {
-        if (state.sort === th.dataset.sort) state.dir = state.dir === 'asc' ? 'desc' : 'asc';
-        else { state.sort = th.dataset.sort; state.dir = 'asc'; }
-        applyAndRender();
-      };
-    });
-
-    applyAndRender();
+    input.oninput = filterCats;
+    $('#clearCats').onclick = () => {
+      input.value = '';
+      filterCats();
+      input.focus();
+    };
+    $('#catFilter').hidden = false;
+    filterCats();
   }
 
   function rarityRank(r) {

@@ -4,18 +4,18 @@
     <meta charset="UTF-8" />
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cats - Mewgenics Wiki</title>
-    <meta name="description" content="Choose a cat by its actual spells, mana and turn order. Read battle examples and find older profiles awaiting verification." />
+    <title>Mewgenics Cats - Mana, Turn Order and Healing Examples</title>
+    <meta name="description" content="Use your own cat’s stats to plan a spell, compare turn order, refill a Water Bottle or check how much HP returns after battle." />
     <link rel="canonical" href="https://mewgenics.gamewikihub.com/cats/" />
     <meta property="og:site_name" content="Mewgenics Wiki" />
-    <meta property="og:title" content="Cats - Mewgenics Wiki" />
-    <meta property="og:description" content="Choose a cat by its actual spells, mana and turn order. Read battle examples and find older profiles awaiting verification." />
+    <meta property="og:title" content="Mewgenics Cats - Mana, Turn Order and Healing Examples" />
+    <meta property="og:description" content="Use your own cat’s stats to plan a spell, compare turn order, refill a Water Bottle or check how much HP returns after battle." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://mewgenics.gamewikihub.com/cats/" />
     <meta property="og:image" content="https://mewgenics.gamewikihub.com/assets/images/game/screenshots/library-hero.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Cats - Mewgenics Wiki" />
-    <meta name="twitter:description" content="Choose a cat by its actual spells, mana and turn order. Read battle examples and find older profiles awaiting verification." />
+    <meta name="twitter:title" content="Mewgenics Cats - Mana, Turn Order and Healing Examples" />
+    <meta name="twitter:description" content="Use your own cat’s stats to plan a spell, compare turn order, refill a Water Bottle or check how much HP returns after battle." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -58,149 +58,51 @@
       </div>
 
       <div class="page">
-        <h1>Cats</h1>
-        <div class="breadcrumb">Home / Cats</div>
-        <p>Check your cat’s actual stats and abilities before planning a turn. Cats can receive <a href="https://mewgenics.wiki.gg/wiki/Cats/Name_List">random names</a>. Use these names as examples.</p>
-        <div class="cards">
-
-            <a class="card" href="/cats/sir-whiskers/">
-              <h4>Sir Whiskers · Can this Mage afford Fire Blast?</h4>
-              <p>Compare the mana cost of Fire Blast with current mana, mana capacity and end-of-turn recovery.</p>
-            </a>
-            <a class="card" href="/cats/phantom/">
-              <h4>Phantom · Shadow or Shadowstep?</h4>
-              <p>Check which teleport your cat has, what it costs and whether you can get back out.</p>
-            </a>
-            <a class="card" href="/cats/tornado/">
-              <h4>Tornado · Who acts first?</h4>
-              <p>Work out how Speed changes initiative and when the turn order can surprise you.</p>
-            </a>
-            <a class="card" href="/cats/sprinkles/">
-              <h4>Sprinkles · Why is my Water Bottle still empty?</h4>
-              <p>Check the difference between becoming Wet and applying Water. See when Hose Off can refill a Water Bottle.</p>
-            </a>
-        </div>
-        <h2>Older profiles awaiting review</h2>
-        <p class="callout warn">The names, labels, stats and traits in this older table are unverified. Use the values in your own save for decisions.</p>
-
-        <div class="toolbar" id="catsToolbar">
-          <div class="filter-group">
-            <span class="filter-label">Type</span>
-            <button data-f="type" data-v="all">All</button><button data-f="type" data-v="fire">Fire</button><button data-f="type" data-v="water">Water</button><button data-f="type" data-v="earth">Earth</button><button data-f="type" data-v="dark">Dark</button><button data-f="type" data-v="light">Light</button><button data-f="type" data-v="air">Air</button>
+        <div class="breadcrumb"><a href="/">Home</a> / Cats</div>
+        <h1>Mewgenics cats</h1>
+        <p>Start with the action you want to take. Check the spell or item on your own cat, then use its stats in the matching example. Kittens can receive <a href="https://mewgenics.wiki.gg/wiki/Cats/Name_List">random names at birth</a>. The names here label examples and do not promise a particular build.</p>
+        <div id="catFilter" hidden>
+          <div class="toolbar">
+            <label for="catQuery">Find a name or topic</label>
+            <input id="catQuery" type="search" class="filter-search" placeholder="Mana, healing, Water…">
+            <button type="button" id="clearCats">Clear</button>
+            <span class="result-count" id="catCount" role="status"></span>
           </div>
-          <div class="filter-group">
-            <span class="filter-label">Rarity</span>
-            <button data-f="rarity" data-v="all">All</button><button data-f="rarity" data-v="common">Common</button><button data-f="rarity" data-v="uncommon">Uncommon</button><button data-f="rarity" data-v="rare">Rare</button><button data-f="rarity" data-v="epic">Epic</button><button data-f="rarity" data-v="legendary">Legendary</button>
+        </div>
+        <section id="catExamples">
+          <h2>Battle examples</h2>
+          <div class="cards">
+
+              <a class="card" href="/cats/sir-whiskers/">
+                <h3>Sir Whiskers · Can this Mage afford Fire Blast?</h3>
+                <p>Compare the mana cost of Fire Blast with current mana, mana capacity and end-of-turn recovery.</p>
+              </a>
+              <a class="card" href="/cats/mittens/">
+                <h3>Mittens · How much HP returns after a fight?</h3>
+                <p>Compare post-battle healing at 5, 7 and 9 Constitution. See why Health Regen can help this turn and why Heat Wave changes the result.</p>
+              </a>
+              <a class="card" href="/cats/phantom/">
+                <h3>Phantom · Shadow or Shadowstep?</h3>
+                <p>Check which teleport your cat has, what it costs and whether you can get back out.</p>
+              </a>
+              <a class="card" href="/cats/tornado/">
+                <h3>Tornado · Who acts first?</h3>
+                <p>Work out how Speed changes initiative and when the turn order can surprise you.</p>
+              </a>
+              <a class="card" href="/cats/sprinkles/">
+                <h3>Sprinkles · Why is my Water Bottle still empty?</h3>
+                <p>Check the difference between becoming Wet and applying Water. See when Hose Off can refill a Water Bottle.</p>
+              </a>
           </div>
-          <input type="text" class="filter-search" placeholder="Filter by name…" value="" data-f="search">
-          <span class="result-count" id="resultCount">8 of 8 older profiles</span>
-        </div>
-
-        <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Unverified cat profiles">
-        <table class="data">
-          <thead>
-            <tr>
-              <th class="sortable" data-sort="name">Name <span class="sort-arrow">↕</span></th>
-              <th class="sortable" data-sort="type">Type</th>
-              <th class="sortable" data-sort="rarity">Rarity</th>
-              <th class="sortable num" data-sort="hp">HP</th>
-              <th class="sortable num" data-sort="speed">Speed</th>
-              <th class="sortable num" data-sort="attack">ATK</th>
-              <th class="sortable num" data-sort="magic">MAG</th>
-              <th>Traits</th>
-            </tr>
-          </thead>
-          <tbody id="catsBody">
-          <tr>
-            <td><a href="/cats/biscuit/" class="row-link"><span class="sprite-mini light"><img src="/assets/images/game/classes/thief.png" alt=""></span> Biscuit</a></td>
-            <td><span class="tag light">light</span></td>
-            <td><span class="tag uncommon">uncommon</span></td>
-            <td class="num">26</td>
-            <td class="num">5</td>
-            <td class="num">30</td>
-            <td class="num">80</td>
-            <td><span class="tag ">Healer</span> <span class="tag ">Blessed</span></td>
-          </tr>
-
-          <tr>
-            <td><a href="/cats/box/" class="row-link"><span class="sprite-mini earth"><img src="/assets/images/game/classes/mage.png" alt=""></span> Box</a></td>
-            <td><span class="tag earth">earth</span></td>
-            <td><span class="tag common">common</span></td>
-            <td class="num">40</td>
-            <td class="num">3</td>
-            <td class="num">60</td>
-            <td class="num">25</td>
-            <td><span class="tag ">Tank</span> <span class="tag ">Stubborn</span></td>
-          </tr>
-
-          <tr>
-            <td><a href="/cats/goldie/" class="row-link"><span class="sprite-mini fire"><img src="/assets/images/game/classes/druid.png" alt=""></span> Goldie</a></td>
-            <td><span class="tag fire">fire</span></td>
-            <td><span class="tag rare">rare</span></td>
-            <td class="num">30</td>
-            <td class="num">5</td>
-            <td class="num">70</td>
-            <td class="num">90</td>
-            <td><span class="tag ">Lucky</span> <span class="tag ">Pyromancer</span></td>
-          </tr>
-
-          <tr>
-            <td><a href="/cats/midnight/" class="row-link"><span class="sprite-mini dark"><img src="/assets/images/game/classes/thief.png" alt=""></span> Midnight Empress</a></td>
-            <td><span class="tag dark">dark</span></td>
-            <td><span class="tag legendary">legendary</span></td>
-            <td class="num">42</td>
-            <td class="num">6</td>
-            <td class="num">85</td>
-            <td class="num">100</td>
-            <td><span class="tag ">Nine-Lives</span> <span class="tag ">Foresight</span> <span class="tag ">Cursed-Touch</span></td>
-          </tr>
-
-          <tr>
-            <td><a href="/cats/mittens/" class="row-link"><span class="sprite-mini water"><img src="/assets/images/game/classes/tank.png" alt=""></span> Mittens</a></td>
-            <td><span class="tag water">water</span></td>
-            <td><span class="tag common">common</span></td>
-            <td class="num">28</td>
-            <td class="num">5</td>
-            <td class="num">35</td>
-            <td class="num">70</td>
-            <td><span class="tag ">Healer</span> <span class="tag ">Calm</span></td>
-          </tr>
-
-          <tr>
-            <td><a href="/cats/mossback/" class="row-link"><span class="sprite-mini earth"><img src="/assets/images/game/classes/tank.png" alt=""></span> Mossback</a></td>
-            <td><span class="tag earth">earth</span></td>
-            <td><span class="tag uncommon">uncommon</span></td>
-            <td class="num">38</td>
-            <td class="num">3</td>
-            <td class="num">55</td>
-            <td class="num">50</td>
-            <td><span class="tag ">Regrowth</span> <span class="tag ">Patient</span></td>
-          </tr>
-
-          <tr>
-            <td><a href="/cats/oracle/" class="row-link"><span class="sprite-mini dark"><img src="/assets/images/game/classes/hunter.png" alt=""></span> Oracle</a></td>
-            <td><span class="tag dark">dark</span></td>
-            <td><span class="tag epic">epic</span></td>
-            <td class="num">28</td>
-            <td class="num">4</td>
-            <td class="num">50</td>
-            <td class="num">95</td>
-            <td><span class="tag ">Foresight</span> <span class="tag ">Cursed-Touch</span></td>
-          </tr>
-
-          <tr>
-            <td><a href="/cats/rustback/" class="row-link"><span class="sprite-mini fire"><img src="/assets/images/game/classes/druid.png" alt=""></span> Rustback</a></td>
-            <td><span class="tag fire">fire</span></td>
-            <td><span class="tag epic">epic</span></td>
-            <td class="num">35</td>
-            <td class="num">4</td>
-            <td class="num">90</td>
-            <td class="num">70</td>
-            <td><span class="tag ">Pyromancer</span> <span class="tag ">Battle-Scarred</span></td>
-          </tr>
-        </tbody>
-        </table>
-        </div>
+        </section>
+        <section id="oldProfiles">
+          <h2>Older profiles awaiting review</h2>
+          <p class="callout warn">The following profiles are unverified. Do not rely on their names, stats, traits or abilities to plan a run.</p>
+          <div class="chip-list">
+            <a class="chip" href="/cats/box/">Box</a><a class="chip" href="/cats/goldie/">Goldie</a><a class="chip" href="/cats/biscuit/">Biscuit</a><a class="chip" href="/cats/mossback/">Mossback</a><a class="chip" href="/cats/oracle/">Oracle</a><a class="chip" href="/cats/rustback/">Rustback</a><a class="chip" href="/cats/midnight/">Midnight Empress</a>
+          </div>
+        </section>
+        <p><a href="/status/">Compare status timing</a> or <a href="/contact/">report a correction</a> with the game version you play.</p>
       </div>
 
       <div class="ad-slot ad-in-article" role="complementary" aria-label="Advertisements">
@@ -212,9 +114,8 @@
           data-ad-format="auto"
           data-full-width-responsive="true"></ins>
       </div>
-
     </main>
-      <aside class="right" id="rightNav"><h3>Battle examples</h3><ul><li><a href="/cats/phantom/">Shadow or Shadowstep?</a></li><li><a href="/cats/sir-whiskers/">Fire Blast mana</a></li><li><a href="/cats/tornado/">Turn order</a></li><li><a href="/strategies/shadow-flank/">Shadow Flank</a></li></ul><h3>Corrections</h3><p class="qd"><a href="/contact/">Report a mistake</a> with your game version.</p>
+      <aside class="right" id="rightNav"><h3>Player guides</h3><ul><li><a href="/cats/mittens/">Post-battle healing</a></li><li><a href="/items/tide-charm/">Water Feeder and Burn</a></li><li><a href="/status/">Status effect timing</a></li><li><a href="/guides/genetics-guide/">Breeding log</a></li></ul><h3>Corrections</h3><p class="qd"><a href="/contact/">Report a mistake</a> with the page and game version.</p>
       <div class="ad-slot ad-rectangle" role="complementary" aria-label="Advertisements">
         <span class="ad-label">Advertisements</span>
         <ins class="adsbygoogle"

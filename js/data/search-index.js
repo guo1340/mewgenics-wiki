@@ -8,13 +8,13 @@
   },
   {
     "title": "Mittens",
-    "sub": "Cat",
-    "href": "/cats/mittens"
+    "sub": "Example · Post-battle healing and Constitution",
+    "href": "/cats/mittens/"
   },
   {
     "title": "Box",
-    "sub": "Cat",
-    "href": "/cats/box"
+    "sub": "Unverified profile",
+    "href": "/cats/box/"
   },
   {
     "title": "Phantom",
@@ -23,13 +23,13 @@
   },
   {
     "title": "Goldie",
-    "sub": "Cat",
-    "href": "/cats/goldie"
+    "sub": "Unverified profile",
+    "href": "/cats/goldie/"
   },
   {
     "title": "Biscuit",
-    "sub": "Cat",
-    "href": "/cats/biscuit"
+    "sub": "Unverified profile",
+    "href": "/cats/biscuit/"
   },
   {
     "title": "Tornado",
@@ -38,8 +38,8 @@
   },
   {
     "title": "Mossback",
-    "sub": "Cat",
-    "href": "/cats/mossback"
+    "sub": "Unverified profile",
+    "href": "/cats/mossback/"
   },
   {
     "title": "Sprinkles",
@@ -48,18 +48,18 @@
   },
   {
     "title": "Oracle",
-    "sub": "Cat",
-    "href": "/cats/oracle"
+    "sub": "Unverified profile",
+    "href": "/cats/oracle/"
   },
   {
     "title": "Rustback",
-    "sub": "Cat",
-    "href": "/cats/rustback"
+    "sub": "Unverified profile",
+    "href": "/cats/rustback/"
   },
   {
     "title": "Midnight Empress",
-    "sub": "Cat",
-    "href": "/cats/midnight"
+    "sub": "Unverified profile",
+    "href": "/cats/midnight/"
   },
   {
     "title": "Fire Blast (Fireball)",

@@ -122,12 +122,12 @@ function injectDynamicFragments(html) {
 function routeInfo(route) {
   const clean = route.replace(/\/$/, '') || '/';
   const lists = {
-    '/': ['Mewgenics Wiki', 'Unofficial Mewgenics wiki covering cats, genes, abilities, items, enemies, locations, biomes, breeding, and strategies.'],
+    '/': ['Mewgenics Wiki - Beginner Guide, Status Effects and Breeding Log', 'Plan your first adventure, compare Burn, Poison and Bleed timing, and record kitten stats in the Mewgenics breeding log. Try a battle example for your next turn.'],
     '/getting-started': ['Getting Started - Mewgenics Wiki', stripTags(D.pages['getting-started']?.body)],
     '/genetics': ['Genetics - Mewgenics Wiki', stripTags(D.pages.genetics?.body)],
     '/breeding': ['Breeding - Mewgenics Wiki', stripTags(D.pages.breeding?.body)],
     '/combat': ['Combat - Mewgenics Wiki', stripTags(D.pages.combat?.body)],
-    '/cats': ['Cats - Mewgenics Wiki', 'Choose a cat by its actual spells, mana and turn order. Read battle examples and find older profiles awaiting verification.'],
+    '/cats': ['Mewgenics Cats - Mana, Turn Order and Healing Examples', 'Use your own cat’s stats to plan a spell, compare turn order, refill a Water Bottle or check how much HP returns after battle.'],
     '/abilities': ['Abilities - Mewgenics Wiki', 'Compare Fire Blast damage, Tail Whip reach, Gust targeting and Shadowstep movement. Filter reviewed guides and unverified names.'],
     '/items': ['Items - Mewgenics Wiki', 'Compare Catnip mana gains and Water Feeder timing. Filter the item list by name, slot or rarity. Older entries are awaiting review.'],
     '/enemies': ['Enemies - Mewgenics Wiki', 'Plan a finishing hit against a Boomer in the Sewers. Older enemy profiles below the example are awaiting review.'],
@@ -258,7 +258,7 @@ function writeSitemap(allRoutes) {
     '/locations', '/locations/backyard', '/locations/garden', '/locations/old-forest', '/items/catnip', '/items/spiked-collar',
     '/enemies/rat', '/enemies/moss-pup', '/cats/box',
     '/status', '/strategies/burn-stack', '/guides/beginner-guide', '/guides/genetics-guide', '/guides', '/cats/sprinkles', '/items/tide-charm', '/items', '/enemies/fire-imp',
-    '/cats', '/strategies', '/strategies/shadow-flank', '/cats/tornado', '/cats/phantom', '/cats/rustback', '/cats/goldie', '/cats/midnight', '/cats/sir-whiskers']);
+    '/cats', '/cats/mittens', '/strategies', '/strategies/shadow-flank', '/cats/tornado', '/cats/phantom', '/cats/rustback', '/cats/goldie', '/cats/midnight', '/cats/sir-whiskers']);
   const urls = allRoutes.map((route) => {
     const depth = route.split('/').filter(Boolean).length;
     const loc = publicUrl(route);

@@ -1273,6 +1273,7 @@ aside.right .qd {
 }
 
 .hero-copy {
+  container-type: inline-size;
   min-width: 0;
   overflow-wrap: anywhere;
   padding: 24px 24px 22px;
@@ -1298,6 +1299,7 @@ aside.right .qd {
 
 .hero h1 {
   font-size: clamp(42px, 6vw, 76px);
+  font-size: min(16cqi, 54px);
   line-height: 0.95;
   margin: 0 0 12px;
   text-shadow: 3px 3px 0 var(--accent-2);
@@ -1320,6 +1322,7 @@ aside.right .qd {
   height: 100%;
   min-height: 265px;
   object-fit: cover;
+  object-position: 85% center;
   width: 100%;
 }
 
@@ -2022,6 +2025,19 @@ aside ul li a:hover {
 
 .hero h1 {
   text-shadow: 2px 2px 0 #8d8260;
+}
+
+.hero + .section-kicker {
+  color: #f0e8d2;
+}
+
+.cards.featured-guides {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+}
+
+.featured-guides h3,
+.page .card h3 {
+  margin: 6px 0;
 }
 
 .hero .meta span,
