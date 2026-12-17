@@ -53,7 +53,7 @@
   }
 
   function renderRightNav(route, adHtml) {
-    if (['/', '/cats', '/cats/mittens', '/cats/box', '/cats/goldie', '/cats/biscuit'].includes(route)) {
+    if (['/', '/cats', '/cats/mittens', '/cats/box', '/cats/goldie', '/cats/biscuit', '/cats/midnight', '/cats/mossback', '/cats/oracle'].includes(route)) {
       const links = [
         ['/cats', 'Cat battle examples'],
         ['/cats/mittens', 'Post-battle healing'],

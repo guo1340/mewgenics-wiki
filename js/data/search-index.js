@@ -38,7 +38,7 @@
   },
   {
     "title": "Mossback",
-    "sub": "Unverified profile",
+    "sub": "Example · Thorns, Tank contact and melee reach",
     "href": "/cats/mossback/"
   },
   {
@@ -48,7 +48,7 @@
   },
   {
     "title": "Oracle",
-    "sub": "Unverified profile",
+    "sub": "Example · Hunter, Marked and Lobbed Shot",
     "href": "/cats/oracle/"
   },
   {
@@ -58,7 +58,7 @@
   },
   {
     "title": "Midnight Empress",
-    "sub": "Unverified profile",
+    "sub": "Example · Bleed damage, round timing and Cleanse",
     "href": "/cats/midnight/"
   },
   {

@@ -449,34 +449,73 @@
   {
     "id": "mossback",
     "name": "Mossback",
-    "emoji": "🐈‍⬛",
-    "type": "earth",
-    "rarity": "uncommon",
-    "sex": "M",
-    "hp": 38,
-    "speed": 3,
-    "stats": {
-      "attack": 55,
-      "defense": 80,
-      "magic": 50,
-      "speed": 35,
-      "luck": 30
-    },
-    "traits": [
-      "Regrowth",
-      "Patient"
-    ],
-    "genes": [
-      "Ee",
-      "GG",
-      "LL"
-    ],
-    "abilities": [
-      "stone-skin",
-      "root-bind"
-    ],
-    "lore": "Moss really does grow on him. He doesn't mind. He doesn't move enough to mind.",
-    "role": "Sustain tank. Heals over time while rooted."
+    "abilities": [],
+    "example": {
+      "topic": "When does Thorns hit back?",
+      "summary": "Compare an adjacent melee hit with a longer reach attack. Count how much damage the attacker takes from a Tank with the base Thorns passive.",
+      "lead": "A Tank with the base Thorns passive returns 2 damage on contact. A melee attacker standing farther away can use reach to avoid that damage. Count contacts before deciding where to stand.",
+      "sections": [
+        [
+          "Check the passive on your Tank",
+          "Mossback is a nickname for a hypothetical Tank. We could not confirm a fixed Mossback build in the tutorial or special stray data. In desktop 1.1, the base Thorns passive grants 2 stacks. Each deals 1 typeless damage to a unit making contact."
+        ],
+        [
+          "Does the attacker need to be adjacent?",
+          "A physical melee attack from a neighboring tile makes contact. A diagonal neighbor also counts if the attack can reach that tile. If the attacker uses reach from two tiles away on an open row, the same kind of hit no longer makes contact."
+        ],
+        [
+          "Two hits on the same Tank",
+          "Suppose the attacker has 5 HP and the Tank stays standing throughout. Ignore shields, healing and other effects. Two adjacent physical melee hits make two contacts. The attacker falls from 5 HP to 3 on the first, then to 1 on the second."
+        ],
+        [
+          "Move the attacker back",
+          "Start again at 5 HP. Make one adjacent hit, then use reach for the next hit from two tiles away. Only the first costs the attacker 2 HP, leaving 3. If both attacks use reach from that distance, the attacker keeps all 5 HP in this example."
+        ],
+        [
+          "When to recalculate",
+          "Thorns+ starts at 4 stacks and gains a stack each time the bearer takes damage. Check the current count before the next contact. Also check whether the Tank is downed. Thorns stays on a downed unit but becomes inactive."
+        ]
+      ],
+      "next": [
+        "Compare a single hit with two hits against Holy Shield",
+        "/cats/box/"
+      ],
+      "sources": [
+        {
+          "label": "Names assigned at birth",
+          "url": "https://mewgenics.wiki.gg/wiki/Cats/Name_List"
+        },
+        {
+          "label": "Tutorial cat data",
+          "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/tutorial_cats"
+        },
+        {
+          "label": "Named special stray data",
+          "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/special_strays"
+        },
+        {
+          "label": "Tank passive and upgraded Thorns",
+          "url": "https://mewgenics.wiki.gg/wiki/Thorns_(Ability)"
+        },
+        {
+          "label": "Contact damage per stack and downed units",
+          "url": "https://mewgenics.wiki.gg/wiki/Thorns_(Status)"
+        },
+        {
+          "label": "Contact, reach and critical damage",
+          "url": "https://mewgenics.wiki.gg/wiki/Damage_Mechanics"
+        },
+        {
+          "label": "Desktop 1.1 version history",
+          "url": "https://mewgenics.wiki.gg/wiki/Version_History"
+        },
+        {
+          "label": "Steam announcement for the separate Butch Jobs beta",
+          "url": "https://store.steampowered.com/news/app/686060/view/687524885344290634"
+        }
+      ],
+      "reviewed": "2026-12-17"
+    }
   },
   {
     "id": "sprinkles",
@@ -560,34 +599,89 @@
   {
     "id": "oracle",
     "name": "Oracle",
-    "emoji": "🐈",
-    "type": "dark",
-    "rarity": "epic",
-    "sex": "F",
-    "hp": 28,
-    "speed": 4,
-    "stats": {
-      "attack": 50,
-      "defense": 40,
-      "magic": 95,
-      "speed": 60,
-      "luck": 75
-    },
-    "traits": [
-      "Foresight",
-      "Cursed-Touch"
-    ],
-    "genes": [
-      "DD",
-      "MM",
-      "Ll"
-    ],
-    "abilities": [
-      "curse-claw",
-      "foresee"
-    ],
-    "lore": "Stares at things that aren't there. Sometimes the things stare back.",
-    "role": "Debuff caster. Foresee lets the team retry one missed action per fight."
+    "abilities": [],
+    "example": {
+      "topic": "When should a Hunter cast Marked?",
+      "summary": "Check the shared range of Marked and Lobbed Shot. Compare the same physical hit against a shielded target before and after spending 5 mana.",
+      "lead": "If your Hunter has Marked and a basic attack ready, check the distance first. A target four tiles away on a clear row is in range of both actions. Cast Marked before firing to take advantage of the guaranteed critical hit.",
+      "sections": [
+        [
+          "Check the actual Hunter",
+          "Oracle labels a worked example. The tutorial and special stray records do not establish a fixed Oracle character. This desktop 1.1 example uses a Hunter who has learned the base Marked spell and still has the default Lobbed Shot."
+        ],
+        [
+          "Check range and mana together",
+          "Both actions reach three to five tiles on an open row. Assume the usual mana costs. A target two tiles away is too close. Marked costs 5 mana, while the basic shot costs none. With 5 mana and an unused basic attack, you can cast the spell and fire this turn. With 4 mana, you are one short of the spell cost."
+        ],
+        [
+          "Shoot without the mark",
+          "Take a Hunter with 5 Dexterity and an ordinary target with 9 HP and 3 Shield. Assume no other damage modifiers, reflection or special defenses. A normal Lobbed Shot that connects without a critical hit deals 4 physical damage. Shield absorbs 3. The target loses 1 HP and has 8 left."
+        ],
+        [
+          "Mark the target first",
+          "Reset to 9 HP and 3 Shield. While Marked is active, incoming physical damage cannot miss, bypasses Shield and Holy Shield and has a 100% critical chance. With the usual double damage, the shot deals 8 directly to HP. The target survives with 1 HP. Plan a follow-up if you need to finish it."
+        ],
+        [
+          "Can another cat use the mark?",
+          "An ally can benefit from the same effect with physical damage. One stack expires at the end of the marked unit’s turn. Check the order of turns before relying on a later attacker. Also check for Reflect, which can still send the projectile back."
+        ]
+      ],
+      "next": [
+        "Estimate critical chance without Marked",
+        "/cats/goldie/"
+      ],
+      "sources": [
+        {
+          "label": "Names assigned at birth",
+          "url": "https://mewgenics.wiki.gg/wiki/Cats/Name_List"
+        },
+        {
+          "label": "Tutorial cat data",
+          "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/tutorial_cats"
+        },
+        {
+          "label": "Named special stray data",
+          "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/special_strays"
+        },
+        {
+          "label": "Hunter basic action and Dexterity",
+          "url": "https://mewgenics.wiki.gg/wiki/Hunter"
+        },
+        {
+          "label": "Marked spell cost, range and Reflect",
+          "url": "https://mewgenics.wiki.gg/wiki/Marked_(Ability)"
+        },
+        {
+          "label": "Marked status and duration",
+          "url": "https://mewgenics.wiki.gg/wiki/Marked_(Status)"
+        },
+        {
+          "label": "Lobbed Shot range and physical damage",
+          "url": "https://mewgenics.wiki.gg/wiki/Lobbed_Shot_(Hunter)"
+        },
+        {
+          "label": "Basic attack and spell costs",
+          "url": "https://mewgenics.wiki.gg/wiki/Abilities"
+        },
+        {
+          "label": "Contact, reach and critical damage",
+          "url": "https://mewgenics.wiki.gg/wiki/Damage_Mechanics"
+        },
+        {
+          "label": "Shield and damage beyond its remaining points",
+          "url": "https://mewgenics.wiki.gg/wiki/Shield"
+        },
+        {
+          "label": "Desktop 1.1 version history",
+          "url": "https://mewgenics.wiki.gg/wiki/Version_History"
+        },
+        {
+          "label": "Steam announcement for the separate Butch Jobs beta",
+          "url": "https://store.steampowered.com/news/app/686060/view/687524885344290634"
+        }
+      ],
+      "reviewed": "2026-12-17"
+    }
   },
   {
     "id": "rustback",
@@ -624,44 +718,77 @@
   {
     "id": "midnight",
     "name": "Midnight Empress",
-    "emoji": "🐈‍⬛",
-    "type": "dark",
-    "rarity": "legendary",
-    "sex": "F",
-    "hp": 42,
-    "speed": 6,
-    "stats": {
-      "attack": 85,
-      "defense": 60,
-      "magic": 100,
-      "speed": 85,
-      "luck": 70
-    },
-    "traits": [
-      "Nine-Lives",
-      "Foresight",
-      "Cursed-Touch"
-    ],
-    "genes": [
-      "DD",
-      "MM",
-      "NN"
-    ],
-    "abilities": [
-      "curse-claw",
-      "foresee",
-      "death-mark"
-    ],
-    "lore": "Whispered about in colony lore. No one alive has bred her. Some say she breeds you.",
-    "role": "Check your cat’s actions in the current run. We could not verify the old Lucky Strike combination with Goldie.",
-    "community": "Some players think Midnight is overtuned because she compresses mobility, scaling, utility, and survivability into one unit.",
-    "meta": "Defines the current meta. Nearly mandatory in speedrun optimization.",
-    "synergies": [
-      "oracle",
-      "lucky-bell",
-      "whisker-of-the-empress"
-    ],
-    "commonMistakes": "Players often spread damage instead of tunneling Midnight into solo carries. She works best as the exclusive damage dealer."
+    "abilities": [],
+    "example": {
+      "topic": "Can Bleed wait another round?",
+      "summary": "Count Bleed damage across two rounds. Decide when a Cleric needs to spend 3 mana on Cleanse, even if the injured cat has both shields.",
+      "lead": "At 5 HP with 2 Bleed, a cat can survive one normal round end. The next Bleed hit will down it if nothing changes. Look for a turn where a Cleric can reach the cat before that second hit.",
+      "sections": [
+        [
+          "Check your Bleed count",
+          "Midnight Empress is a nickname for this example. Midnight appears on the random name list, but the tutorial and special stray records do not establish a fixed Midnight Empress build. Use your cat’s current HP and Bleed count under desktop 1.1 rules."
+        ],
+        [
+          "Count the remaining round ends",
+          "Bleed normally deals damage at the end of the round. Each time it deals damage, it adds one stack. Several cats can act in the same round. Advancing from one cat to the next does not by itself trigger Bleed. Some abilities can trigger it early, so check the stack again if that happens."
+        ],
+        [
+          "Will Shield buy another round?",
+          "Start with 5 HP and 2 Bleed. Assume no other damage, recovery or extra triggers. The first round ends with a hit for 2, leaving 3 HP and 3 Bleed. The next hit deals 3, reaching zero HP. Both ordinary Shield and Holy Shield let Bleed through."
+        ],
+        [
+          "Choose the last safe turn",
+          "A Cleric with the base Cleanse spell can spend 3 mana to remove all debuffs from one target up to five tiles away, including the caster. If the Cleric acts between those hits and can reach the patient, Cleanse removes all 3 Bleed. The cat keeps its remaining 3 HP. Clearing Bleed does not restore the 2 HP already lost."
+        ],
+        [
+          "What changes at 2 HP?",
+          "With 2 HP and 2 Bleed, the first hit already reaches zero. Look for a way to clear the stacks before this round ends. If the cat goes down, ordinary healing cannot restore its HP until it is revived."
+        ]
+      ],
+      "next": [
+        "Check when a Cleric should heal Poison",
+        "/cats/biscuit/"
+      ],
+      "sources": [
+        {
+          "label": "Names assigned at birth",
+          "url": "https://mewgenics.wiki.gg/wiki/Cats/Name_List"
+        },
+        {
+          "label": "Tutorial cat data",
+          "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/tutorial_cats"
+        },
+        {
+          "label": "Named special stray data",
+          "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/special_strays"
+        },
+        {
+          "label": "Bleed ticks, extra triggers and shield bypass",
+          "url": "https://mewgenics.wiki.gg/wiki/Bleed_(Status)"
+        },
+        {
+          "label": "How rounds and turns work",
+          "url": "https://mewgenics.wiki.gg/wiki/Battle"
+        },
+        {
+          "label": "Cleanse cost, range and targets",
+          "url": "https://mewgenics.wiki.gg/wiki/Cleanse"
+        },
+        {
+          "label": "Zero HP, downed cats and revival",
+          "url": "https://mewgenics.wiki.gg/wiki/Stats"
+        },
+        {
+          "label": "Desktop 1.1 version history",
+          "url": "https://mewgenics.wiki.gg/wiki/Version_History"
+        },
+        {
+          "label": "Steam announcement for the separate Butch Jobs beta",
+          "url": "https://store.steampowered.com/news/app/686060/view/687524885344290634"
+        }
+      ],
+      "reviewed": "2026-12-17"
+    }
   }
 ];
 })(typeof window !== 'undefined' ? window : globalThis);

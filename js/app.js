@@ -453,9 +453,9 @@
               </a>`).join('')}
           </div>
         </section>
-        <section id="oldProfiles">
-          <h2>Older profiles awaiting review</h2>
-          <p class="callout warn">The following profiles are unverified. Do not rely on their names, stats, traits or abilities to plan a run.</p>
+        <section id="oldProfiles"${legacy.length ? '' : ' hidden'}>
+          <h2>Awaiting review</h2>
+          <p class="callout warn">Treat any profile listed here as unverified. Check the stats and abilities on your own cat before planning a run.</p>
           <div class="chip-list">
             ${legacy.map(c => `<a class="chip" href="/cats/${esc(c.id)}/">${esc(c.name)}</a>`).join('')}
           </div>
