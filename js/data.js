@@ -359,40 +359,73 @@
     {
       "id": "box",
       "name": "Box",
-      "emoji": "🐈‍⬛",
-      "type": "earth",
-      "rarity": "common",
-      "sex": "M",
-      "hp": 40,
-      "speed": 3,
-      "stats": {
-        "attack": 60,
-        "defense": 90,
-        "magic": 25,
-        "speed": 30,
-        "luck": 35
-      },
-      "traits": [
-        "Tank",
-        "Stubborn"
-      ],
-      "genes": [
-        "ff",
-        "EE",
-        "LL"
-      ],
-      "abilities": [
-        "stone-skin",
-        "thump"
-      ],
-      "lore": "Refuses to leave a cardboard box ever, anywhere. Surprisingly hard to kill while inside.",
-      "role": "Treat Box as an example. Check the abilities on your own cat before planning around damage reduction.",
-      "community": "Many players drop Box too early. He scales surprisingly well with sustain items and can frontline Ember Wastes if paired with cleanse support.",
-      "synergies": [],
-      "counters": [
-        "Curse",
-        "High-speed physical burst"
-      ]
+      "abilities": [],
+      "example": {
+        "topic": "Which hit gets through Holy Shield?",
+        "summary": "Change the order of two hits to see what reaches your HP. Compare Holy Shield, ordinary Shield and Poison.",
+        "lead": "One Holy Shield blocks the first ordinary hit, whether it deals 2 damage or 7. With two hits coming, check the smaller one first. It can use up your best protection.",
+        "sections": [
+          [
+            "Read the shield icons",
+            "Box is a nickname for this example. We could not confirm a fixed tank named Box in the tutorial or special stray records. Check the actual shields on your cat. These examples use desktop 1.1 mechanics."
+          ],
+          [
+            "One hit for 7 damage",
+            "Start with 8 HP, 3 Shield and 1 Holy Shield. The Holy Shield takes the entire hit and loses one stack. The cat still has 8 HP and all 3 ordinary Shield. Assume direct, blockable hits with no other effects."
+          ],
+          [
+            "Two hits for the same total",
+            "Start over with the same defenses. A 2-damage hit spends the Holy Shield. A second hit for 5 uses all 3 Shield, so 2 damage reaches the cat. That leaves 6 HP."
+          ],
+          [
+            "What if the bigger hit lands first?",
+            "A first hit for 5 spends the Holy Shield. The following 2 damage comes entirely out of ordinary Shield. This time the cat ends with 8 HP and 1 Shield. When choosing which enemy to stop, check how much damage will land after that first block."
+          ],
+          [
+            "When both shields fail",
+            "Poison bypasses both shield types. A cat starting its turn at 8 HP with 2 Poison takes 2 damage and drops to 6 HP even with both shields in place. Check the next Poison tick before counting on a shield to save a low-health cat."
+          ]
+        ],
+        "next": [
+          "Work out when to heal a poisoned cat",
+          "/cats/biscuit/"
+        ],
+        "sources": [
+          {
+            "label": "Tutorial cat data",
+            "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/tutorial_cats"
+          },
+          {
+            "label": "Named special stray data",
+            "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/special_strays"
+          },
+          {
+            "label": "Shield and damage beyond its remaining points",
+            "url": "https://mewgenics.wiki.gg/wiki/Shield"
+          },
+          {
+            "label": "Holy Shield and damage instances",
+            "url": "https://mewgenics.wiki.gg/wiki/Holy_Shield"
+          },
+          {
+            "label": "Health and shield order",
+            "url": "https://mewgenics.wiki.gg/wiki/Health"
+          },
+          {
+            "label": "Poison timing, shield bypass and healing",
+            "url": "https://mewgenics.wiki.gg/wiki/Poison_(Status)"
+          },
+          {
+            "label": "Desktop 1.1 version history",
+            "url": "https://mewgenics.wiki.gg/wiki/Version_History"
+          },
+          {
+            "label": "Steam announcement for the separate Butch Jobs beta",
+            "url": "https://store.steampowered.com/news/app/686060/view/687524885344290634"
+          }
+        ],
+        "reviewed": "2026-12-17"
+      }
     },
     {
       "id": "phantom",
@@ -456,65 +489,136 @@
     {
       "id": "goldie",
       "name": "Goldie",
-      "emoji": "🐱",
-      "type": "fire",
-      "rarity": "rare",
-      "sex": "F",
-      "hp": 30,
-      "speed": 5,
-      "stats": {
-        "attack": 70,
-        "defense": 45,
-        "magic": 90,
-        "speed": 65,
-        "luck": 90
-      },
-      "traits": [
-        "Lucky",
-        "Pyromancer"
-      ],
-      "genes": [
-        "FF",
-        "LL",
-        "TT"
-      ],
-      "abilities": [
-        "lucky-strike"
-      ],
-      "lore": "Born with one gold whisker. The whisker drops loot when she crits.",
-      "role": "Loot-focused glass cannon. Crit chains snowball runs."
+      "abilities": [],
+      "example": {
+        "topic": "Can you count on a critical hit?",
+        "summary": "Estimate physical crit chance from Luck, add Crit Chance Up and check whether a normal hit can finish the target.",
+        "lead": "If your attack deals 4 damage and the enemy has 6 HP, plan for 2 HP left. A critical hit can finish the target, but even 8 Luck and 4 stacks of Crit Chance Up only give a 20% chance in this example.",
+        "sections": [
+          [
+            "Start with the attack type",
+            "Goldie appears on the list of random birth names. We could not verify a special loot bonus tied to that name. Use the Luck and attack details on your own cat. These desktop 1.1 examples use an ordinary player cat, a physical hit and no built-in crit bonus."
+          ],
+          [
+            "Turn Luck into a percentage",
+            "Each point of Luck adds 2 percentage points to the base chance of a critical hit. With no other modifiers, 5 Luck gives 10% and 8 Luck gives 16%. The three extra points of Luck add 6 percentage points."
+          ],
+          [
+            "Add a visible bonus once",
+            "Each stack of Crit Chance Up adds one percentage point. Four stacks bring the 8 Luck example from 16% to 20%. That leaves an 80% chance of an ordinary hit, assuming the attack connects. The bonus changes the same roll."
+          ],
+          [
+            "Decide whether to save a second attack",
+            "Suppose the target has 6 HP and no shields or damage modifiers. A normal hit for 4 leaves 2 HP. With the default critical multiplier, a crit deals 8 damage. Keep a follow-up ready if leaving that enemy alive would cost you the battle."
+          ],
+          [
+            "Check again for magic",
+            "Luck does not give magic damage the same random crit roll. If you switch to a spell, check its damage type and whether any effect explicitly forces a critical hit."
+          ]
+        ],
+        "next": [
+          "See how Shadow and Shadowstep differ",
+          "/cats/phantom/"
+        ],
+        "sources": [
+          {
+            "label": "Names assigned at birth",
+            "url": "https://mewgenics.wiki.gg/wiki/Cats/Name_List"
+          },
+          {
+            "label": "Stats, critical chance and downed units",
+            "url": "https://mewgenics.wiki.gg/wiki/Stats"
+          },
+          {
+            "label": "Luck and random critical hits",
+            "url": "https://mewgenics.wiki.gg/wiki/Luck"
+          },
+          {
+            "label": "Crit Chance Up stacks",
+            "url": "https://mewgenics.wiki.gg/wiki/Crit_Chance_Up_(Status)"
+          },
+          {
+            "label": "Physical and magical hits and the critical multiplier",
+            "url": "https://mewgenics.wiki.gg/wiki/Damage_Mechanics"
+          },
+          {
+            "label": "Desktop 1.1 version history",
+            "url": "https://mewgenics.wiki.gg/wiki/Version_History"
+          },
+          {
+            "label": "Steam announcement for the separate Butch Jobs beta",
+            "url": "https://store.steampowered.com/news/app/686060/view/687524885344290634"
+          }
+        ],
+        "reviewed": "2026-12-17"
+      }
     },
     {
       "id": "biscuit",
       "name": "Biscuit",
-      "emoji": "🐈",
-      "type": "light",
-      "rarity": "uncommon",
-      "sex": "F",
-      "hp": 26,
-      "speed": 5,
-      "stats": {
-        "attack": 30,
-        "defense": 55,
-        "magic": 80,
-        "speed": 70,
-        "luck": 60
-      },
-      "traits": [
-        "Healer",
-        "Blessed"
-      ],
-      "genes": [
-        "gg",
-        "BB",
-        "tt"
-      ],
-      "abilities": [
-        "heal-lick",
-        "bless"
-      ],
-      "lore": "Glows faintly in the dark. Old cats say she's touched by the Hearth Spirit.",
-      "role": "Support healer with cleanse. Best in cursed biomes."
+      "abilities": [],
+      "example": {
+        "topic": "When should a Cleric heal Poison?",
+        "summary": "Compare one Cleric heal before and after a Poison tick. Check how many stacks remain and whether the patient can wait.",
+        "lead": "If a standing ally has 3 HP and 2 Poison, using a 5 HP heal before its turn can leave it at 6 HP after the tick. Waiting until after the tick leaves it at 5 HP after that same heal.",
+        "sections": [
+          [
+            "Check who can act first",
+            "Biscuit is a possible random birth name. In this example it labels a Cleric with Melee Attack / Heal. Check the turn order and the action on your actual cat. These examples use desktop 1.1 rules."
+          ],
+          [
+            "Stand beside the patient",
+            "The Cleric’s default basic action heals an ally one tile away in a cardinal direction. Its base heal is 5 and scales with Strength. It damages enemies instead. This example uses a standing ally, an ordinary 5 HP heal before Poison, room for the whole heal and no other effects."
+          ],
+          [
+            "Heal before the ally acts",
+            "Poison reduces the heal by 1 and the heal removes one stack. The patient gains 4 HP, going from 3 to 7. One Poison remains. It deals 1 damage at the start of the patient’s turn, leaving 6 HP."
+          ],
+          [
+            "Let the tick happen first",
+            "At the start of its turn the ally takes 2 damage and falls from 3 HP to 1. Both stacks remain until the heal. The same heal then restores 4 HP and removes one stack, leaving 5 HP and 1 Poison."
+          ],
+          [
+            "When waiting costs a turn",
+            "At just 2 HP with 2 Poison, the ally would reach zero before the late heal. A downed cat needs revival before ordinary healing works. If the Cleric can reach the patient now, heal before the tick."
+          ]
+        ],
+        "next": [
+          "Compare Poison with Burn and Bleed timing",
+          "/status/"
+        ],
+        "sources": [
+          {
+            "label": "Names assigned at birth",
+            "url": "https://mewgenics.wiki.gg/wiki/Cats/Name_List"
+          },
+          {
+            "label": "Cleric basic action",
+            "url": "https://mewgenics.wiki.gg/wiki/Cleric"
+          },
+          {
+            "label": "Melee Attack / Heal range, damage and healing",
+            "url": "https://mewgenics.wiki.gg/wiki/Melee_Attack_-_Heal"
+          },
+          {
+            "label": "Poison timing, shield bypass and healing",
+            "url": "https://mewgenics.wiki.gg/wiki/Poison_(Status)"
+          },
+          {
+            "label": "Stats, critical chance and downed units",
+            "url": "https://mewgenics.wiki.gg/wiki/Stats"
+          },
+          {
+            "label": "Desktop 1.1 version history",
+            "url": "https://mewgenics.wiki.gg/wiki/Version_History"
+          },
+          {
+            "label": "Steam announcement for the separate Butch Jobs beta",
+            "url": "https://store.steampowered.com/news/app/686060/view/687524885344290634"
+          }
+        ],
+        "reviewed": "2026-12-17"
+      }
     },
     {
       "id": "tornado",
@@ -778,11 +882,10 @@
         "death-mark"
       ],
       "lore": "Whispered about in colony lore. No one alive has bred her. Some say she breeds you.",
-      "role": "Basically the community \"run winner\" cat. Most successful endgame builds revolve around enabling Midnight rather than protecting the rest of the team. Death Mark into Lucky Strike can erase bosses before mechanics matter.",
+      "role": "Check your cat’s actions in the current run. We could not verify the old Lucky Strike combination with Goldie.",
       "community": "Some players think Midnight is overtuned because she compresses mobility, scaling, utility, and survivability into one unit.",
       "meta": "Defines the current meta. Nearly mandatory in speedrun optimization.",
       "synergies": [
-        "goldie",
         "oracle",
         "lucky-bell",
         "whisker-of-the-empress"
@@ -1356,7 +1459,7 @@
     },
     {
       "title": "Box",
-      "sub": "Unverified profile",
+      "sub": "Example · Holy Shield, damage order and Poison",
       "href": "/cats/box/"
     },
     {
@@ -1366,12 +1469,12 @@
     },
     {
       "title": "Goldie",
-      "sub": "Unverified profile",
+      "sub": "Example · Luck, critical hits and Crit Chance Up",
       "href": "/cats/goldie/"
     },
     {
       "title": "Biscuit",
-      "sub": "Unverified profile",
+      "sub": "Example · Cleric, Poison and heal timing",
       "href": "/cats/biscuit/"
     },
     {

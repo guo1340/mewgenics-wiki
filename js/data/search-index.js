@@ -13,7 +13,7 @@
   },
   {
     "title": "Box",
-    "sub": "Unverified profile",
+    "sub": "Example · Holy Shield, damage order and Poison",
     "href": "/cats/box/"
   },
   {
@@ -23,12 +23,12 @@
   },
   {
     "title": "Goldie",
-    "sub": "Unverified profile",
+    "sub": "Example · Luck, critical hits and Crit Chance Up",
     "href": "/cats/goldie/"
   },
   {
     "title": "Biscuit",
-    "sub": "Unverified profile",
+    "sub": "Example · Cleric, Poison and heal timing",
     "href": "/cats/biscuit/"
   },
   {
