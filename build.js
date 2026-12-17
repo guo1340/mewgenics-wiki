@@ -173,10 +173,14 @@ function routeInfo(route) {
   return ['Mewgenics Wiki', 'Unofficial Mewgenics wiki.'];
 }
 
+function publicUrl(route) {
+  return BASE_URL + (route.endsWith('/') || route.endsWith('.html') ? route : route + '/');
+}
+
 function headBlock(route) {
   const [title, descriptionRaw] = routeInfo(route);
   const description = String(descriptionRaw || '').slice(0, 160);
-  const canonical = BASE_URL + (route === '/' ? '/' : route);
+  const canonical = publicUrl(route);
   return [
     `<title>${escText(title)}</title>`,
     `<meta name="description" content="${escAttr(description)}" />`,
@@ -241,7 +245,7 @@ function writeSitemap(allRoutes) {
     '/cats/tornado', '/cats/phantom', '/cats/rustback', '/cats/goldie', '/cats/midnight', '/cats/sir-whiskers']);
   const urls = allRoutes.map((route) => {
     const depth = route.split('/').filter(Boolean).length;
-    const loc = BASE_URL + (route === '/' ? '/' : route);
+    const loc = publicUrl(route);
     const priority = route === '/' ? '1.0' : depth === 1 ? '0.8' : '0.7';
     return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${updated.has(route) ? '2026-12-17' : '2026-06-03'}</lastmod>\n    <changefreq>${route === '/' ? 'daily' : 'weekly'}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
   }).join('\n');
