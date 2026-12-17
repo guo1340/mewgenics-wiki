@@ -192,7 +192,13 @@ function headBlock(route) {
 
 function buildPage(template, route) {
   const rendered = renderRoute(route);
-  let html = template;
+  let html = template.replace(/\s*<script defer src="\/js\/hub-news\.js"><\/script>/g, '');
+  if (route === '/') {
+    html = html.replace('</body>', '  <script defer src="/js/hub-news.js"></script>\n  </body>');
+  }
+  if (['/about', '/privacy-policy', '/contact'].includes(route)) {
+    html = html.replace(/<script\s+async\s+src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[^"]*"[^>]*><\/script>/, '');
+  }
   html = html.replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/>\s*/g, '');
   html = html.replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/>\s*/g, '');
   html = html.replace(/<meta\s+property="og:[^"]+"\s+content="[^"]*"\s*\/>\s*/g, '');
@@ -203,7 +209,7 @@ function buildPage(template, route) {
   html = html.replace(/<aside class="right" id="rightNav">[\s\S]*?<\/aside>/, '<aside class="right" id="rightNav">' + rendered.right + '</aside>');
   html = html.replace(/<main id="main">[\s\S]*?<\/main>/, '<main id="main">' + rendered.main + '</main>');
   html = html.replace(/<footer class="site"(?: id="siteFooter")?>[\s\S]*?<\/footer>/, '<footer class="site" id="siteFooter">' + rendered.footer + '</footer>');
-  return html;
+  return html.replace(/[ \t]+$/gm, '');
 }
 
 function routes() {
@@ -226,12 +232,13 @@ function outPath(route) {
 }
 
 function writeSitemap(allRoutes) {
-  const today = new Date().toISOString().slice(0, 10);
+  // Keep the previous publication date unless the article itself changed.
+  const updated = new Set(['/', '/patches', '/contact']);
   const urls = allRoutes.map((route) => {
     const depth = route.split('/').filter(Boolean).length;
     const loc = BASE_URL + (route === '/' ? '/' : route);
     const priority = route === '/' ? '1.0' : depth === 1 ? '0.8' : '0.7';
-    return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${route === '/' ? 'daily' : 'weekly'}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
+    return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${updated.has(route) ? '2026-12-17' : '2026-06-03'}</lastmod>\n    <changefreq>${route === '/' ? 'daily' : 'weekly'}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
   }).join('\n');
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`, 'utf8');
 }

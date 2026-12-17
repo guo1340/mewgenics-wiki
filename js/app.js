@@ -192,17 +192,15 @@
     return `<span class="sprite-mini ${esc(c.type)}">${SVG.cat}</span>`;
   }
 
-  /* -------------------- ad slot --------------------
-     Inert until you fill in your AdSense publisher + slot
-     IDs in index.html and uncomment the <ins> below.
-  ----------------------------------------------------- */
+  /* Ad slots */
   function adSlot(format) {
+    if (['/about', '/privacy-policy', '/contact', '/404.html'].includes(parseRoute())) return '';
     const f = format || 'rectangle';
     const isBanner = f === 'banner';
 
     return `
-      <div class="ad-slot ad-${esc(f)}" role="complementary" aria-label="Advertisement">
-        <span class="ad-label">Advertisement</span>
+      <div class="ad-slot ad-${esc(f)}" role="complementary" aria-label="Advertisements">
+        <span class="ad-label">Advertisements</span>
         <ins class="adsbygoogle"
           style="display:block;${isBanner ? 'width:100%;height:90px;' : ''}"
           data-ad-client="ca-pub-1319817671788428"
@@ -237,7 +235,7 @@
      ROUTER
      ============================================================ */
   function parseRoute() {
-    const pathRoute = location.pathname.replace(/\/$/, '') || '/';
+    const pathRoute = location.pathname.replace(/\/index\.html$/, '').replace(/\/$/, '') || '/';
     return pathRoute === '/index.html' ? '/' : pathRoute;
   }
 
@@ -320,7 +318,7 @@
           <div class="meta">
             <span><strong>Genre:</strong> Tactics / Roguelite</span>
             <span><strong>Players:</strong> 1</span>
-            <span><strong>Last patch:</strong> ${esc(D.patches[0].version)} - ${esc(D.patches[0].date)}</span>
+            <span><a href="https://gamewikihub.com/news/#mewgenics" data-gwh-news="mewgenics"><strong>Mewgenics news &amp; updates &rarr;</strong></a></span>
           </div>
         </div>
         <img src="${IMG.hero}" alt="Official Mewgenics game art" loading="eager" />
@@ -404,12 +402,13 @@
         <div class="breadcrumb">Hand-picked starting points.</div>
         <h3>Featured cat</h3>
         ${renderCatCardInline(lookupCat('midnight'))}
-        <h3>Latest patch — ${esc(D.patches[0].version)}</h3>
+        <h3>From the patch archive</h3>
         <div class="patch">
           <div class="patch-meta"><span class="ver">${esc(D.patches[0].version)}</span><span>${esc(D.patches[0].date)}</span></div>
           <ul>${D.patches[0].changes.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
         </div>
-        <p><a href="/patches">View full patch history →</a></p>
+        <p><a href="${esc(D.patches[0].source)}">Developer announcement</a></p>
+        <p><a href="/patches">Browse the patch archive →</a></p>
       </div>
 
       ${adSlot('in-article')}
@@ -1352,11 +1351,13 @@
       <div class="page">
         <h1>Patch Notes</h1>
         <div class="breadcrumb">Home / Patch Notes</div>
-        <p style="color:var(--muted);font-size:13px;">Most recent first.</p>
+        <p><strong><a href="https://gamewikihub.com/news/#mewgenics">Mewgenics news &amp; updates &rarr;</a></strong></p>
+        <p>Check your branch before following a guide. These selected notes cover the launch and specific beta releases. A beta change may not apply to your main save.</p>
         ${D.patches.map(p => `
           <div class="patch">
             <div class="patch-meta"><span class="ver">${esc(p.version)}</span><span>${esc(p.date)}</span></div>
             <ul>${p.changes.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+            ${p.source ? `<p><a href="${esc(p.source)}">Developer announcement on Steam &rarr;</a></p>` : ''}
           </div>
         `).join('')}
       </div>
@@ -1412,12 +1413,11 @@
         crumb: 'Contact',
         body: `
           <p>Use this page to report incorrect wiki information, request removals, suggest new pages, or ask questions about GameWikiHub Mewgenics Wiki.</p>
-          <div class="callout tip"><strong>Before publishing:</strong> replace the placeholder email below with your real contact email, or link to your GitHub Issues page.</div>
           <h3>Email</h3>
-          <p><a href="mailto:contact@gamewikihub.com">contact@gamewikihub.com</a></p>
+          <p><a href="mailto:contact@gamewikihub.com?subject=Mewgenics%20wiki">contact@gamewikihub.com</a></p>
           <h3>What to include</h3>
           <ul>
-            <li>The page or entry name you are referring to.</li>
+            <li>The page URL and your Mewgenics version. Mention any mods that affect the result.</li>
             <li>What information is wrong, missing, or outdated.</li>
             <li>A source, screenshot, patch note, or clear explanation when available.</li>
           </ul>

@@ -207,6 +207,25 @@
   ],
   "patches": [
     {
+      "version": "Butch Jobs beta 1.2.21726",
+      "date": "2026-12-14",
+      "changes": [
+        "If you stack area bonuses on Paw Missile, plan around separate shots landing across the target tiles. An older guide showing one enlarged impact describes the previous behaviour.",
+        "Check the guaranteed rare slot before committing your coins. In Butch Jobs the slot now has an even chance of showing a rare or very rare item.",
+        "The cactus set bonus works again. If you dropped the set because it failed to activate, check your beta version before selling it."
+      ],
+      "source": "https://steamcommunity.com/games/686060/announcements/detail/687524885344290635"
+    },
+    {
+      "version": "Butch Jobs beta 1.2",
+      "date": "2026-12-02",
+      "changes": [
+        "Keep a separate copy of your save before trying the beta. Once version 1.2 has saved a bloodline, switching branches will not make that file playable in the older version.",
+        "Trying a new strategy on a long-running family? Keep the original backup untouched until you decide whether to stay on the beta."
+      ],
+      "source": "https://steamcommunity.com/games/686060/announcements/detail/694278903563291186"
+    },
+    {
       "version": "Beta Update 1.1",
       "date": "2026-04-29",
       "changes": [
@@ -1550,6 +1569,11 @@
       "title": "Mark & Execute",
       "sub": "Strategy",
       "href": "/strategies/mark-and-execute"
+    },
+    {
+      "title": "Butch Jobs beta 1.2 and Paw Missile hotfix",
+      "sub": "Patch",
+      "href": "/patches"
     },
     {
       "title": "Patch Beta Update 1.1",
