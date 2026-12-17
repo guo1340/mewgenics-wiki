@@ -80,12 +80,10 @@
       'spiked-collar': '/assets/images/game/items/snakeskin-hat.svg',
       'lucky-bell': '/assets/images/game/items/snack.svg',
       'tuna-treat': '/assets/images/game/items/snack.svg',
-      catnip: '/assets/images/game/items/snack.svg',
       'cursed-idol': '/assets/images/game/items/alien-blaster.svg',
       'mossy-cloak': '/assets/images/game/items/snakeskin-hat.svg',
       'silver-whisker': '/assets/images/game/items/rifle.svg',
       'ember-charm': '/assets/images/game/items/air-horn.svg',
-      'tide-charm': '/assets/images/game/items/air-horn.svg',
       'gravekeeper-mask': '/assets/images/game/items/snakeskin-hat.svg',
       'feather-bow': '/assets/images/game/items/rifle.svg',
       'iron-collar': '/assets/images/game/items/snakeskin-hat.svg',
@@ -112,7 +110,6 @@
       crypts: '/assets/images/game/screenshots/gameplay-118.jpg'
     },
     locations: {
-      backyard: '/assets/images/game/screenshots/gameplay-116.jpg',
       'old-forest': '/assets/images/game/biomes/alley.png',
       'sunken-crypt': '/assets/images/game/screenshots/gameplay-118.jpg',
       'ember-wastes': '/assets/images/game/screenshots/gameplay-130.jpg',
@@ -670,7 +667,7 @@
     main.innerHTML = `
       ${adSlot('banner')}
       <article class="page guide-page">
-        <div class="breadcrumb"><a href="/${section}/">${category}</a> / Battle example</div>
+        <div class="breadcrumb"><a href="/${section}/">${category}</a> / ${esc(example.kind || 'Battle example')}</div>
         <h1>${esc(title)}</h1>
         <p class="lede">${esc(example.lead)}</p>
         <div class="guide-body">
@@ -913,7 +910,8 @@
       <div class="page">
         <h1>Items</h1>
         <div class="breadcrumb">Home / Items</div>
-        <p>Equipment, treats, and rare relics. Click any item for full effect details.</p>
+        <p>Open <a href="/items/catnip/">Small Catnip Baggy</a> to compare mana gains or <a href="/items/tide-charm/">Water Feeder</a> to check Burn timing.</p>
+        <p class="callout warn">Only those two guides have been checked. The other item names, effects and rarities in this list are unverified.</p>
 
         <div class="toolbar" id="itemsTb">
           <div class="filter-group">
@@ -928,7 +926,7 @@
           <span class="result-count" id="itemsCount"></span>
         </div>
 
-        <table class="data">
+        <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Item list"><table class="data">
           <thead><tr>
             <th class="sortable" data-sort="name">Name</th>
             <th class="sortable" data-sort="slot">Slot</th>
@@ -936,7 +934,7 @@
             <th>Effects</th>
           </tr></thead>
           <tbody id="itemsBody"></tbody>
-        </table>
+        </table></div>
       </div>
       ${adSlot('in-article')}
     `;
@@ -948,7 +946,7 @@
       if (state.rarity !== 'all') rows = rows.filter(i => i.rarity === state.rarity);
       if (state.search) {
         const q = state.search.toLowerCase();
-        rows = rows.filter(i => i.name.toLowerCase().includes(q));
+        rows = rows.filter(i => [i.name, i.alias].some(value => value && value.toLowerCase().includes(q)));
       }
       rows.sort((a, b) => {
         let va, vb;
@@ -997,6 +995,7 @@
   function renderItemDetail(id) {
     const i = lookupItem(id);
     if (!i) return render404(id);
+    if (i.example) return renderBattleExample(i.example, i.name + ' · ' + i.example.topic, 'Items', 'items');
     main.innerHTML = `
       ${adSlot('banner')}
       <div class="page">
@@ -1123,9 +1122,19 @@
       <div class="page">
         <h1>Locations</h1>
         <div class="breadcrumb">Home / Locations</div>
-        <p>The world is divided into biomes. Each has its own enemy mix, treats, and difficulty curve.</p>
+        <h2>Tutorial</h2>
         <div class="cards">
-          ${D.locations.map(l => `
+          ${D.locations.filter(l => l.example).map(l => `
+            <a class="card" href="/locations/${esc(l.id)}/">
+              <h4>${esc(l.name)} · ${esc(l.example.topic)}</h4>
+              <p>${esc(l.example.summary)}</p>
+            </a>
+          `).join('')}
+        </div>
+        <h2>Older descriptions awaiting review</h2>
+        <p class="callout warn">The location names, routes and difficulty labels below are unverified. Check the map in your game.</p>
+        <div class="cards">
+          ${D.locations.filter(l => !l.example).map(l => `
             <a class="card" href="/locations/${esc(l.id)}/">
               ${media(l.image, l.name)}
               <h4>${esc(l.name)} ${tag(l.tier, l.tier === 'high' ? 'epic' : (l.tier === 'mid' ? 'rare' : (l.tier === 'low' ? 'uncommon' : 'common')))}</h4>
@@ -1141,6 +1150,7 @@
   function renderLocationDetail(id) {
     const l = lookupLocation(id);
     if (!l) return render404(id);
+    if (l.example) return renderBattleExample(l.example, l.name + ' · ' + l.example.topic, 'Locations', 'locations');
     main.innerHTML = `
       ${adSlot('banner')}
       <div class="page">

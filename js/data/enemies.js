@@ -17,7 +17,6 @@
     ],
     "tactics": "Swarms in 3+. Pick them off with cleave attacks. Dangerous in groups due to action economy.",
     "locations": [
-      "backyard",
       "sunken-crypt"
     ]
   },
@@ -187,8 +186,7 @@
     ],
     "tactics": "Mostly harmless solo. Tutorial-tier.",
     "locations": [
-      "old-forest",
-      "backyard"
+      "old-forest"
     ]
   },
   {

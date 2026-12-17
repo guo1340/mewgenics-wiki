@@ -5,17 +5,17 @@
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Items - Mewgenics Wiki</title>
-    <meta name="description" content="Mewgenics item database with rarity, slot, effects, and build notes." />
+    <meta name="description" content="Compare Catnip mana gains and Water Feeder timing. Filter the item list by name, slot or rarity. Older entries are awaiting review." />
     <link rel="canonical" href="https://mewgenics.gamewikihub.com/items/" />
     <meta property="og:site_name" content="Mewgenics Wiki" />
     <meta property="og:title" content="Items - Mewgenics Wiki" />
-    <meta property="og:description" content="Mewgenics item database with rarity, slot, effects, and build notes." />
+    <meta property="og:description" content="Compare Catnip mana gains and Water Feeder timing. Filter the item list by name, slot or rarity. Older entries are awaiting review." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://mewgenics.gamewikihub.com/items/" />
     <meta property="og:image" content="https://mewgenics.gamewikihub.com/assets/images/game/screenshots/library-hero.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Items - Mewgenics Wiki" />
-    <meta name="twitter:description" content="Mewgenics item database with rarity, slot, effects, and build notes." />
+    <meta name="twitter:description" content="Compare Catnip mana gains and Water Feeder timing. Filter the item list by name, slot or rarity. Older entries are awaiting review." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -60,7 +60,8 @@
       <div class="page">
         <h1>Items</h1>
         <div class="breadcrumb">Home / Items</div>
-        <p>Equipment, treats, and rare relics. Click any item for full effect details.</p>
+        <p>Open <a href="/items/catnip/">Small Catnip Baggy</a> to compare mana gains or <a href="/items/tide-charm/">Water Feeder</a> to check Burn timing.</p>
+        <p class="callout warn">Only those two guides have been checked. The other item names, effects and rarities in this list are unverified.</p>
 
         <div class="toolbar" id="itemsTb">
           <div class="filter-group">
@@ -75,7 +76,7 @@
           <span class="result-count" id="itemsCount">15 of 15</span>
         </div>
 
-        <table class="data">
+        <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Item list"><table class="data">
           <thead><tr>
             <th class="sortable" data-sort="name">Name</th>
             <th class="sortable" data-sort="slot">Slot</th>
@@ -83,13 +84,6 @@
             <th>Effects</th>
           </tr></thead>
           <tbody id="itemsBody">
-          <tr>
-            <td><a href="/items/catnip/" class="row-link">Catnip</a></td>
-            <td><span class="tag ">consumable</span></td>
-            <td><span class="tag uncommon">uncommon</span></td>
-            <td><span class="chip">+1 AP next turn</span> <span class="chip">Random buff</span></td>
-          </tr>
-
           <tr>
             <td><a href="/items/cursed-idol/" class="row-link">Cursed Idol</a></td>
             <td><span class="tag ">held</span></td>
@@ -161,17 +155,17 @@
           </tr>
 
           <tr>
+            <td><a href="/items/catnip/" class="row-link">Small Catnip Baggy</a></td>
+            <td><span class="tag ">consumable</span></td>
+            <td><span class="tag common">common</span></td>
+            <td><span class="chip">Gain 7 mana</span> <span class="chip">1 use</span></td>
+          </tr>
+
+          <tr>
             <td><a href="/items/spiked-collar/" class="row-link">Spiked Collar</a></td>
             <td><span class="tag ">neck</span></td>
             <td><span class="tag common">common</span></td>
             <td><span class="chip">+3 attack</span></td>
-          </tr>
-
-          <tr>
-            <td><a href="/items/tide-charm/" class="row-link">Tide Charm</a></td>
-            <td><span class="tag ">neck</span></td>
-            <td><span class="tag rare">rare</span></td>
-            <td><span class="chip">+20% water damage</span></td>
           </tr>
 
           <tr>
@@ -182,13 +176,20 @@
           </tr>
 
           <tr>
+            <td><a href="/items/tide-charm/" class="row-link">Water Feeder</a></td>
+            <td><span class="tag ">neck</span></td>
+            <td><span class="tag common">common</span></td>
+            <td><span class="chip">+1 Health Regen</span> <span class="chip">Wet at turn start</span></td>
+          </tr>
+
+          <tr>
             <td><a href="/items/whisker-of-the-empress/" class="row-link">Whisker of the Empress</a></td>
             <td><span class="tag ">held</span></td>
             <td><span class="tag legendary">legendary</span></td>
             <td><span class="chip">+25% all damage</span> <span class="chip">Death Mark on first hit</span></td>
           </tr>
         </tbody>
-        </table>
+        </table></div>
       </div>
 
       <div class="ad-slot ad-in-article" role="complementary" aria-label="Advertisements">
@@ -202,7 +203,7 @@
       </div>
 
     </main>
-      <aside class="right" id="rightNav"><h3>Quick Links</h3><ul><li><a href="/cats/">All cats</a></li><li><a href="/classes/">Classes</a></li><li><a href="/abilities/">All abilities</a></li><li><a href="/mutations/">Mutations</a></li><li><a href="/items/">All items</a></li><li><a href="/enemies/">Bestiary</a></li><li><a href="/strategies/">Strategies</a></li><li><a href="/guides/">Guides</a></li></ul><h3>Related</h3><ul><li><a href="/locations/">Where loot drops</a></li><li><a href="/strategies/">Build guides</a></li></ul><h3>Did you know?</h3><p class="qd">Breeding power comes from stat inheritance, skill inheritance, mutations, and disorder control, not just one lucky cat.</p><h3>Contribute</h3><p class="qd">Found wrong info? Edit <code>js/data/*.js</code> in the GitHub repo and open a PR.</p>
+      <aside class="right" id="rightNav"><h3>Player guides</h3><ul><li><a href="/locations/backyard/">Butch on The Path</a></li><li><a href="/items/catnip/">Catnip mana gains</a></li><li><a href="/items/tide-charm/">Water Feeder timing</a></li><li><a href="/cats/sprinkles/">Water Bottle refills</a></li><li><a href="/guides/beginner-guide/">Your first adventure</a></li></ul><h3>Corrections</h3><p class="qd"><a href="/contact/">Report a mistake</a> with the page and game version.</p>
       <div class="ad-slot ad-rectangle" role="complementary" aria-label="Advertisements">
         <span class="ad-label">Advertisements</span>
         <ins class="adsbygoogle"

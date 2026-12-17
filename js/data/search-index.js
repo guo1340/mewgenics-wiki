@@ -152,9 +152,9 @@
     "href": "/items/tuna-treat"
   },
   {
-    "title": "Catnip",
-    "sub": "Item",
-    "href": "/items/catnip"
+    "title": "Catnip · baggies and pickups",
+    "sub": "Mana · Small Catnip Baggy, Large Catnip Baggy, Kilo of Catnip",
+    "href": "/items/catnip/"
   },
   {
     "title": "Cursed Idol",
@@ -177,9 +177,9 @@
     "href": "/items/ember-charm"
   },
   {
-    "title": "Tide Charm",
-    "sub": "Item",
-    "href": "/items/tide-charm"
+    "title": "Water Feeder",
+    "sub": "Former Tide Charm link · name unverified",
+    "href": "/items/tide-charm/"
   },
   {
     "title": "Gravekeeper Mask",
@@ -252,9 +252,9 @@
     "href": "/enemies/crypt-king"
   },
   {
-    "title": "Backyard",
-    "sub": "Location",
-    "href": "/locations/backyard"
+    "title": "The Path · Butch tutorial",
+    "sub": "Former Backyard link · name unverified",
+    "href": "/locations/backyard/"
   },
   {
     "title": "Old Forest",

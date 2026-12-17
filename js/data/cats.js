@@ -130,7 +130,7 @@
       "thump"
     ],
     "lore": "Refuses to leave a cardboard box ever, anywhere. Surprisingly hard to kill while inside.",
-    "role": "Absolute monster in Backyard and Old Forest because Stone Skin trivializes weak physical enemies. Starts struggling once Curse-heavy enemies appear since defensive stacking becomes less valuable. Still one of the safest cats for newer players learning positioning.",
+    "role": "Treat Box as an example. Check the abilities on your own cat before planning around damage reduction.",
     "community": "Many players drop Box too early. He scales surprisingly well with sustain items and can frontline Ember Wastes if paired with cleanse support.",
     "synergies": [
       "mittens",

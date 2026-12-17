@@ -53,6 +53,19 @@
   }
 
   function renderRightNav(route, adHtml) {
+    if (['/items', '/items/tide-charm', '/items/catnip', '/locations', '/locations/backyard'].includes(route)) {
+      const links = [
+        ['/locations/backyard', 'Butch on The Path'],
+        ['/items/catnip', 'Catnip mana gains'],
+        ['/items/tide-charm', 'Water Feeder timing'],
+        ['/cats/sprinkles', 'Water Bottle refills'],
+        ['/guides/beginner-guide', 'Your first adventure']
+      ];
+      return '<h3>Player guides</h3><ul>' +
+        links.filter(([url]) => url !== route).map(([url, label]) => '<li><a href="' + url + '/">' + label + '</a></li>').join('') +
+        '</ul><h3>Corrections</h3><p class="qd"><a href="/contact/">Report a mistake</a> with the page and game version.</p>' +
+        (adHtml || '');
+    }
     if (['/guides/beginner-guide', '/cats/sprinkles', '/enemies/fire-imp', '/enemies'].includes(route)) {
       const links = [
         ['/guides/beginner-guide', 'First adventure'],

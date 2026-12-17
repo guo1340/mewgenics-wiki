@@ -129,9 +129,9 @@ function routeInfo(route) {
     '/combat': ['Combat - Mewgenics Wiki', stripTags(D.pages.combat?.body)],
     '/cats': ['Cats - Mewgenics Wiki', 'Choose a cat by its actual spells, mana and turn order. Read battle examples and find older profiles awaiting verification.'],
     '/abilities': ['Abilities - Mewgenics Wiki', 'Compare Fire Blast damage, Tail Whip reach, Gust targeting and Shadowstep movement. Filter reviewed guides and unverified names.'],
-    '/items': ['Items - Mewgenics Wiki', 'Mewgenics item database with rarity, slot, effects, and build notes.'],
+    '/items': ['Items - Mewgenics Wiki', 'Compare Catnip mana gains and Water Feeder timing. Filter the item list by name, slot or rarity. Older entries are awaiting review.'],
     '/enemies': ['Enemies - Mewgenics Wiki', 'Plan a finishing hit against a Boomer in the Sewers. Older enemy profiles below the example are awaiting review.'],
-    '/locations': ['Locations - Mewgenics Wiki', 'Mewgenics locations, loot patterns, enemies, and route advice.'],
+    '/locations': ['Locations - Mewgenics Wiki', 'Read the Butch tutorial choices on The Path and learn when the Alley opens. Older location entries are awaiting review.'],
     '/classes': ['Classes - Mewgenics Wiki', 'Class roles, strengths, weaknesses, and build notes.'],
     '/mutations': ['Mutations - Mewgenics Wiki', 'Mutation index with body-part effects and breeding notes.'],
     '/biomes': ['Biomes - Mewgenics Wiki', 'Biome hazards, route tiers, and team planning notes.'],
@@ -165,7 +165,7 @@ function routeInfo(route) {
   const spec = maps[section];
   if (spec) {
     const item = (D[spec[0]] || []).find((x) => x.id === id);
-    if (['cats', 'enemies'].includes(section) && item?.example) {
+    if (['cats', 'enemies', 'items', 'locations'].includes(section) && item?.example) {
       return [`${item.name} · ${item.example.topic} - Mewgenics Wiki`, item.example.summary];
     }
     if (section === 'abilities' && item && !(item.lastUpdated && item.sources?.length)) {
@@ -255,6 +255,8 @@ function writeSitemap(allRoutes) {
   // Keep the previous publication date unless the article itself changed.
   const updated = new Set(['/', '/patches', '/contact', '/abilities', ...D.abilities.map(a => '/abilities/' + a.id),
     '/enemies', '/locations/ember-wastes',
+    '/locations', '/locations/backyard', '/locations/garden', '/locations/old-forest', '/items/catnip', '/items/spiked-collar',
+    '/enemies/rat', '/enemies/moss-pup', '/cats/box',
     '/status', '/strategies/burn-stack', '/guides/beginner-guide', '/guides/genetics-guide', '/guides', '/cats/sprinkles', '/items/tide-charm', '/items', '/enemies/fire-imp',
     '/cats', '/strategies', '/strategies/shadow-flank', '/cats/tornado', '/cats/phantom', '/cats/rustback', '/cats/goldie', '/cats/midnight', '/cats/sir-whiskers']);
   const urls = allRoutes.map((route) => {
