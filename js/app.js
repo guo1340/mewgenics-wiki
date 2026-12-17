@@ -91,10 +91,7 @@
       'phoenix-feather': '/assets/images/game/items/air-horn.svg'
     },
     enemies: {
-      rat: '/assets/images/game/enemies/boomer.png',
-      'cursed-crow': '/assets/images/game/enemies/angelic-cat.png',
       'tree-husk': '/assets/images/game/enemies/amoeba.png',
-      'ghost-cat': '/assets/images/game/enemies/angelic-cat.png',
       'sand-wyrm': '/assets/images/game/enemies/amoeba.png',
       'moss-pup': '/assets/images/game/enemies/amoeba.png'
     },
@@ -120,7 +117,7 @@
     (D.classes || []).forEach((c) => { c.image = c.image || IMG.classes[c.id]; });
     (D.abilities || []).forEach((a, i) => { a.image = a.image || IMG.abilities[a.id] || IMG.screenshots[i % IMG.screenshots.length]; });
     (D.items || []).forEach((i) => { i.image = i.image || IMG.items[i.id] || '/assets/images/game/items/snack.svg'; });
-    (D.enemies || []).forEach((e) => { e.image = e.image || IMG.enemies[e.id] || '/assets/images/game/enemies/amoeba.png'; });
+    (D.enemies || []).forEach((e) => { if (!e.example) e.image = e.image || IMG.enemies[e.id] || '/assets/images/game/enemies/amoeba.png'; });
     (D.locations || []).forEach((l) => { l.image = l.image || IMG.locations[l.id] || IMG.screenshots[0]; });
     (D.biomes || []).forEach((b) => { b.image = b.image || IMG.biomes[b.id] || IMG.screenshots[0]; });
   }
@@ -1013,7 +1010,9 @@
         <div class="chip-list">
           ${(l.enemies || []).map(eid => {
             const en = lookupEnemy(eid);
-            return en ? `<a class="chip" href="/enemies/${esc(en.id)}/">${esc(en.name)} ${tag(en.threat)}</a>` : '';
+            // Legacy location chips refer to the old profiles, not the separate battle examples.
+            const chip = en?.legacyLocationChip || en;
+            return en ? `<a class="chip" href="/enemies/${esc(en.id)}/">${esc(chip.name)} ${tag(chip.threat)}</a>` : '';
           }).join('')}
         </div>
         <h3>Notable drops</h3>

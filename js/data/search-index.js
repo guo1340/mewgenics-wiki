@@ -212,14 +212,14 @@
     "href": "/items/whisker-of-the-empress"
   },
   {
-    "title": "Rat",
-    "sub": "Enemy",
-    "href": "/enemies/rat"
+    "title": "Lil' Rat",
+    "sub": "Dash, Rat Tail trinket and mutation",
+    "href": "/enemies/rat/"
   },
   {
-    "title": "Cursed Crow",
-    "sub": "Enemy",
-    "href": "/enemies/cursed-crow"
+    "title": "Raven",
+    "sub": "Cursed Crow correction · Raven Feather",
+    "href": "/enemies/cursed-crow/"
   },
   {
     "title": "Boomer explosion",
@@ -232,9 +232,9 @@
     "href": "/enemies/tree-husk"
   },
   {
-    "title": "Ghost Cat",
-    "sub": "Enemy",
-    "href": "/enemies/ghost-cat"
+    "title": "Shade Cat",
+    "sub": "Ghost Cat correction · teleports and backstabs",
+    "href": "/enemies/ghost-cat/"
   },
   {
     "title": "Sand Wyrm",

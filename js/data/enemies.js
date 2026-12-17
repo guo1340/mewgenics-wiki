@@ -3,42 +3,167 @@
   root.WikiData["enemies"] = [
   {
     "id": "rat",
-    "name": "Rat",
-    "type": "physical",
-    "hp": 8,
-    "speed": 5,
-    "threat": "low",
-    "attacks": [
-      "Bite (3 dmg)"
-    ],
-    "drops": [
-      "Rat Tail",
-      "Common Treat"
-    ],
-    "tactics": "Swarms in 3+. Pick them off with cleave attacks. Dangerous in groups due to action economy.",
-    "locations": [
-      "sunken-crypt"
-    ]
+    "name": "Lil' Rat",
+    "example": {
+      "topic": "Can it dash into your cat?",
+      "summary": "Check the Lil' Rat’s attack line in the Alley. If you want a Rat Tail, compare Destroy with Eat in the Dead Rat event.",
+      "lead": "Check the row and column the Lil' Rat can attack from. Its normal move covers just one tile, but its dash can reach a cat much farther away in a straight line.",
+      "sections": [
+        [
+          "Which rat is this?",
+          "The enemy ID Rat belongs to Lil' Rat. The regular version has 5 HP and appears in the Alley, the first chapter of Act 1. Our old 8 HP profile described a bite in Sunken Crypt. We couldn’t verify that encounter or a Common Treat drop in the desktop 1.1 records."
+        ],
+        [
+          "Check again after a move",
+          "Imagine an open board. A cat three tiles east of the rat is in its dash line. A cat three east and one north is outside that line for now. If the rat moves one tile north, the second cat lines up instead. Check every row and column it can reach before leaving a wounded cat in place."
+        ],
+        [
+          "Looking for the Rat Tail trinket?",
+          "We couldn’t confirm a Rat Tail drop from this fight. In the Dead Rat event, choose Destroy to try for the trinket. A rare success draws from a pool that includes Rat Tail, which gives +1 Luck. You can get a different item even on that result."
+        ],
+        [
+          "Looking for the mutation?",
+          "Choose Eat instead. A rare success can give the Rat Tail mutation, worth +1 Dexterity. The same outcome can change the ears or mouth, so check which part changed before counting on the bonus."
+        ]
+      ],
+      "next": [
+        "Check which unit acts first",
+        "/cats/tornado/"
+      ],
+      "sources": [
+        {
+          "label": "Lil' Rat stats, locations and straight dash",
+          "url": "https://mewgenics.wiki.gg/wiki/Lil%27_Rat"
+        },
+        {
+          "label": "Enemy data for the Rat entry",
+          "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/characters/enemies"
+        },
+        {
+          "label": "Alley encounters in Act 1",
+          "url": "https://mewgenics.wiki.gg/wiki/Alley"
+        },
+        {
+          "label": "Dead Rat choices and outcomes",
+          "url": "https://mewgenics.wiki.gg/wiki/Dead_Rat_(Event)"
+        },
+        {
+          "label": "Rat Tail trinket and Luck",
+          "url": "https://mewgenics.wiki.gg/wiki/Rat_Tail"
+        },
+        {
+          "label": "Rat Tail mutation and Dexterity",
+          "url": "https://mewgenics.wiki.gg/wiki/Mutations"
+        },
+        {
+          "label": "Chapters and routes",
+          "url": "https://mewgenics.wiki.gg/wiki/Chapters"
+        },
+        {
+          "label": "Item catalogue",
+          "url": "https://mewgenics.wiki.gg/wiki/Items"
+        },
+        {
+          "label": "Desktop release history",
+          "url": "https://mewgenics.wiki.gg/wiki/Version_History"
+        },
+        {
+          "label": "Steam notes for the separate 1.2 beta",
+          "url": "https://store.steampowered.com/news/app/686060/view/687524885344290634"
+        }
+      ],
+      "reviewed": "2026-12-18"
+    },
+    "legacyLocationChip": {
+      "name": "Rat",
+      "threat": "low"
+    }
   },
   {
     "id": "cursed-crow",
-    "name": "Cursed Crow",
-    "type": "dark",
-    "hp": 14,
-    "speed": 6,
-    "threat": "medium",
-    "attacks": [
-      "Peck (4 dmg, applies Curse)"
-    ],
-    "drops": [
-      "Black Feather",
-      "Cursed Idol (rare)"
-    ],
-    "tactics": "Flying — ignores rough terrain. Kill it before it Curses your healer.",
-    "locations": [
-      "old-forest",
-      "sunken-crypt"
-    ]
+    "name": "Raven",
+    "example": {
+      "topic": "Is the reward worth a counterattack?",
+      "summary": "We couldn’t verify Cursed Crow. Tell Draven’s Crow from a Raven and check whether a single hit can earn a bird reward.",
+      "lead": "Read the bird’s name before you attack. Draven’s Crow can rush the cat that attacks Draven in the Lab. A Raven normally leaves you alone until you attack it.",
+      "sections": [
+        [
+          "Why this link says Cursed Crow",
+          "We couldn’t verify a Cursed Crow in Old Forest or Sunken Crypt, its Curse attack, or the Black Feather and Cursed Idol drops in the desktop 1.1 records. Don’t plan a farming route around that listing. The Raven is a separate bonus bird."
+        ],
+        [
+          "Check the Raven’s remaining HP",
+          "For this example, use a Raven with no modifiers outside Birdemic weather. It starts with 7 HP. If you hit it and it survives, it can immediately counter a cat within melee range, then fly away. Its attack applies 1 Madness, which takes control of the cat away from you."
+        ],
+        [
+          "Six damage or seven?",
+          "Against a full-health Raven, a hit dealing 6 damage leaves 1 HP and risks that counter. A hit dealing 7 reaches zero. If you can’t finish it, attack from outside its melee reach or let it go. It normally flees on its second turn. During Birdemic, birds gain extra stats, become hostile to non-birds and stay longer. Check the actual HP before attacking."
+        ],
+        [
+          "What can you get?",
+          "The killer gains All Stats Up. The first time a friendly unit kills that Raven in a battle, it drops an item. You might get Raven Feather or a chapter item. Once you’ve collected that drop, reviving the bird and killing it again won’t give you another roll."
+        ]
+      ],
+      "next": [
+        "Check the blast before finishing a Boomer",
+        "/enemies/fire-imp/"
+      ],
+      "sources": [
+        {
+          "label": "Draven’s Crow and its reaction in the Lab",
+          "url": "https://mewgenics.wiki.gg/wiki/Draven%27s_Crow"
+        },
+        {
+          "label": "Raven behavior and rewards",
+          "url": "https://mewgenics.wiki.gg/wiki/Raven"
+        },
+        {
+          "label": "Bonus bird data for counters and escape turns",
+          "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/characters/bonus_birds"
+        },
+        {
+          "label": "Raven reward pool",
+          "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/item_pools/bird_pools"
+        },
+        {
+          "label": "Enemy roster and bonus bird rules",
+          "url": "https://mewgenics.wiki.gg/wiki/Enemies"
+        },
+        {
+          "label": "Madness and loss of control",
+          "url": "https://mewgenics.wiki.gg/wiki/Madness_(Status)"
+        },
+        {
+          "label": "Birdemic weather changes",
+          "url": "https://mewgenics.wiki.gg/wiki/Birdemic"
+        },
+        {
+          "label": "What happens at zero HP",
+          "url": "https://mewgenics.wiki.gg/wiki/Battle"
+        },
+        {
+          "label": "Chapters and routes",
+          "url": "https://mewgenics.wiki.gg/wiki/Chapters"
+        },
+        {
+          "label": "Item catalogue",
+          "url": "https://mewgenics.wiki.gg/wiki/Items"
+        },
+        {
+          "label": "Desktop release history",
+          "url": "https://mewgenics.wiki.gg/wiki/Version_History"
+        },
+        {
+          "label": "Steam notes for the separate 1.2 beta",
+          "url": "https://store.steampowered.com/news/app/686060/view/687524885344290634"
+        }
+      ],
+      "reviewed": "2026-12-18"
+    },
+    "legacyLocationChip": {
+      "name": "Cursed Crow",
+      "threat": "medium"
+    }
   },
   {
     "id": "fire-imp",
@@ -134,22 +259,77 @@
   },
   {
     "id": "ghost-cat",
-    "name": "Ghost Cat",
-    "type": "dark",
-    "hp": 18,
-    "speed": 6,
-    "threat": "medium",
-    "attacks": [
-      "Phase Strike (6 dmg, ignores armor)"
-    ],
-    "drops": [
-      "Spectral Whisker",
-      "Gravekeeper Mask (rare)"
-    ],
-    "tactics": "Phases through walls. Light damage breaks its phase shift.",
-    "locations": [
-      "sunken-crypt"
-    ]
+    "name": "Shade Cat",
+    "example": {
+      "topic": "Who has an open tile behind them?",
+      "summary": "We couldn’t verify Ghost Cat. Against a Shade Cat in The End, use walls to limit where it can teleport after taking damage.",
+      "lead": "Before you damage a Shade Cat, check the tile directly behind each of your cats. A wall at a vulnerable cat’s back removes that landing spot. Leaving just one ally exposed can put that ally in danger.",
+      "sections": [
+        [
+          "Confirm the enemy name",
+          "Our old Ghost Cat entry claimed a fight in Sunken Crypt, an armor-piercing Phase Strike and drops of Spectral Whisker and Gravekeeper Mask. We couldn’t verify those claims for desktop 1.1. The Shade Cat in The End is a separate enemy. A regular one has 20 HP."
+        ],
+        [
+          "Count the open backs",
+          "When a Shade Cat takes damage and survives, it can teleport to a random open tile directly behind one of its enemies. Suppose your three cats are its only enemies and the tiles behind them are all distinct. Put two backs against walls and leave the third tile free. That gives it just one legal landing spot."
+        ],
+        [
+          "Choose who to protect",
+          "If the exposed cat is your weakest, protect its back before the hit. If another cat then leaves a wall, check again. With two open tiles, you can’t rely on the Shade Cat picking the one you prepared for. With every back blocked, this teleport has no destination."
+        ],
+        [
+          "Recheck before the next attack",
+          "A Shade Cat’s backstab always scores a critical hit and applies Fear. Affected cats try to run away at the start of their turn. After each hit, find the Shade Cat again before aiming a follow-up."
+        ]
+      ],
+      "next": [
+        "Plan a hit against Dybbuk’s backflip",
+        "/enemies/crypt-king/"
+      ],
+      "sources": [
+        {
+          "label": "Shade Cat stats and teleport behavior",
+          "url": "https://mewgenics.wiki.gg/wiki/Shade_Cat"
+        },
+        {
+          "label": "Enemies in The End",
+          "url": "https://mewgenics.wiki.gg/wiki/The_End"
+        },
+        {
+          "label": "Shade Cat character data",
+          "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/characters/cat_enemies"
+        },
+        {
+          "label": "Teleport restrictions and backstab effects",
+          "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/abilities/special_enemy_abilities"
+        },
+        {
+          "label": "Fear and forced movement",
+          "url": "https://mewgenics.wiki.gg/wiki/Fear_(Status)"
+        },
+        {
+          "label": "Enemy roster and bonus bird rules",
+          "url": "https://mewgenics.wiki.gg/wiki/Enemies"
+        },
+        {
+          "label": "Chapters and routes",
+          "url": "https://mewgenics.wiki.gg/wiki/Chapters"
+        },
+        {
+          "label": "Item catalogue",
+          "url": "https://mewgenics.wiki.gg/wiki/Items"
+        },
+        {
+          "label": "Desktop release history",
+          "url": "https://mewgenics.wiki.gg/wiki/Version_History"
+        },
+        {
+          "label": "Steam notes for the separate 1.2 beta",
+          "url": "https://store.steampowered.com/news/app/686060/view/687524885344290634"
+        }
+      ],
+      "reviewed": "2026-12-18"
+    }
   },
   {
     "id": "sand-wyrm",

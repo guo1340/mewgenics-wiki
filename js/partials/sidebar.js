@@ -53,6 +53,19 @@
   }
 
   function renderRightNav(route, adHtml) {
+    if (['/enemies/rat', '/enemies/cursed-crow', '/enemies/ghost-cat'].includes(route)) {
+      const links = [
+        ['/enemies/rat', 'Lil’ Rat dash'],
+        ['/enemies/cursed-crow', 'Raven counterattack'],
+        ['/enemies/ghost-cat', 'Shade Cat teleport'],
+        ['/status', 'Status timing'],
+        ['/cats/tornado', 'Turn order']
+      ];
+      return '<h3>Battle choices</h3><ul>' +
+        links.filter(([url]) => url !== route).map(([url, label]) => '<li><a href="' + url + '/">' + label + '</a></li>').join('') +
+        '</ul><h3>Corrections</h3><p class="qd"><a href="/contact/">Report a mistake</a> with your game version.</p>' +
+        (adHtml || '');
+    }
     if (['/enemies/crypt-king', '/locations/sunken-crypt', '/cats/rustback'].includes(route)) {
       const links = [
         ['/locations/sunken-crypt', 'Sealed Crypt choices'],
