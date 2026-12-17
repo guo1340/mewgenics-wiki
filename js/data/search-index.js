@@ -62,48 +62,48 @@
     "href": "/cats/midnight"
   },
   {
-    "title": "Fireball",
+    "title": "Fire Blast (Fireball)",
     "sub": "Ability",
     "href": "/abilities/fireball"
   },
   {
     "title": "Singe",
-    "sub": "Ability",
+    "sub": "Unverified",
     "href": "/abilities/singe"
   },
   {
     "title": "Heal Lick",
-    "sub": "Ability",
+    "sub": "Unverified",
     "href": "/abilities/heal-lick"
   },
   {
     "title": "Soak",
-    "sub": "Ability",
+    "sub": "Unverified",
     "href": "/abilities/soak"
   },
   {
     "title": "Stone Skin",
-    "sub": "Ability",
+    "sub": "Unverified",
     "href": "/abilities/stone-skin"
   },
   {
     "title": "Thump",
-    "sub": "Ability",
+    "sub": "Unverified",
     "href": "/abilities/thump"
   },
   {
-    "title": "Shadow Step",
+    "title": "Shadowstep (Shadow Step, ZIP!)",
     "sub": "Ability",
     "href": "/abilities/shadow-step"
   },
   {
     "title": "Curse Claw",
-    "sub": "Ability",
+    "sub": "Unverified",
     "href": "/abilities/curse-claw"
   },
   {
     "title": "Lucky Strike",
-    "sub": "Ability",
+    "sub": "Unverified",
     "href": "/abilities/lucky-strike"
   },
   {
@@ -113,22 +113,22 @@
   },
   {
     "title": "Bless",
-    "sub": "Ability",
+    "sub": "Unverified",
     "href": "/abilities/bless"
   },
   {
     "title": "Root Bind",
-    "sub": "Ability",
+    "sub": "Unverified",
     "href": "/abilities/root-bind"
   },
   {
     "title": "Foresee",
-    "sub": "Ability",
+    "sub": "Unverified",
     "href": "/abilities/foresee"
   },
   {
     "title": "Death Mark",
-    "sub": "Ability",
+    "sub": "Unverified",
     "href": "/abilities/death-mark"
   },
   {

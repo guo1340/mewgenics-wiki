@@ -128,7 +128,7 @@ function routeInfo(route) {
     '/breeding': ['Breeding - Mewgenics Wiki', stripTags(D.pages.breeding?.body)],
     '/combat': ['Combat - Mewgenics Wiki', stripTags(D.pages.combat?.body)],
     '/cats': ['Cats - Mewgenics Wiki', 'All known Mewgenics cats with stats, traits, genes, abilities, synergies, counters, and roles.'],
-    '/abilities': ['Abilities - Mewgenics Wiki', 'Browse selected Mewgenics ability entries and check the targeting differences between Gust and Gust+.'],
+    '/abilities': ['Abilities - Mewgenics Wiki', 'Compare Fire Blast damage, Tail Whip reach, Gust targeting and Shadowstep movement. Filter reviewed guides and unverified names.'],
     '/items': ['Items - Mewgenics Wiki', 'Mewgenics item database with rarity, slot, effects, and build notes.'],
     '/enemies': ['Enemies - Mewgenics Wiki', 'Bestiary of Mewgenics enemies, locations, weaknesses, and tactical notes.'],
     '/locations': ['Locations - Mewgenics Wiki', 'Mewgenics locations, loot patterns, enemies, and route advice.'],
@@ -199,7 +199,8 @@ function buildPage(template, route) {
   if (route === '/') {
     html = html.replace('</body>', '  <script defer src="/js/hub-news.js"></script>\n  </body>');
   }
-  if (['/about', '/privacy-policy', '/contact'].includes(route)) {
+  if (['/about', '/privacy-policy', '/contact'].includes(route) ||
+      (route.startsWith('/abilities/') && !D.abilities.find(a => a.id === route.slice(11))?.sources?.length)) {
     html = html.replace(/<script\s+async\s+src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[^"]*"[^>]*><\/script>/, '');
   }
   html = html.replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/>\s*/g, '');
@@ -236,7 +237,8 @@ function outPath(route) {
 
 function writeSitemap(allRoutes) {
   // Keep the previous publication date unless the article itself changed.
-  const updated = new Set(['/', '/patches', '/contact', '/abilities', '/abilities/gust', '/cats/tornado']);
+  const updated = new Set(['/', '/patches', '/contact', '/abilities', ...D.abilities.map(a => '/abilities/' + a.id),
+    '/cats/tornado', '/cats/phantom', '/cats/rustback', '/cats/goldie', '/cats/midnight', '/cats/sir-whiskers']);
   const urls = allRoutes.map((route) => {
     const depth = route.split('/').filter(Boolean).length;
     const loc = BASE_URL + (route === '/' ? '/' : route);

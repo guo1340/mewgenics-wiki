@@ -273,11 +273,10 @@
         "Tt"
       ],
       "abilities": [
-        "fireball",
         "singe"
       ],
       "lore": "A starter cat most players accidentally turn into a carry. Fire builds snowball hard early, and Sir Whiskers abuses that better than almost anything else before midgame scaling kicks in.",
-      "role": "One of the strongest early-game carries because Fireball completely deletes Backyard encounters. Falls off in Crypt unless paired with Soak support or Burn stacking gear. Most players underestimate how much damage Pyromancer adds once Burn starts chaining.",
+      "role": "Check the abilities on this cat in your current run before choosing a role.",
       "meta": "Dominates pre-Crypt with Soak setups. Falls off hard once curse debuffs become common.",
       "community": "Many players drop him too early. He remains viable if built around sustained burn damage rather than burst.",
       "synergies": [
@@ -389,11 +388,10 @@
         "Ll"
       ],
       "abilities": [
-        "shadow-step",
         "curse-claw"
       ],
       "lore": "You will not see Phantom coming. You will see a shape leave.",
-      "role": "One of the strongest tempo cats in the game. Shadow Step completely changes how fights are approached because acting first matters more than raw stats in most difficult biomes. Extremely fragile if caught out of stealth.",
+      "role": "Check the abilities on this cat in your current run before choosing a role.",
       "meta": "Speed stacking became significantly stronger after AP changes in v0.7, making Phantom a staple in aggressive comps.",
       "synergies": [
         "tornado",
@@ -431,7 +429,6 @@
         "TT"
       ],
       "abilities": [
-        "fireball",
         "lucky-strike"
       ],
       "lore": "Born with one gold whisker. The whisker drops loot when she crits.",
@@ -494,9 +491,7 @@
         "SS",
         "tt"
       ],
-      "abilities": [
-        "shadow-step"
-      ],
+      "abilities": [],
       "lore": "Cannot sit still. Has fallen off three different bookshelves in one combat round.",
       "role": "Fast skirmisher. Acts twice before slow enemies move."
     },
@@ -621,7 +616,6 @@
         "Hh"
       ],
       "abilities": [
-        "fireball",
         "singe",
         "thump"
       ],
@@ -655,7 +649,6 @@
         "NN"
       ],
       "abilities": [
-        "shadow-step",
         "curse-claw",
         "foresee",
         "death-mark"
@@ -676,123 +669,135 @@
   "abilities": [
     {
       "id": "fireball",
-      "name": "Fireball",
-      "type": "fire",
-      "cost": 3,
-      "range": 3,
-      "damage": 8,
-      "effects": [
-        "burn"
+      "name": "Fire Blast",
+      "aliases": [
+        "Fireball"
       ],
-      "description": "Hurl a ball of flame at a target tile. Applies Burn for 3 turns.",
-      "tip": "This is the core of most beginner fire builds. Soak applies before damage calculation, meaning Fireball can instantly delete enemies before Burn even matters. Still one of the best AP-to-damage ratios in the game.",
-      "meta": "Essential for Old Forest clears. Early-game meta revolves around Soak + Fireball chains."
+      "heading": "Fire Blast and Fire Blast+",
+      "description": "Fire Blast costs 7 mana. It deals 3 base magic damage and applies 2 Burn. Compare the initial hit with the damage that arrives on later turns.",
+      "base": "Mage | 7 mana | Range 5 | 3 base magic damage and 2 Burn",
+      "sections": [
+        [
+          "Where does it land?",
+          "Choose a tile up to five tiles away. Fire Blast hits an area of radius one around that tile. Check the targeting preview before you commit. The Mage spell is listed as Fire Blast in the ability list and Fireball in the game data."
+        ],
+        [
+          "Can it finish a target immediately?",
+          "Suppose an enemy has 4 HP and takes the listed damage without modifiers. The base hit leaves it at 1 HP. If you need it gone before the next unit acts, use Fire Blast+ if available. The upgrade deals 5 base damage up front and applies 3 Burn for the same 7 mana."
+        ],
+        [
+          "How much does Burn add?",
+          "Burn deals damage equal to its stacks at the start of the affected unit's turn, then loses one stack. For the following totals, assume a fresh target with enough HP to survive, no damage modifiers and no other effects changing Burn."
+        ],
+        [
+          "Base spell",
+          "The first hit deals 3. At the next two turn starts the target takes 2 and then 1. The total is 3 + 2 + 1 = 6 damage."
+        ],
+        [
+          "Upgraded spell",
+          "The hit deals 5. Three turn starts add 3, then 2, then 1. The total is 5 + 3 + 2 + 1 = 11 damage. If Burn is cleared early, drop the remaining ticks from your estimate."
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://mewgenics.wiki.gg/wiki/Fire_Blast",
+          "label": "Fire Blast and Fire Blast+ descriptions",
+          "site": "Mewgenics Wiki"
+        },
+        {
+          "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/abilities/mage_abilities",
+          "label": "Fireball and Fireball2 records, targeting and damage",
+          "site": "Mewgenics Wiki"
+        },
+        {
+          "url": "https://mewgenics.wiki.gg/wiki/Burn",
+          "label": "Burn timing and stack loss",
+          "site": "Mewgenics Wiki"
+        }
+      ],
+      "lastUpdated": "2026-12-17"
     },
     {
       "id": "singe",
       "name": "Singe",
-      "type": "fire",
-      "cost": 1,
-      "range": 1,
-      "damage": 4,
-      "effects": [
-        "burn"
-      ],
-      "description": "Cheap melee attack. 50% chance to apply Burn.",
-      "tip": "Filler ability for 1 AP turns."
+      "description": "We could not confirm Singe as a player ability in the published ability list or game data. Its effects, cost and character links are unverified."
     },
     {
       "id": "heal-lick",
       "name": "Heal Lick",
-      "type": "water",
-      "cost": 2,
-      "range": 1,
-      "damage": 0,
-      "effects": [
-        "heal-10"
-      ],
-      "description": "Restore 10 HP to a friendly cat.",
-      "tip": "Cleanses Burn as a side effect."
+      "description": "We could not confirm Heal Lick as a player ability in the published ability list or game data. Its effects, cost and character links are unverified."
     },
     {
       "id": "soak",
       "name": "Soak",
-      "type": "water",
-      "cost": 2,
-      "range": 4,
-      "damage": 2,
-      "effects": [
-        "soak"
-      ],
-      "description": "Drench a target tile. Targets there take +50% fire damage.",
-      "tip": "Throw it on a cluster, then Fireball through it."
+      "description": "We could not confirm Soak as a player ability in the published ability list or game data. Its effects, cost and character links are unverified."
     },
     {
       "id": "stone-skin",
       "name": "Stone Skin",
-      "type": "earth",
-      "cost": 2,
-      "range": 0,
-      "damage": 0,
-      "effects": [
-        "armor-5"
-      ],
-      "description": "+5 defense for 2 turns. Self-cast.",
-      "tip": "Pop before drawing a boss's opening attack."
+      "description": "We could not confirm Stone Skin as a player ability in the published ability list or game data. Its effects, cost and character links are unverified."
     },
     {
       "id": "thump",
       "name": "Thump",
-      "type": "physical",
-      "cost": 2,
-      "range": 1,
-      "damage": 9,
-      "effects": [
-        "knockback-1"
-      ],
-      "description": "Heavy melee strike. Pushes target 1 tile.",
-      "tip": "Knock enemies into hazard tiles for bonus damage."
+      "description": "We could not confirm Thump as a player ability in the published ability list or game data. Its effects, cost and character links are unverified."
     },
     {
       "id": "shadow-step",
-      "name": "Shadow Step",
-      "type": "dark",
-      "cost": 1,
-      "range": 4,
-      "damage": 0,
-      "effects": [
-        "stealth-1"
+      "name": "Shadowstep",
+      "aliases": [
+        "Shadow Step",
+        "ZIP!"
       ],
-      "description": "Teleport to any tile within range. Stealthed for 1 turn.",
-      "tip": "Many experienced players consider Shadow Step stronger than several legendary abilities because positioning wins fights more consistently than raw stats. Also lets fragile carries bypass frontline enemies entirely.",
-      "meta": "Action economy changed in v0.7, making positioning control worth more than burst damage.",
-      "community": "Debate exists whether Shadow Step is overtuned. Most agree it's the best 1-cost ability in the game."
+      "heading": "Shadowstep with ZIP! and ZIP!+",
+      "description": "The Thief passive ZIP! replaces movement with Shadowstep. Use the teleport to cross an obstacle and plan when to spend a second move with ZIP!+.",
+      "base": "Thief | ZIP! replaces movement with a teleport",
+      "sections": [
+        [
+          "Which ability should you look for?",
+          "Look for ZIP! among the Thief passives. Shadowstep is the movement action it provides. Select movement and check the highlighted destinations before planning a route."
+        ],
+        [
+          "Crossing a blocked path",
+          "Imagine a wall between your cat and an open tile beside an enemy. A teleport skips the intervening tiles. If the tile across the wall is a legal destination, you can land there without tracing a path around the wall. Check where you will end up as carefully as what you skip."
+        ],
+        [
+          "Can you get back out?",
+          "Suppose you normally have one movement use per turn, with no other effects. With ZIP!, spending it to cross the wall leaves zero moves. If the landing tile is dangerous, consider ending somewhere safer on this side."
+        ],
+        [
+          "When does ZIP!+ help?",
+          "ZIP!+ gives one additional movement use per turn. In the same example, 1 + 1 = 2 uses. Spend one to cross the wall and you have one left to leave. Check that the return tile is selectable from the new position before relying on that escape."
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://mewgenics.wiki.gg/wiki/ZIP!",
+          "label": "ZIP! and ZIP!+ movement effects",
+          "site": "Mewgenics Wiki"
+        },
+        {
+          "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/abilities/basic_movement",
+          "label": "Shadowstep teleport record",
+          "site": "Mewgenics Wiki"
+        },
+        {
+          "url": "https://mewgenicswiki.org/wiki/abilities/shadowstep",
+          "label": "Shadowstep movement description",
+          "site": "MewgenicsWiki.org"
+        }
+      ],
+      "lastUpdated": "2026-12-17"
     },
     {
       "id": "curse-claw",
       "name": "Curse Claw",
-      "type": "dark",
-      "cost": 2,
-      "range": 1,
-      "damage": 5,
-      "effects": [
-        "curse"
-      ],
-      "description": "Melee strike that applies Curse for 3 turns.",
-      "tip": "Cursed enemies receive 25% less healing — devastating against bosses."
+      "description": "We could not confirm Curse Claw as a player ability in the published ability list or game data. Its effects, cost and character links are unverified."
     },
     {
       "id": "lucky-strike",
       "name": "Lucky Strike",
-      "type": "physical",
-      "cost": 2,
-      "range": 1,
-      "damage": 6,
-      "effects": [
-        "crit-100"
-      ],
-      "description": "Always crits. Damage scales with the user's Luck stat.",
-      "tip": "Stack Lucky Bell and Cursed Idol for absurd numbers."
+      "description": "We could not confirm Lucky Strike as a player ability in the published ability list or game data. Its effects, cost and character links are unverified."
     },
     {
       "id": "gust",
@@ -837,73 +842,65 @@
     {
       "id": "bless",
       "name": "Bless",
-      "type": "light",
-      "cost": 2,
-      "range": 3,
-      "damage": 0,
-      "effects": [
-        "cleanse",
-        "heal-5"
-      ],
-      "description": "Removes one negative status from an ally and heals 5 HP.",
-      "tip": "The only reliable Curse remover before Crypts."
+      "description": "Two enemy abilities share the name Bless in the game data. Neither record establishes a single player ability with this name."
     },
     {
       "id": "root-bind",
       "name": "Root Bind",
-      "type": "earth",
-      "cost": 3,
-      "range": 2,
-      "damage": 3,
-      "effects": [
-        "root-2"
-      ],
-      "description": "Roots the target for 2 turns. They cannot move.",
-      "tip": "Lock down ranged enemies to safely close the distance."
+      "description": "We could not confirm Root Bind as a player ability in the published ability list or game data. Its effects, cost and character links are unverified."
     },
     {
       "id": "foresee",
       "name": "Foresee",
-      "type": "dark",
-      "cost": 4,
-      "range": 0,
-      "damage": 0,
-      "effects": [
-        "foresee"
-      ],
-      "description": "Once per fight, undo a missed attack from any ally.",
-      "tip": "Save it for the boss's key turn."
+      "description": "We could not confirm Foresee as a player ability in the published ability list or game data. Its effects, cost and character links are unverified."
     },
     {
       "id": "death-mark",
       "name": "Death Mark",
-      "type": "dark",
-      "cost": 4,
-      "range": 4,
-      "damage": 0,
-      "effects": [
-        "marked"
-      ],
-      "description": "Mark a target. The next attack on it deals double damage and ignores armor.",
-      "tip": "This ability is responsible for most absurd damage screenshots in the community. Mark into crit scaling can outright skip boss phases if set up correctly.",
-      "meta": "Critical hit interactions changed in v0.6, making Death Mark + Lucky Strike even more dominant.",
-      "community": "Some argue this combo trivializes boss encounters and should receive a cooldown.",
-      "synergies": [
-        "goldie",
-        "lucky-strike",
-        "lucky-bell"
-      ]
+      "description": "We could not confirm Death Mark as a player ability in the published ability list or game data. Its effects, cost and character links are unverified."
     },
     {
       "id": "tail-whip",
       "name": "Tail Whip",
-      "type": "physical",
-      "cost": 1,
-      "range": 1,
-      "damage": 3,
-      "effects": [],
-      "description": "Light melee strike. No effect, but cheap.",
-      "tip": "Burn extra AP at the end of a turn so it isn't wasted."
+      "heading": "Tail Whip and Tail Whip+",
+      "description": "Tail Whip hits up to two tiles in front and two behind. Tail Whip+ doubles the reach on each side. See how to line up targets for one cast.",
+      "base": "Fighter | 6 mana | 5 base physical damage per target | Two tiles on each side",
+      "sections": [
+        [
+          "Where should the Fighter stand?",
+          "Tail Whip costs 6 mana and strikes in a straight line through the Fighter. Check the rear tiles before you move. Standing between two enemies can put both in reach even when they are four tiles apart."
+        ],
+        [
+          "Try a nine-tile row",
+          "Label an open row A through I from left to right. Put your Fighter on E and aim along the row. Base Tail Whip covers C and D on the left and F and G on the right. The Fighter occupies E, outside the strike."
+        ],
+        [
+          "What does Tail Whip+ change?",
+          "The upgrade reaches four tiles in each direction. It adds A, B, H and I on this row. Both versions cost 6 mana and deal 5 base physical damage per target before melee ability bonuses and other modifiers."
+        ],
+        [
+          "Is the extra reach useful?",
+          "Suppose the only enemies are on C, G and H. The base version hits C and G for 2 × 5 = 10 damage across the two enemies. The upgrade also hits H for a total of 3 × 5 = 15. These estimates ignore bonuses and defenses. If H were empty, the two versions would hit the same targets for the same base damage."
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://mewgenics.wiki.gg/wiki/Tail_Whip",
+          "label": "Tail Whip and Tail Whip+ descriptions",
+          "site": "Mewgenics Wiki"
+        },
+        {
+          "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/abilities/fighter_abilities",
+          "label": "Fighter records, base damage and tile offsets",
+          "site": "Mewgenics Wiki"
+        },
+        {
+          "url": "https://mewgenicswiki.org/wiki/abilities/tail-whip-1",
+          "label": "Mana cost and melee damage",
+          "site": "MewgenicsWiki.org"
+        }
+      ],
+      "lastUpdated": "2026-12-17"
     }
   ],
   "items": [
@@ -1147,48 +1144,48 @@
       "href": "/cats/midnight"
     },
     {
-      "title": "Fireball",
+      "title": "Fire Blast (Fireball)",
       "sub": "Ability",
       "href": "/abilities/fireball"
     },
     {
       "title": "Singe",
-      "sub": "Ability",
+      "sub": "Unverified",
       "href": "/abilities/singe"
     },
     {
       "title": "Heal Lick",
-      "sub": "Ability",
+      "sub": "Unverified",
       "href": "/abilities/heal-lick"
     },
     {
       "title": "Soak",
-      "sub": "Ability",
+      "sub": "Unverified",
       "href": "/abilities/soak"
     },
     {
       "title": "Stone Skin",
-      "sub": "Ability",
+      "sub": "Unverified",
       "href": "/abilities/stone-skin"
     },
     {
       "title": "Thump",
-      "sub": "Ability",
+      "sub": "Unverified",
       "href": "/abilities/thump"
     },
     {
-      "title": "Shadow Step",
+      "title": "Shadowstep (Shadow Step, ZIP!)",
       "sub": "Ability",
       "href": "/abilities/shadow-step"
     },
     {
       "title": "Curse Claw",
-      "sub": "Ability",
+      "sub": "Unverified",
       "href": "/abilities/curse-claw"
     },
     {
       "title": "Lucky Strike",
-      "sub": "Ability",
+      "sub": "Unverified",
       "href": "/abilities/lucky-strike"
     },
     {
@@ -1198,22 +1195,22 @@
     },
     {
       "title": "Bless",
-      "sub": "Ability",
+      "sub": "Unverified",
       "href": "/abilities/bless"
     },
     {
       "title": "Root Bind",
-      "sub": "Ability",
+      "sub": "Unverified",
       "href": "/abilities/root-bind"
     },
     {
       "title": "Foresee",
-      "sub": "Ability",
+      "sub": "Unverified",
       "href": "/abilities/foresee"
     },
     {
       "title": "Death Mark",
-      "sub": "Ability",
+      "sub": "Unverified",
       "href": "/abilities/death-mark"
     },
     {

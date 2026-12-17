@@ -27,11 +27,10 @@
       "Tt"
     ],
     "abilities": [
-      "fireball",
       "singe"
     ],
     "lore": "A starter cat most players accidentally turn into a carry. Fire builds snowball hard early, and Sir Whiskers abuses that better than almost anything else before midgame scaling kicks in.",
-    "role": "One of the strongest early-game carries because Fireball completely deletes Backyard encounters. Falls off in Crypt unless paired with Soak support or Burn stacking gear. Most players underestimate how much damage Pyromancer adds once Burn starts chaining.",
+    "role": "Check the abilities on this cat in your current run before choosing a role.",
     "meta": "Dominates pre-Crypt with Soak setups. Falls off hard once curse debuffs become common.",
     "community": "Many players drop him too early. He remains viable if built around sustained burn damage rather than burst.",
     "synergies": [
@@ -143,11 +142,10 @@
       "Ll"
     ],
     "abilities": [
-      "shadow-step",
       "curse-claw"
     ],
     "lore": "You will not see Phantom coming. You will see a shape leave.",
-    "role": "One of the strongest tempo cats in the game. Shadow Step completely changes how fights are approached because acting first matters more than raw stats in most difficult biomes. Extremely fragile if caught out of stealth.",
+    "role": "Check the abilities on this cat in your current run before choosing a role.",
     "meta": "Speed stacking became significantly stronger after AP changes in v0.7, making Phantom a staple in aggressive comps.",
     "synergies": [
       "tornado",
@@ -185,7 +183,6 @@
       "TT"
     ],
     "abilities": [
-      "fireball",
       "lucky-strike"
     ],
     "lore": "Born with one gold whisker. The whisker drops loot when she crits.",
@@ -248,9 +245,7 @@
       "SS",
       "tt"
     ],
-    "abilities": [
-      "shadow-step"
-    ],
+    "abilities": [],
     "lore": "Cannot sit still. Has fallen off three different bookshelves in one combat round.",
     "role": "Fast skirmisher. Acts twice before slow enemies move."
   },
@@ -375,7 +370,6 @@
       "Hh"
     ],
     "abilities": [
-      "fireball",
       "singe",
       "thump"
     ],
@@ -409,7 +403,6 @@
       "NN"
     ],
     "abilities": [
-      "shadow-step",
       "curse-claw",
       "foresee",
       "death-mark"

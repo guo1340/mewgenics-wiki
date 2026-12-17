@@ -193,6 +193,7 @@
 
   /* Ad slots */
   function adSlot(format) {
+    if (parseRoute().startsWith('/abilities/') && !lookupAbility(parseRoute().slice(11))?.sources?.length) return '';
     if (['/about', '/privacy-policy', '/contact', '/404.html'].includes(parseRoute())) return '';
     const f = format || 'rectangle';
     const isBanner = f === 'banner';
@@ -681,9 +682,9 @@
             </div>
             <h3>Abilities</h3>
             <div class="chip-list">
-              ${(c.abilities || []).map(aid => {
+              ${!(c.abilities || []).length ? '<a href="/abilities">Check the ability index</a>' : c.abilities.map(aid => {
                 const a = lookupAbility(aid);
-                return a ? `<a class="chip" href="/abilities/${esc(a.id)}">${esc(a.name)} ${tag(a.type, a.type)}</a>` : '';
+                return a ? `<a class="chip" href="/abilities/${esc(a.id)}">${esc(a.name)} <small>(unverified link)</small></a>` : '';
               }).join('')}
             </div>
             <h3>Traits</h3>
@@ -735,7 +736,7 @@
       <div class="page">
         <h1>Abilities</h1>
         <div class="breadcrumb">Home / Abilities</div>
-        <p>This is a partial list. See <a href="/abilities/gust">Gust and Gust+</a> for a worked targeting example. Entries marked unverified still need a source check.</p>
+        <p>Compare <a href="/abilities/gust">Gust pushes</a> and <a href="/abilities/tail-whip">Tail Whip lines</a>, count <a href="/abilities/fireball">Fire Blast damage</a> or plan a <a href="/abilities/shadow-step">Shadowstep escape</a>. This partial list keeps unverified names separate from reviewed guides.</p>
 
         <div class="toolbar" id="abilTb">
           <div class="filter-group">
@@ -765,7 +766,7 @@
       if (state.type !== 'all') rows = rows.filter(a => reviewed(a) === (state.type === 'reviewed'));
       if (state.search) {
         const q = state.search.toLowerCase();
-        rows = rows.filter(a => a.name.toLowerCase().includes(q));
+        rows = rows.filter(a => [a.name, ...(a.aliases || [])].some(name => name.toLowerCase().includes(q)));
       }
       rows.sort((a, b) => {
         let va = a[state.sort], vb = b[state.sort];
@@ -780,7 +781,7 @@
           <tr>
             <td><a href="/abilities/${esc(a.id)}" class="row-link">${esc(a.name)}</a></td>
             <td>${reviewed(a)
-              ? `${esc(a.class)} &middot; ${esc(titleCase(a.type))} &middot; ${a.cost} mana &middot; Range ${a.range} &middot; ${a.damage} direct damage &middot; ${esc(a.effects.join(', '))}`
+              ? a.base ? esc(a.base) : `${esc(a.class)} &middot; ${esc(titleCase(a.type))} &middot; ${a.cost} mana &middot; Range ${a.range} &middot; ${a.damage} direct damage &middot; ${esc(a.effects.join(', '))}`
               : '<small>Unverified</small>'}</td>
           </tr>
         `).join('');
@@ -837,52 +838,32 @@
         ${adSlot('in-article')}`;
       return;
     }
-    const usedBy = D.cats.filter(c => (c.abilities || []).includes(id));
-    const sourced = Boolean(a.lastUpdated && a.sources?.length);
+    if (!a.lastUpdated || !a.sources?.length) {
+      main.innerHTML = `
+        <article class="page">
+          <div class="breadcrumb"><a href="/abilities">Abilities</a> / ${esc(a.name)}</div>
+          <h1>${esc(a.name)} (unverified)</h1>
+          <p>${esc(a.description)}</p>
+          <p>Compare your tooltip with the <a href="https://mewgenics.wiki.gg/wiki/Abilities">ability list</a> and the <a href="https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/abilities${id === 'bless' ? '/special_enemy_abilities' : ''}">${id === 'bless' ? 'enemy ability records' : 'published ability data'}</a>. <a href="/contact">Send a correction</a> with the exact spelling, class and game version.</p>
+          <h2>Reviewed guides</h2>
+          <p>Check <a href="/abilities/fireball">Fire Blast damage</a>, <a href="/abilities/tail-whip">Tail Whip reach</a>, <a href="/abilities/gust">Gust targeting</a> or <a href="/abilities/shadow-step">Shadowstep movement</a>.</p>
+        </article>`;
+      return;
+    }
     main.innerHTML = `
       ${adSlot('banner')}
-      <div class="page">
+      <article class="page">
         <div class="breadcrumb"><a href="/abilities">Abilities</a> / ${esc(a.name)}</div>
-        <div class="detail-grid">
-          <div>
-            <h1>${esc(a.name)} ${tag(a.type, a.type)}</h1>
-            ${sourced ? '' : '<div class="callout"><strong>Unverified entry.</strong> The ability name, effects and character links below still need confirmation. Check your in-game tooltip before planning a build. <a href="/contact">Report a correction</a>.</div>'}
-            <p>${esc(a.description)}</p>
-            ${a.tip && sourced ? `<div class="callout tip"><strong>Tip</strong> ${esc(a.tip)}</div>` : ''}
-            <h3>Used by</h3>
-            <div class="chip-list">
-              ${usedBy.length ? usedBy.map(c => `<a class="chip" href="/cats/${esc(c.id)}">${spriteMini(c)} ${esc(c.name)}</a>`).join('')
-                              : '<span class="qd">No linked entries.</span>'}
-            </div>
-            <h3>Applied effects</h3>
-            <div class="chip-list">
-              ${(a.effects || []).length
-                ? (a.effects || []).map(e => {
-                    const s = lookupStatus(e);
-                    return s ? `<a class="chip" href="/status">${esc(s.name)}</a>` : `<span class="chip">${esc(e)}</span>`;
-                  }).join('')
-                : '<span class="qd">None.</span>'}
-            </div>
-            ${metaSection('Meta Relevance', a.meta)}
-            ${metaSection('Community Notes', a.community)}
-            ${metaSection('Patch History', a.patchHistory)}
-            ${synergySection('Works Well With', a.synergies)}
-          </div>
-          <div class="infobox">
-            ${spriteLarge('ability', a.type, a.image, a.name)}
-            <h4>${esc(a.name)}</h4>
-            <dl>
-              <dt>Type</dt><dd>${tag(a.type, a.type)}</dd>
-              ${sourced ? `<dt>Mana</dt><dd>${a.cost}</dd>
-              <dt>Range</dt><dd>${a.range || 'Self'}</dd>
-              <dt>Damage</dt><dd>${a.damage ?? '—'}</dd>
-              <dt>Effects</dt><dd>${(a.effects || []).map(e => tag(e)).join(' ') || '—'}</dd>` : '<dt>Stats</dt><dd>Unverified</dd>'}
-            </dl>
-          </div>
-        </div>
-      </div>
-      ${adSlot('in-article')}
-    `;
+        <h1>${esc(a.heading)}</h1>
+        <p>${esc(a.description)}</p>
+        <div class="callout tip"><strong>${esc(a.base)}</strong></div>
+        ${a.sections.map(([heading, body]) => `<h2>${esc(heading)}</h2><p>${esc(body)}</p>`).join('')}
+        <h2>Sources and corrections</h2>
+        <p>Reviewed <time datetime="${esc(a.lastUpdated)}">${esc(a.lastUpdated)}</time>. The worked examples use hypothetical positions and unmodified values.</p>
+        <ul>${a.sources.map(s => `<li><a href="${esc(s.url)}">${esc(s.label)}</a> &middot; ${esc(s.site)}</li>`).join('')}</ul>
+        <p><a href="/contact">Report a correction</a> with your game version and the tooltip you see.</p>
+      </article>
+      ${adSlot('in-article')}`;
   }
 
   /* ============================================================

@@ -64,17 +64,24 @@
         adHtml || ''
       ].join('');
     }
+    if (route.startsWith('/abilities/')) {
+      return [
+        '<h3>Ability guides</h3><ul>',
+        '<li><a href="/abilities">Ability index</a></li>',
+        '<li><a href="/abilities/fireball">Fire Blast damage</a></li>',
+        '<li><a href="/abilities/gust">Gust targeting</a></li>',
+        '<li><a href="/abilities/shadow-step">Shadowstep movement</a></li>',
+        '<li><a href="/abilities/tail-whip">Tail Whip reach</a></li>',
+        '</ul>',
+        adHtml || ''
+      ].join('');
+    }
     let extra = '';
     if (route.indexOf('/cats/') === 0) {
       extra = '<h3>This Cat</h3><ul>' +
         '<li><a href="/cats">Back to Cats</a></li>' +
         '<li><a href="/genetics">How genes work</a></li>' +
         '<li><a href="/breeding">Breeding rules</a></li>' +
-      '</ul>';
-    } else if (route.indexOf('/abilities') === 0) {
-      extra = '<h3>Related</h3><ul>' +
-        '<li><a href="/combat">Combat overview</a></li>' +
-        '<li><a href="/status">Status effects</a></li>' +
       '</ul>';
     } else if (route.indexOf('/items') === 0) {
       extra = '<h3>Related</h3><ul>' +

@@ -1896,6 +1896,15 @@ header.site {
   border-bottom-color: #6f2f2a;
 }
 
+header.site .menu-toggle {
+  color: #e8dfc7;
+}
+
+header.site .menu-toggle:is(:hover, :focus-visible) {
+  background: #ded5bd;
+  color: #171510;
+}
+
 .logo,
 .logo:hover {
   color: #e8dfc7;
