@@ -305,15 +305,116 @@
   },
   {
     "id": "whisker-of-the-empress",
-    "name": "Whisker of the Empress",
-    "slot": "held",
-    "rarity": "legendary",
+    "name": "Radar Dish",
+    "alias": "Whisker of the Empress",
+    "slot": "neck",
+    "rarity": "uncommon",
     "effects": [
-      "+25% all damage",
-      "Death Mark on first hit"
+      "Marks one random enemy at turn start"
     ],
-    "description": "Plucked under a black moon. Now it watches you.",
-    "drop": "Defeat Midnight Empress"
+    "example": {
+      "topic": "Whisker of the Empress correction",
+      "kind": "Item correction",
+      "summary": "We could not verify the Whisker of the Empress drop. Radar Dish marks a random enemy, while Ordinary Whiskers raises stats.",
+      "lead": "We could not verify Whisker of the Empress or a Midnight Empress drop in the desktop 1.1 item and boss records. We removed the damage and first-hit bonuses from this guide. If you want to apply Marked, look for Radar Dish.",
+      "sections": [
+        [
+          "What does Radar Dish actually do?",
+          "Radar Dish is uncommon neck armor. At the start of the wearer’s turn, one random enemy gains one stack of Marked. Check which enemy received it before choosing an attack."
+        ],
+        [
+          "Where can you find one?",
+          "On the Moon, the Crashed Object event offers a Loot option that tests Dexterity. One successful outcome gives an item from the Tech pool. Radar Dish is in that pool alongside other gear, so even a successful search can turn up something else."
+        ],
+        [
+          "What if the wrong enemy gets the mark?",
+          "Suppose your Fighter wears Radar Dish. One enemy is beside it and another is across the board. If the distant enemy gets the mark, it gives no bonus against the nearby one. If you need to mark a particular enemy instead, a Hunter with the base Marked spell can choose a target three to five tiles away for 5 mana."
+        ],
+        [
+          "When can an ally use it?",
+          "Check the marked enemy’s next turn. Physical attacks against it have a 100% critical chance. They cannot miss and bypass Shield and Holy Shield. Watch for Reflect, which can still send a projectile back. A single stack expires at the end of that enemy’s turn. If your ally goes later, check the status again."
+        ],
+        [
+          "Did you mean Ordinary Whiskers?",
+          "Ordinary Whiskers is rare face armor. It unlocks by completing the Rift with a Collarless cat. It adds one to each of the seven stats. For example, a cat with 5 Strength and 6 Dexterity would have 6 and 7 with those bonuses alone. Choose this item for the stats and Radar Dish for the random mark."
+        ]
+      ],
+      "next": [
+        "Plan two physical attacks on one marked enemy",
+        "/strategies/mark-and-execute/"
+      ],
+      "reviewed": "2026-12-18",
+      "sources": [
+        {
+          "label": "Item names, slots and effects",
+          "url": "https://mewgenics.wiki.gg/wiki/Items"
+        },
+        {
+          "label": "Equipment records by category",
+          "url": "https://mewgenics.wiki.gg/wiki/Category:Gon_items"
+        },
+        {
+          "label": "Boss drop list",
+          "url": "https://mewgenics.wiki.gg/wiki/Boss_items"
+        },
+        {
+          "label": "Boss roster",
+          "url": "https://mewgenics.wiki.gg/wiki/Bosses"
+        },
+        {
+          "label": "Radar Dish timing and possible sources",
+          "url": "https://mewgenics.wiki.gg/wiki/Radar_Dish"
+        },
+        {
+          "label": "Radar Dish equipment data",
+          "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/items/neck_items"
+        },
+        {
+          "label": "Marked effects and expiry",
+          "url": "https://mewgenics.wiki.gg/wiki/Marked_(Status)"
+        },
+        {
+          "label": "Hunter targeting, cost and Reflect",
+          "url": "https://mewgenics.wiki.gg/wiki/Marked_(Ability)"
+        },
+        {
+          "label": "Fighter basic attack and Strength",
+          "url": "https://mewgenics.wiki.gg/wiki/Fighter"
+        },
+        {
+          "label": "Melee Attack targeting and physical damage",
+          "url": "https://mewgenics.wiki.gg/wiki/Melee_Attack"
+        },
+        {
+          "label": "Ordinary Whiskers and the unlock condition",
+          "url": "https://mewgenics.wiki.gg/wiki/Ordinary_Whiskers"
+        },
+        {
+          "label": "CatWhiskers equipment data",
+          "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/items/armor_sets"
+        },
+        {
+          "label": "Crashed Object on the Moon and its Loot outcomes",
+          "url": "https://mewgenics.wiki.gg/wiki/Crashed_Object_(Event)"
+        },
+        {
+          "label": "Tech pool contents for events",
+          "url": "https://mewgenics.wiki.gg/wiki/Item_Pools/Events"
+        },
+        {
+          "label": "Hunter ability data for mana, range and one stack of Marked",
+          "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/abilities/hunter_abilities"
+        },
+        {
+          "label": "Desktop 1.1 release history",
+          "url": "https://mewgenics.wiki.gg/wiki/Version_History"
+        },
+        {
+          "label": "Separate Butch Jobs beta announcement",
+          "url": "https://store.steampowered.com/news/app/686060/view/687524885344290634"
+        }
+      ]
+    }
   }
 ];
 })(typeof window !== 'undefined' ? window : globalThis);

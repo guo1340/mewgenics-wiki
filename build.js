@@ -129,7 +129,7 @@ function routeInfo(route) {
     '/combat': ['Combat - Mewgenics Wiki', stripTags(D.pages.combat?.body)],
     '/cats': ['Mewgenics Cats - Mana, Turn Order and Healing Examples', 'Use your own cat’s stats to plan a spell, compare turn order, refill a Water Bottle or check how much HP returns after battle.'],
     '/abilities': ['Abilities - Mewgenics Wiki', 'Compare Fire Blast damage, Tail Whip reach, Gust targeting and Shadowstep movement. Filter reviewed guides and unverified names.'],
-    '/items': ['Items - Mewgenics Wiki', 'Compare Catnip mana gains and Water Feeder timing. Filter the item list by name, slot or rarity. Older entries are awaiting review.'],
+    '/items': ['Items - Mewgenics Wiki', 'Compare Radar Dish targeting, Water Feeder timing and Catnip mana gains. Filter equipment by name, slot or rarity. Older entries are awaiting review.'],
     '/enemies': ['Enemies - Mewgenics Wiki', 'Plan a finishing hit against a Boomer in the Sewers. Older enemy profiles below the example are awaiting review.'],
     '/locations': ['Locations - Mewgenics Wiki', 'Read the Butch tutorial choices on The Path and learn when the Alley opens. Older location entries are awaiting review.'],
     '/classes': ['Classes - Mewgenics Wiki', 'Class roles, strengths, weaknesses, and build notes.'],
@@ -137,7 +137,7 @@ function routeInfo(route) {
     '/biomes': ['Biomes - Mewgenics Wiki', 'Biome hazards, route tiers, and team planning notes.'],
     '/status': ['Status effects and timing - Mewgenics Wiki', 'Compare Burn, Poison and Bleed at 3 HP. Look up trigger timing, stack changes, movement restrictions and defensive effects.'],
     '/genes': ['Gene Index - Mewgenics Wiki', 'Dominant and recessive gene effects used in breeding decisions.'],
-    '/strategies': ['Strategies - Mewgenics Wiki', 'Community builds, team comps, and tactical route plans.'],
+    '/strategies': ['Strategies - Mewgenics Wiki', 'Plan a push and heal, share Marked across two attacks, stack Burn with Gust or line up a teleport. Each battle example explains the turn order.'],
     '/guides': ['Mewgenics Strategy Guides - Mewgenics Wiki', 'Player-focused Mewgenics guides for beginners, genetics, mutations, team building, rankings, and common mistakes.'],
     '/patches': ['Patch Notes - Mewgenics Wiki', 'Mewgenics patch notes and balance history.'],
     '/about': ['About - Mewgenics Wiki', 'About this unofficial GameWikiHub Mewgenics wiki.'],
@@ -259,11 +259,13 @@ function writeSitemap(allRoutes) {
     '/enemies/rat', '/enemies/moss-pup', '/cats/box',
     '/status', '/strategies/burn-stack', '/guides/beginner-guide', '/guides/genetics-guide', '/guides', '/cats/sprinkles', '/items/tide-charm', '/items', '/enemies/fire-imp',
     '/cats', '/cats/mossback', '/cats/oracle', '/cats/mittens', '/cats/biscuit', '/strategies', '/strategies/shadow-flank', '/cats/tornado', '/cats/phantom', '/cats/rustback', '/cats/goldie', '/cats/midnight', '/cats/sir-whiskers']);
+  const revised = new Set(['/strategies', '/strategies/mark-and-execute', '/strategies/rooted-tank',
+    '/items', '/items/whisker-of-the-empress']);
   const urls = allRoutes.map((route) => {
     const depth = route.split('/').filter(Boolean).length;
     const loc = publicUrl(route);
     const priority = route === '/' ? '1.0' : depth === 1 ? '0.8' : '0.7';
-    return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${updated.has(route) ? '2026-12-17' : '2026-06-03'}</lastmod>\n    <changefreq>${route === '/' ? 'daily' : 'weekly'}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
+    return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${revised.has(route) ? '2026-12-18' : updated.has(route) ? '2026-12-17' : '2026-06-03'}</lastmod>\n    <changefreq>${route === '/' ? 'daily' : 'weekly'}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
   }).join('\n');
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`, 'utf8');
 }

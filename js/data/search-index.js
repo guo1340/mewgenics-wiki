@@ -207,8 +207,8 @@
     "href": "/items/phoenix-feather"
   },
   {
-    "title": "Whisker of the Empress",
-    "sub": "Item",
+    "title": "Radar Dish",
+    "sub": "Whisker of the Empress correction",
     "href": "/items/whisker-of-the-empress"
   },
   {
@@ -497,13 +497,13 @@
     "href": "/strategies/shadow-flank"
   },
   {
-    "title": "The Wall",
-    "sub": "Strategy",
+    "title": "Should the Cleric heal before Push Attack?",
+    "sub": "The Wall · Tank positioning",
     "href": "/strategies/rooted-tank"
   },
   {
-    "title": "Mark & Execute",
-    "sub": "Strategy",
+    "title": "Can two cats use one stack of Marked?",
+    "sub": "Mark & Execute · Hunter and Fighter",
     "href": "/strategies/mark-and-execute"
   },
   {

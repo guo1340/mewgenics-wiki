@@ -88,8 +88,7 @@
       'feather-bow': '/assets/images/game/items/rifle.svg',
       'iron-collar': '/assets/images/game/items/snakeskin-hat.svg',
       'salmon-supreme': '/assets/images/game/items/snack.svg',
-      'phoenix-feather': '/assets/images/game/items/air-horn.svg',
-      'whisker-of-the-empress': '/assets/images/game/items/alien-blaster.svg'
+      'phoenix-feather': '/assets/images/game/items/air-horn.svg'
     },
     enemies: {
       rat: '/assets/images/game/enemies/boomer.png',
@@ -763,8 +762,8 @@
       <div class="page">
         <h1>Items</h1>
         <div class="breadcrumb">Home / Items</div>
-        <p>Open <a href="/items/catnip/">Small Catnip Baggy</a> to compare mana gains or <a href="/items/tide-charm/">Water Feeder</a> to check Burn timing.</p>
-        <p class="callout warn">Only those two guides have been checked. The other item names, effects and rarities in this list are unverified.</p>
+        <p>Check <a href="/items/whisker-of-the-empress/">Radar Dish targeting</a>, compare <a href="/items/catnip/">Small Catnip Baggy mana gains</a> or see <a href="/items/tide-charm/">when Water Feeder applies Wet</a>.</p>
+        <p class="callout warn">Only those three guides have been checked. The other item names, effects and rarities in this list are unverified.</p>
 
         <div class="toolbar" id="itemsTb">
           <div class="filter-group">
@@ -1232,7 +1231,7 @@
       <div class="page">
         <h1>Strategies &amp; Builds</h1>
         <div class="breadcrumb">Home / Strategies</div>
-        <p>Start with <a href="/strategies/burn-stack/">Burn Stack</a> or <a href="/strategies/shadow-flank/">Shadow Flank</a> for a worked example. Other team suggestions still need verification. <a href="/contact/">Report a correction</a> with your game version.</p>
+        <p>Choose a situation below, then compare the positions, stats and turn order with your battle. <a href="/contact/">Report a correction</a> with your game version.</p>
         <div class="cards">
           ${D.strategies.map(s => `
             <a class="card" href="/strategies/${esc(s.id)}/">

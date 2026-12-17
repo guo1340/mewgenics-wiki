@@ -53,6 +53,19 @@
   }
 
   function renderRightNav(route, adHtml) {
+    if (['/strategies/mark-and-execute', '/strategies/rooted-tank', '/items/whisker-of-the-empress'].includes(route)) {
+      const links = [
+        ['/strategies/mark-and-execute', 'Sharing a mark'],
+        ['/items/whisker-of-the-empress', 'Radar Dish targeting'],
+        ['/strategies/rooted-tank', 'Healing before a push'],
+        ['/cats/mossback', 'Thorns and contact'],
+        ['/cats/tornado', 'Turn order']
+      ];
+      return '<h3>Battle choices</h3><ul>' +
+        links.filter(([url]) => url !== route).map(([url, label]) => '<li><a href="' + url + '/">' + label + '</a></li>').join('') +
+        '</ul><h3>Corrections</h3><p class="qd"><a href="/contact/">Report a mistake</a> with your game version.</p>' +
+        (adHtml || '');
+    }
     if (['/', '/cats', '/cats/mittens', '/cats/box', '/cats/goldie', '/cats/biscuit', '/cats/midnight', '/cats/mossback', '/cats/oracle'].includes(route)) {
       const links = [
         ['/cats', 'Cat battle examples'],
