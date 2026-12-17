@@ -43,23 +43,73 @@
   },
   {
     "id": "fire-imp",
-    "name": "Fire Imp",
-    "type": "fire",
-    "hp": 20,
-    "speed": 4,
-    "threat": "medium",
-    "attacks": [
-      "Singe (5 dmg)",
-      "Self-Detonate at <5 HP (12 AoE dmg)"
-    ],
-    "drops": [
-      "Ember",
-      "Ember Charm (rare)"
-    ],
-    "tactics": "This entry is unverified. Check the enemy tooltip before moving in close.",
-    "locations": [
-      "ember-wastes"
-    ]
+    "name": "Boomer",
+    "example": {
+      "topic": "Where is it safe to land the last hit?",
+      "summary": "Check the eight tiles around a Boomer before a finishing blow. Learn which allies can take damage from its death explosion.",
+      "lead": "A Boomer explodes when it dies. Move vulnerable cats clear of the eight surrounding tiles before landing the last hit, including the four corners.",
+      "sections": [
+        [
+          "Why this link mentions Fire Imp",
+          "The old link used the name Fire Imp. We couldn’t verify that name in the published enemy list or enemy data. This desktop 1.1 example covers a separately documented enemy, the Boomer. Check the name in your battle before using this plan."
+        ],
+        [
+          "Check the death trigger",
+          "You can meet a Boomer in the Sewers. A regular one has 15 maximum HP. Its death explosion deals 5 base damage and applies 1 knockback to nearby units, including other enemies. The trigger is death, so a wounded Boomer that survives your attack has not triggered this effect."
+        ],
+        [
+          "Count the corners too",
+          "Picture a clear three-by-three square with the Boomer in the middle. Every other tile in that square is in the blast. A cat one tile up and one tile right is inside. A cat two tiles straight to the right is outside this initial blast."
+        ],
+        [
+          "Who needs to move?",
+          "Suppose a cat on the diagonal has 6 HP and another beside the Boomer has 5 HP. With no protection, modifiers or secondary damage, the first would have 1 HP left. The second would reach 0. Move the 5 HP cat out first. If a finishing hit pushes the Boomer, count the tiles again around its new position."
+        ]
+      ],
+      "next": [
+        "Check which cat acts next",
+        "/cats/tornado/"
+      ],
+      "sources": [
+        {
+          "label": "Enemy roster by chapter",
+          "url": "https://mewgenics.wiki.gg/wiki/Enemies"
+        },
+        {
+          "label": "Boomer stats, death explosion and positioning",
+          "url": "https://mewgenics.wiki.gg/wiki/Boomer"
+        },
+        {
+          "label": "BoomerCat and its death trigger",
+          "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/characters/cat_enemies"
+        },
+        {
+          "label": "BoomerCatExplode targeting, damage and knockback",
+          "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/abilities/special_enemy_abilities"
+        },
+        {
+          "label": "Other published enemy records",
+          "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/characters/enemies"
+        },
+        {
+          "label": "Small enemy records",
+          "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/characters/small_enemies"
+        },
+        {
+          "label": "Health and the zero HP threshold",
+          "url": "https://mewgenics.wiki.gg/wiki/Battle"
+        },
+        {
+          "label": "Desktop version history and the 1.1 release branch",
+          "url": "https://mewgenics.wiki.gg/wiki/Version_History"
+        },
+        {
+          "label": "Steam announcement for the separate Butch Jobs 1.2 beta",
+          "url": "https://store.steampowered.com/news/app/686060/view/687524885344290634"
+        }
+      ],
+      "reviewed": "2026-12-17"
+    }
   },
   {
     "id": "tree-husk",

@@ -96,7 +96,6 @@
     enemies: {
       rat: '/assets/images/game/enemies/boomer.png',
       'cursed-crow': '/assets/images/game/enemies/angelic-cat.png',
-      'fire-imp': '/assets/images/game/enemies/boomer.png',
       'tree-husk': '/assets/images/game/enemies/amoeba.png',
       'ghost-cat': '/assets/images/game/enemies/angelic-cat.png',
       'sand-wyrm': '/assets/images/game/enemies/amoeba.png',
@@ -1035,13 +1034,23 @@
       <div class="page">
         <h1>Bestiary</h1>
         <div class="breadcrumb">Home / Enemies</div>
-        <p>Hover or click any enemy for stats and tactical notes.</p>
+        <h2>Battle examples</h2>
+        <div class="cards">
+          ${D.enemies.filter(e => e.example).map(e => `
+            <a class="card" href="/enemies/${esc(e.id)}/">
+              <h4>${esc(e.name)} · ${esc(e.example.topic)}</h4>
+              <p>${esc(e.example.summary)}</p>
+            </a>`).join('')}
+        </div>
+        <h2>Older profiles awaiting review</h2>
+        <p class="callout warn">The enemy names, stats and locations in this table are unverified. Check your in-game tooltip before planning a fight.</p>
+        <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Unverified enemy profiles">
         <table class="data">
           <thead><tr>
             <th>Enemy</th><th>Type</th><th class="num">HP</th><th class="num">Speed</th><th>Threat</th><th>Found in</th>
           </tr></thead>
           <tbody>
-            ${D.enemies.map(e => `
+            ${D.enemies.filter(e => !e.example).map(e => `
               <tr>
                 <td><a href="/enemies/${esc(e.id)}/" class="row-link">${esc(e.name)}</a></td>
                 <td>${tag(e.type, e.type)}</td>
@@ -1056,6 +1065,7 @@
             `).join('')}
           </tbody>
         </table>
+        </div>
       </div>
       ${adSlot('in-article')}
     `;
@@ -1064,6 +1074,7 @@
   function renderEnemyDetail(id) {
     const e = lookupEnemy(id);
     if (!e) return render404(id);
+    if (e.example) return renderBattleExample(e.example, e.name + ' · ' + e.example.topic, 'Enemies', 'enemies');
     main.innerHTML = `
       ${adSlot('banner')}
       <div class="page">

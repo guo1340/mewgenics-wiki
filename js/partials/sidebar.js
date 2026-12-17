@@ -53,6 +53,19 @@
   }
 
   function renderRightNav(route, adHtml) {
+    if (['/guides/beginner-guide', '/cats/sprinkles', '/enemies/fire-imp', '/enemies'].includes(route)) {
+      const links = [
+        ['/guides/beginner-guide', 'First adventure'],
+        ['/cats/sprinkles', 'Water Bottle refills'],
+        ['/enemies/fire-imp', 'Boomer explosions'],
+        ['/status', 'Status timing'],
+        ['/cats/tornado', 'Turn order']
+      ];
+      return '<h3>Battle decisions</h3><ul>' +
+        links.filter(([url]) => url !== route).map(([url, label]) => `<li><a href="${url}/">${label}</a></li>`).join('') +
+        '</ul><h3>Corrections</h3><p class="qd"><a href="/contact/">Report a mistake</a> with your game version.</p>' +
+        (adHtml || '');
+    }
     if (['/cats', '/cats/phantom', '/cats/sir-whiskers', '/cats/tornado', '/strategies/shadow-flank', '/strategies'].includes(route)) {
       return [
         '<h3>Battle examples</h3><ul>',

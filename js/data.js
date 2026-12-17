@@ -582,33 +582,81 @@
     {
       "id": "sprinkles",
       "name": "Sprinkles",
-      "emoji": "🐱",
-      "type": "water",
-      "rarity": "common",
-      "sex": "F",
-      "hp": 25,
-      "speed": 5,
-      "stats": {
-        "attack": 45,
-        "defense": 40,
-        "magic": 65,
-        "speed": 75,
-        "luck": 55
-      },
-      "traits": [
-        "Splash"
-      ],
-      "genes": [
-        "ff",
-        "Ww",
-        "tt"
-      ],
-      "abilities": [
-        "soak",
-        "heal-lick"
-      ],
-      "lore": "Tracks tiny wet pawprints everywhere. Surprisingly stealthy despite this.",
-      "role": "Unverified profile. Check the spells on your own cat before planning a combo."
+      "abilities": [],
+      "example": {
+        "topic": "Why is my Water Bottle still empty?",
+        "summary": "Check the difference between becoming Wet and applying Water. See when Hose Off can refill a Water Bottle.",
+        "lead": "Sprinkles is a random cat name. For this desktop 1.1 example, imagine a cat wearing a Water Feeder and carrying a Water Bottle. The feeder can make the cat Wet without refilling the bottle.",
+        "sections": [
+          [
+            "Check the equipment first",
+            "Look for Water Feeder in the neck slot and Water Bottle in the trinket slot. The feeder applies Wet at the start of the cat’s turn. It also adds 1 Health Regen. The bottle holds up to 2 drinks, and a drink normally heals 5 HP before modifiers."
+          ],
+          [
+            "What refills the bottle?",
+            "The bottle checks whether its wearer receives a Water element effect. Water Feeder applies a status directly. Seeing the Wet icon after the turn starts is therefore a poor way to tell whether a refill happened. Check the uses on the trinket."
+          ],
+          [
+            "One drink left and a debuff to clear",
+            "Suppose the bottle has 1 use left. If a teammate knows Hose Off and can target Sprinkles, the spell clears debuffs and applies Water. The counter rises to 2. An empty bottle would also refill to 2. A full one gains no extra uses."
+          ],
+          [
+            "Spend the cast or save it?",
+            "Base Hose Off costs 5 mana. Hose Off+ costs 0. Under ordinary rules either version can be cast once per battle. With a full bottle, I’d save the spell unless someone needs a debuff removed. Check your cat’s actual spells before counting on the cast."
+          ]
+        ],
+        "next": [
+          "Check Wet and Health Regen timing",
+          "/status/"
+        ],
+        "sources": [
+          {
+            "label": "Random names including Sprinkles",
+            "url": "https://mewgenics.wiki.gg/wiki/Cats/Name_List"
+          },
+          {
+            "label": "Tutorial cat templates",
+            "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/tutorial_cats"
+          },
+          {
+            "label": "Named special stray records",
+            "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/special_strays"
+          },
+          {
+            "label": "Water Bottle uses, refills and exceptions",
+            "url": "https://mewgenics.wiki.gg/wiki/Water_Bottle"
+          },
+          {
+            "label": "Water Bottle item data",
+            "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/items/trinkets"
+          },
+          {
+            "label": "Water Feeder timing and slot",
+            "url": "https://mewgenics.wiki.gg/wiki/Water_Feeder"
+          },
+          {
+            "label": "Water Feeder item data",
+            "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/items/neck_items"
+          },
+          {
+            "label": "Hose Off and the upgraded spell",
+            "url": "https://mewgenics.wiki.gg/wiki/Hose_Off"
+          },
+          {
+            "label": "Hose Off mana, cast limit and Water element",
+            "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/abilities/colorless_abilities"
+          },
+          {
+            "label": "Desktop version history and the 1.1 release branch",
+            "url": "https://mewgenics.wiki.gg/wiki/Version_History"
+          },
+          {
+            "label": "Steam announcement for the separate Butch Jobs 1.2 beta",
+            "url": "https://store.steampowered.com/news/app/686060/view/687524885344290634"
+          }
+        ],
+        "reviewed": "2026-12-17"
+      }
     },
     {
       "id": "oracle",
@@ -1176,8 +1224,8 @@
     },
     {
       "title": "Sprinkles",
-      "sub": "Cat",
-      "href": "/cats/sprinkles"
+      "sub": "Example · Water Bottle refills",
+      "href": "/cats/sprinkles/"
     },
     {
       "title": "Oracle",
@@ -1355,9 +1403,9 @@
       "href": "/enemies/cursed-crow"
     },
     {
-      "title": "Fire Imp",
-      "sub": "Enemy",
-      "href": "/enemies/fire-imp"
+      "title": "Boomer explosion",
+      "sub": "Former Fire Imp link · name unverified",
+      "href": "/enemies/fire-imp/"
     },
     {
       "title": "Tree Husk",

@@ -43,8 +43,8 @@
   },
   {
     "title": "Sprinkles",
-    "sub": "Cat",
-    "href": "/cats/sprinkles"
+    "sub": "Example · Water Bottle refills",
+    "href": "/cats/sprinkles/"
   },
   {
     "title": "Oracle",
@@ -222,9 +222,9 @@
     "href": "/enemies/cursed-crow"
   },
   {
-    "title": "Fire Imp",
-    "sub": "Enemy",
-    "href": "/enemies/fire-imp"
+    "title": "Boomer explosion",
+    "sub": "Former Fire Imp link · name unverified",
+    "href": "/enemies/fire-imp/"
   },
   {
     "title": "Tree Husk",

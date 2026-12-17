@@ -61,7 +61,6 @@
     "name": "Ember Wastes",
     "tier": "high",
     "enemies": [
-      "fire-imp",
       "sand-wyrm"
     ],
     "drops": [
