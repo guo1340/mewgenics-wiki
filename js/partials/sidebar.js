@@ -53,6 +53,19 @@
   }
 
   function renderRightNav(route, adHtml) {
+    if (['/enemies/crypt-king', '/locations/sunken-crypt', '/cats/rustback'].includes(route)) {
+      const links = [
+        ['/locations/sunken-crypt', 'Sealed Crypt choices'],
+        ['/enemies/crypt-king', 'Dybbuk’s backflip'],
+        ['/cats/rustback', 'Burning Paws damage'],
+        ['/status', 'Status timing'],
+        ['/cats', 'Cat battle examples']
+      ];
+      return '<h3>Player guides</h3><ul>' +
+        links.filter(([url]) => url !== route).map(([url, label]) => '<li><a href="' + url + '/">' + label + '</a></li>').join('') +
+        '</ul><h3>Corrections</h3><p class="qd"><a href="/contact/">Report a mistake</a> with your game version.</p>' +
+        (adHtml || '');
+    }
     if (['/strategies/mark-and-execute', '/strategies/rooted-tank', '/items/whisker-of-the-empress'].includes(route)) {
       const links = [
         ['/strategies/mark-and-execute', 'Sharing a mark'],

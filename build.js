@@ -127,11 +127,11 @@ function routeInfo(route) {
     '/genetics': ['Genetics - Mewgenics Wiki', stripTags(D.pages.genetics?.body)],
     '/breeding': ['Breeding - Mewgenics Wiki', stripTags(D.pages.breeding?.body)],
     '/combat': ['Combat - Mewgenics Wiki', stripTags(D.pages.combat?.body)],
-    '/cats': ['Mewgenics Cats - Mana, Turn Order and Healing Examples', 'Use your own cat’s stats to plan a spell, compare turn order, refill a Water Bottle or check how much HP returns after battle.'],
+    '/cats': ['Mewgenics Cats - Mana, Turn Order and Healing Examples', 'Use your own cat’s stats to plan a spell, compare turn order, check Burn damage or work out how much HP returns after battle.'],
     '/abilities': ['Abilities - Mewgenics Wiki', 'Compare Fire Blast damage, Tail Whip reach, Gust targeting and Shadowstep movement. Filter reviewed guides and unverified names.'],
     '/items': ['Items - Mewgenics Wiki', 'Compare Radar Dish targeting, Water Feeder timing and Catnip mana gains. Filter equipment by name, slot or rarity. Older entries are awaiting review.'],
-    '/enemies': ['Enemies - Mewgenics Wiki', 'Plan a finishing hit against a Boomer in the Sewers. Older enemy profiles below the example are awaiting review.'],
-    '/locations': ['Locations - Mewgenics Wiki', 'Read the Butch tutorial choices on The Path and learn when the Alley opens. Older location entries are awaiting review.'],
+    '/enemies': ['Enemies - Mewgenics Wiki', 'Plan for a Boomer explosion or catch Dybbuk after a backflip. Older enemy profiles are awaiting review.'],
+    '/locations': ['Locations - Mewgenics Wiki', 'Choose how to handle Butch on The Path or check your Sealed Crypt progress in the Boneyard. Older location entries are awaiting review.'],
     '/classes': ['Classes - Mewgenics Wiki', 'Class roles, strengths, weaknesses, and build notes.'],
     '/mutations': ['Mutations - Mewgenics Wiki', 'Mutation index with body-part effects and breeding notes.'],
     '/biomes': ['Biomes - Mewgenics Wiki', 'Biome hazards, route tiers, and team planning notes.'],
@@ -166,7 +166,7 @@ function routeInfo(route) {
   if (spec) {
     const item = (D[spec[0]] || []).find((x) => x.id === id);
     if (['cats', 'enemies', 'items', 'locations'].includes(section) && item?.example) {
-      return [`${item.name} · ${item.example.topic} - Mewgenics Wiki`, item.example.summary];
+      return [`${item.example.subject || item.name} · ${item.example.topic} - Mewgenics Wiki`, item.example.summary];
     }
     if (section === 'abilities' && item && !(item.lastUpdated && item.sources?.length)) {
       return [`${item.name} (unverified) - Mewgenics Wiki`, `The ${item.name} entry is unverified. Check your current in-game tooltip before relying on its effects.`];
@@ -260,7 +260,8 @@ function writeSitemap(allRoutes) {
     '/status', '/strategies/burn-stack', '/guides/beginner-guide', '/guides/genetics-guide', '/guides', '/cats/sprinkles', '/items/tide-charm', '/items', '/enemies/fire-imp',
     '/cats', '/cats/mossback', '/cats/oracle', '/cats/mittens', '/cats/biscuit', '/strategies', '/strategies/shadow-flank', '/cats/tornado', '/cats/phantom', '/cats/rustback', '/cats/goldie', '/cats/midnight', '/cats/sir-whiskers']);
   const revised = new Set(['/strategies', '/strategies/mark-and-execute', '/strategies/rooted-tank',
-    '/items', '/items/whisker-of-the-empress']);
+    '/items', '/items/whisker-of-the-empress', '/enemies', '/enemies/crypt-king',
+    '/locations', '/locations/sunken-crypt', '/cats', '/cats/rustback']);
   const urls = allRoutes.map((route) => {
     const depth = route.split('/').filter(Boolean).length;
     const loc = publicUrl(route);

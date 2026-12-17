@@ -93,22 +93,78 @@
   {
     "id": "sunken-crypt",
     "name": "Sunken Crypt",
-    "tier": "mid",
-    "enemies": [
-      "rat",
-      "cursed-crow",
-      "ghost-cat",
-      "crypt-king"
-    ],
-    "drops": [
-      "Cursed Idol",
-      "Gravekeeper Mask",
-      "Whisker of the Empress"
-    ],
-    "description": "Undead and curse-heavy. Bring cleansers (Bless) or you'll lose runs to stacked Curse debuffs.",
-    "tips": "Probably the first real difficulty wall for most players. Curse stacking spirals out of control extremely fast if you do not bring cleanse support. Many successful runs die here simply because players greed for damage over stability.",
-    "meta": "Cleanse became mandatory after curse stacking buff in v0.5.",
-    "commonMistakes": "Players skip Bless. Then Curse accumulates and runs spiral into failure."
+    "example": {
+      "subject": "Sealed Crypt",
+      "kind": "Boneyard event",
+      "topic": "How many more bashes?",
+      "summary": "Find Sealed Crypt in the Boneyard and read the door for signs of progress. We couldn’t verify a Sunken Crypt chapter or its advertised loot.",
+      "lead": "The Sealed Crypt door opens on the fifth successful bash. You can encounter it in the Boneyard. We couldn’t confirm the old Sunken Crypt route or its Whisker of the Empress drop in the desktop 1.1 chapter, event and item records.",
+      "sections": [
+        [
+          "Take the Junkyard route",
+          "In Act 1, clear the Alley’s hard path to unlock the Junkyard. Beating the Junkyard unlocks the Boneyard. The Sewers route leads to the Caves. Sealed Crypt is a possible Boneyard event, so reaching the chapter alone won’t ensure you see the door."
+        ],
+        [
+          "Read the damage on the door",
+          "Check the description before choosing Bash open. A slight crack means one success. Signs of a graverobber mean two. A door that looks cracked and broken with age means three. When the door looks heavily damaged and the cat thinks it can break through, you need just one more success."
+        ],
+        [
+          "Bash or leave?",
+          "Bash open tests Strength. A failure can give an ordinary cat a Broken Paw, costing 1 Strength, or cause 1 Fear next fight and an ambush in the next basic fight. Choose Leave to keep your progress without taking that risk."
+        ],
+        [
+          "Count successes across visits",
+          "Suppose the door looks damaged by a graverobber. One success brings you from two to three. A failed bash on the next visit leaves you at three, with two successes still needed. The fifth success starts the Meat Golem event and takes Sealed Crypt out of rotation."
+        ]
+      ],
+      "next": [
+        "Plan for Dybbuk in the Boneyard",
+        "/enemies/crypt-king/"
+      ],
+      "sources": [
+        {
+          "label": "Act 1 branches",
+          "url": "https://mewgenics.wiki.gg/wiki/Chapters"
+        },
+        {
+          "label": "Junkyard unlock condition",
+          "url": "https://mewgenics.wiki.gg/wiki/Junkyard"
+        },
+        {
+          "label": "Boneyard unlock, events and boss",
+          "url": "https://mewgenics.wiki.gg/wiki/Boneyard"
+        },
+        {
+          "label": "Door descriptions and results of each choice",
+          "url": "https://mewgenics.wiki.gg/wiki/Sealed_Crypt_(Event)"
+        },
+        {
+          "label": "SealedCrypt progress counter and outcomes",
+          "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/events/boneyard_events"
+        },
+        {
+          "label": "Broken Paw and Strength",
+          "url": "https://mewgenics.wiki.gg/wiki/Stats"
+        },
+        {
+          "label": "Meat Golem event unlock",
+          "url": "https://mewgenics.wiki.gg/wiki/Meat_Golem_(Event)"
+        },
+        {
+          "label": "Item catalogue",
+          "url": "https://mewgenics.wiki.gg/wiki/Items"
+        },
+        {
+          "label": "Desktop version history and the 1.1 release",
+          "url": "https://mewgenics.wiki.gg/wiki/Version_History"
+        },
+        {
+          "label": "Steam notes for the separate Butch Jobs 1.2 beta",
+          "url": "https://store.steampowered.com/news/app/686060/view/687524885344290634"
+        }
+      ],
+      "reviewed": "2026-12-18"
+    }
   },
   {
     "id": "ember-wastes",

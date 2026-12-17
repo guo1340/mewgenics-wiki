@@ -96,8 +96,7 @@
       'tree-husk': '/assets/images/game/enemies/amoeba.png',
       'ghost-cat': '/assets/images/game/enemies/angelic-cat.png',
       'sand-wyrm': '/assets/images/game/enemies/amoeba.png',
-      'moss-pup': '/assets/images/game/enemies/amoeba.png',
-      'crypt-king': '/assets/images/game/enemies/angelic-cat.png'
+      'moss-pup': '/assets/images/game/enemies/amoeba.png'
     },
     biomes: {
       alley: '/assets/images/game/biomes/alley.png',
@@ -110,7 +109,6 @@
     },
     locations: {
       'old-forest': '/assets/images/game/biomes/alley.png',
-      'sunken-crypt': '/assets/images/game/screenshots/gameplay-118.jpg',
       'ember-wastes': '/assets/images/game/screenshots/gameplay-130.jpg',
       garden: '/assets/images/game/biomes/alley.png'
     }
@@ -974,11 +972,11 @@
       <div class="page">
         <h1>Locations</h1>
         <div class="breadcrumb">Home / Locations</div>
-        <h2>Tutorial</h2>
+        <h2>Tutorial and chapter events</h2>
         <div class="cards">
           ${D.locations.filter(l => l.example).map(l => `
             <a class="card" href="/locations/${esc(l.id)}/">
-              <h4>${esc(l.name)} · ${esc(l.example.topic)}</h4>
+              <h4>${esc(l.example.subject || l.name)} · ${esc(l.example.topic)}</h4>
               <p>${esc(l.example.summary)}</p>
             </a>
           `).join('')}
@@ -1002,7 +1000,7 @@
   function renderLocationDetail(id) {
     const l = lookupLocation(id);
     if (!l) return render404(id);
-    if (l.example) return renderBattleExample(l.example, l.name + ' · ' + l.example.topic, 'Locations', 'locations');
+    if (l.example) return renderBattleExample(l.example, (l.example.subject || l.name) + ' · ' + l.example.topic, 'Locations', 'locations');
     main.innerHTML = `
       ${adSlot('banner')}
       <div class="page">

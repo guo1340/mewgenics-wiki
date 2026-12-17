@@ -53,7 +53,7 @@
   },
   {
     "title": "Rustback",
-    "sub": "Unverified profile",
+    "sub": "Example · Mage, Burning Paws and Burn timing",
     "href": "/cats/rustback/"
   },
   {
@@ -247,9 +247,9 @@
     "href": "/enemies/moss-pup"
   },
   {
-    "title": "Crypt King",
-    "sub": "Enemy",
-    "href": "/enemies/crypt-king"
+    "title": "Dybbuk",
+    "sub": "Boneyard boss · Crypt King correction",
+    "href": "/enemies/crypt-king/"
   },
   {
     "title": "The Path · Butch tutorial",
@@ -262,9 +262,9 @@
     "href": "/locations/old-forest"
   },
   {
-    "title": "Sunken Crypt",
-    "sub": "Location",
-    "href": "/locations/sunken-crypt"
+    "title": "Sealed Crypt",
+    "sub": "Boneyard · Sunken Crypt correction",
+    "href": "/locations/sunken-crypt/"
   },
   {
     "title": "Ember Wastes",

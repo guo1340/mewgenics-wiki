@@ -191,27 +191,77 @@
   },
   {
     "id": "crypt-king",
-    "name": "Crypt King",
-    "type": "dark",
-    "hp": 120,
-    "speed": 4,
-    "threat": "boss",
-    "attacks": [
-      "Mass Curse",
-      "Skeleton Summon (x2)",
-      "Soul Drain (8 dmg, heals self)"
-    ],
-    "drops": [
-      "Whisker of the Empress (rare)",
-      "Phoenix Feather"
-    ],
-    "tactics": "The fight that teaches players why action economy matters. Most failed attempts spiral because the summons overwhelm positioning. Veteran players usually prioritize stability and cleanse effects over greedy burst setups here.",
-    "meta": "Summon mechanics changed in v0.6, making action economy management critical.",
-    "community": "Players debate whether Crypt King's healing is overtuned. Most agree phase prioritization matters more than the boss itself.",
-    "commonMistakes": "Ignoring summons to focus the boss. The action overflow kills you before healing does.",
-    "locations": [
-      "sunken-crypt"
-    ]
+    "name": "Dybbuk",
+    "example": {
+      "topic": "Where will the next hit land?",
+      "summary": "We couldn’t verify Crypt King or its loot. Learn how to hit Dybbuk after a backflip and check the Boneyard boss rewards.",
+      "lead": "We couldn’t verify a Crypt King fight or a Whisker of the Empress drop in the desktop 1.1 boss and item records. Don’t plan a run around that reward. If you’re fighting Dybbuk in the Boneyard, check the open tiles around the boss before you attack.",
+      "sections": [
+        [
+          "Leave room in the attack area",
+          "Dybbuk can backflip to a free adjacent tile when you target it. A weak opening hit won’t exhaust its dodges. It can flip again on your next attack. An area attack can still connect if it covers the landing tile."
+        ],
+        [
+          "Try a fight with one opening",
+          "Label three tiles A, B and C from left to right. Dybbuk stands on B and the only legal landing tile is C. Assume it can backflip and your attack resolves on the tiles you picked. A hit covering just B misses after the flip. An attack covering A and B also misses. Choose one covering B and C to catch the landing."
+        ],
+        [
+          "What if a second tile opens?",
+          "If A becomes a second possible landing spot, B and C leave one exit uncovered. Look for an attack that includes all three tiles. If Dybbuk is Immobile, it can’t backflip, so you can aim at B without covering either exit."
+        ],
+        [
+          "Check the reward list",
+          "Coffin Armor and Dybbuk’s Rib are possible rewards for defeating Dybbuk. We’ve withdrawn the old Crypt King loot list, including Phoenix Feather."
+        ]
+      ],
+      "next": [
+        "Read the Whisker of the Empress correction",
+        "/items/whisker-of-the-empress/"
+      ],
+      "sources": [
+        {
+          "label": "Boss roster",
+          "url": "https://mewgenics.wiki.gg/wiki/Bosses"
+        },
+        {
+          "label": "Item catalogue",
+          "url": "https://mewgenics.wiki.gg/wiki/Items"
+        },
+        {
+          "label": "Boneyard unlock, events and boss",
+          "url": "https://mewgenics.wiki.gg/wiki/Boneyard"
+        },
+        {
+          "label": "Dybbuk’s backflip and area attacks",
+          "url": "https://mewgenics.wiki.gg/wiki/Dybbuk"
+        },
+        {
+          "label": "Backflip timing and Immobile",
+          "url": "https://mewgenics.wiki.gg/wiki/Backflip_(Status)"
+        },
+        {
+          "label": "Dybbuk behavior and reward data",
+          "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/characters/bosses"
+        },
+        {
+          "label": "DybbukBackflipDodge movement data",
+          "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/abilities/special_enemy_abilities"
+        },
+        {
+          "label": "Boss reward table",
+          "url": "https://mewgenics.wiki.gg/wiki/Boss_items"
+        },
+        {
+          "label": "Desktop version history and the 1.1 release",
+          "url": "https://mewgenics.wiki.gg/wiki/Version_History"
+        },
+        {
+          "label": "Steam notes for the separate Butch Jobs 1.2 beta",
+          "url": "https://store.steampowered.com/news/app/686060/view/687524885344290634"
+        }
+      ],
+      "reviewed": "2026-12-18"
+    }
   }
 ];
 })(typeof window !== 'undefined' ? window : globalThis);

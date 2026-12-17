@@ -915,34 +915,73 @@
     {
       "id": "rustback",
       "name": "Rustback",
-      "emoji": "🐈‍⬛",
-      "type": "fire",
-      "rarity": "epic",
-      "sex": "M",
-      "hp": 35,
-      "speed": 4,
-      "stats": {
-        "attack": 90,
-        "defense": 65,
-        "magic": 70,
-        "speed": 50,
-        "luck": 35
-      },
-      "traits": [
-        "Pyromancer",
-        "Battle-Scarred"
-      ],
-      "genes": [
-        "FF",
-        "BB",
-        "Hh"
-      ],
-      "abilities": [
-        "singe",
-        "thump"
-      ],
-      "lore": "Old. Mean. Lost an ear to a Tree Husk and the Husk still talks about it.",
-      "role": "Bruiser. Hybrid magic + melee threat."
+      "abilities": [],
+      "example": {
+        "topic": "Will Burning Paws stop the next attack?",
+        "summary": "Compare Burning Paws and Burning Paws+ on a Mage. Check the enemy’s HP after the hit to see whether Burn can finish it before it acts.",
+        "lead": "If an ordinary enemy has 3 HP left after your basic attack, base Burning Paws gives it time to act. Burning Paws+ can finish it at the start of its next turn. That difference matters if the enemy goes next.",
+        "sections": [
+          [
+            "Check your Mage’s passive",
+            "Rustback is a nickname for this example. We couldn’t verify a fixed Rustback build in the tutorial or special stray records. On desktop 1.1, a Mage with Burning Paws inflicts 2 Burn with a basic attack. The upgraded passive inflicts 5 instead."
+          ],
+          [
+            "Start counting after the hit",
+            "Use the HP left after the attack itself. Assume a single hit, no previous Burn, no other damage or healing and no resistances or extra triggers. Each stack deals 1 damage at the start of the target’s turn. Then Burn falls by one stack."
+          ],
+          [
+            "Can another cat switch targets?",
+            "At 3 HP with 2 Burn, the enemy takes 2 and has 1 HP left to act. The remaining stack deals 1 at the start of its following turn. If another cat acts before the enemy, use it to deal that last point of damage now. At 2 HP, the first tick alone is enough."
+          ],
+          [
+            "Check the upgraded limit",
+            "With 5 Burn, an enemy at 5 HP reaches zero on the first tick. At 6 HP it survives that tick with 1 HP and 4 Burn. Count only the first tick when deciding whether to let the enemy take its turn."
+          ]
+        ],
+        "next": [
+          "Check who acts before the target",
+          "/cats/tornado/"
+        ],
+        "sources": [
+          {
+            "label": "Tutorial cat records",
+            "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/tutorial_cats"
+          },
+          {
+            "label": "Special stray records",
+            "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/special_strays"
+          },
+          {
+            "label": "Burning Paws and the upgrade",
+            "url": "https://mewgenics.wiki.gg/wiki/Burning_Paws"
+          },
+          {
+            "label": "Mage passive data for BurningPaws",
+            "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/passives/mage_passives"
+          },
+          {
+            "label": "Burn damage and stack loss",
+            "url": "https://mewgenics.wiki.gg/wiki/Burn_(Status)"
+          },
+          {
+            "label": "Turn order and the zero HP threshold",
+            "url": "https://mewgenics.wiki.gg/wiki/Battle"
+          },
+          {
+            "label": "Downed units and turns",
+            "url": "https://mewgenics.wiki.gg/wiki/Health"
+          },
+          {
+            "label": "Desktop version history and the 1.1 release",
+            "url": "https://mewgenics.wiki.gg/wiki/Version_History"
+          },
+          {
+            "label": "Steam notes for the separate Butch Jobs 1.2 beta",
+            "url": "https://store.steampowered.com/news/app/686060/view/687524885344290634"
+          }
+        ],
+        "reviewed": "2026-12-18"
+      }
     },
     {
       "id": "midnight",
@@ -1727,7 +1766,7 @@
     },
     {
       "title": "Rustback",
-      "sub": "Unverified profile",
+      "sub": "Example · Mage, Burning Paws and Burn timing",
       "href": "/cats/rustback/"
     },
     {
@@ -1921,9 +1960,9 @@
       "href": "/enemies/moss-pup"
     },
     {
-      "title": "Crypt King",
-      "sub": "Enemy",
-      "href": "/enemies/crypt-king"
+      "title": "Dybbuk",
+      "sub": "Boneyard boss · Crypt King correction",
+      "href": "/enemies/crypt-king/"
     },
     {
       "title": "The Path · Butch tutorial",
@@ -1936,9 +1975,9 @@
       "href": "/locations/old-forest"
     },
     {
-      "title": "Sunken Crypt",
-      "sub": "Location",
-      "href": "/locations/sunken-crypt"
+      "title": "Sealed Crypt",
+      "sub": "Boneyard · Sunken Crypt correction",
+      "href": "/locations/sunken-crypt/"
     },
     {
       "title": "Ember Wastes",
