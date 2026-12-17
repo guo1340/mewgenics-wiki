@@ -495,7 +495,6 @@
         "tt"
       ],
       "abilities": [
-        "gust",
         "shadow-step"
       ],
       "lore": "Cannot sit still. Has fallen off three different bookshelves in one combat round.",
@@ -798,15 +797,42 @@
     {
       "id": "gust",
       "name": "Gust",
-      "type": "air",
-      "cost": 2,
-      "range": 3,
-      "damage": 5,
+      "type": "wind",
+      "class": "Mage",
+      "cost": 3,
+      "range": 5,
+      "damage": 0,
       "effects": [
-        "knockback-2"
+        "Knockback 1"
       ],
-      "description": "Cone attack. Pushes hit targets 2 tiles back.",
-      "tip": "Off cliff edges = instant kill."
+      "upgrade": {
+        "name": "Gust+",
+        "knockback": 3
+      },
+      "lastUpdated": "2026-12-17",
+      "description": "Gust is a 3-mana Mage spell. It pushes each unit beside the chosen tile outward by one space. Gust+ pushes three spaces. Neither deals direct damage.",
+      "sources": [
+        {
+          "label": "Gust and Gust+ targeting diagrams",
+          "site": "The Mewgenics Wiki",
+          "url": "https://mewgenics.wiki.gg/wiki/Gust"
+        },
+        {
+          "label": "Mage ability data for Gust and Gust2",
+          "site": "The Mewgenics Wiki",
+          "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/abilities/mage_abilities"
+        },
+        {
+          "label": "Gust cost, element and base range",
+          "site": "MewgenicsWiki.org",
+          "url": "https://mewgenicswiki.org/wiki/abilities/gust-1"
+        },
+        {
+          "label": "Base and upgraded knockback",
+          "site": "JustGameGuides",
+          "url": "https://justgameguides.com/game/mewgenics/abilities/gust"
+        }
+      ]
     },
     {
       "id": "bless",

@@ -70,7 +70,6 @@
       'shadow-step': '/assets/images/game/abilities/blink.svg',
       'curse-claw': '/assets/images/game/abilities/blink.svg',
       'lucky-strike': '/assets/images/game/abilities/blessed.svg',
-      gust: '/assets/images/game/abilities/air-burst.svg',
       bless: '/assets/images/game/abilities/blessed.svg',
       'root-bind': '/assets/images/game/abilities/bark-skin.svg',
       foresee: '/assets/images/game/abilities/blink.svg',
@@ -368,10 +367,10 @@
         <a class="card" href="/cats"><div class="icon">${SVG.cat}</div><h4>Cats Database</h4><p>${D.cats.length} entries with stats and abilities.</p></a>
         <a class="card" href="/genetics"><div class="icon">${SVG.dna}</div><h4>Genetics</h4><p>How genes pass, mutate, and stack.</p></a>
         <a class="card" href="/breeding"><div class="icon">${SVG.heart}</div><h4>Breeding</h4><p>Pairings, litters, and inheritance.</p></a>
-        <a class="card" href="/combat"><div class="icon">${SVG.swords}</div><h4>Combat</h4><p>AP, positioning, status, matchups.</p></a>
+        <a class="card" href="/combat"><div class="icon">${SVG.swords}</div><h4>Combat</h4><p>Positioning, status and matchups.</p></a>
         <a class="card" href="/classes"><div class="icon">${SVG.paw}</div><h4>Classes</h4><p>${(D.classes || []).length} class roles and build notes.</p></a>
         <a class="card" href="/mutations"><div class="icon">${SVG.dna}</div><h4>Mutations</h4><p>${(D.mutations || []).length} body-part effects and breeding notes.</p></a>
-        <a class="card" href="/abilities"><div class="icon">${SVG.sparkle}</div><h4>Abilities</h4><p>${D.abilities.length} attacks &amp; spells.</p></a>
+        <a class="card" href="/abilities"><div class="icon">${SVG.sparkle}</div><h4>Abilities</h4><p>Selected ability guides and review status.</p></a>
         <a class="card" href="/items"><div class="icon">${SVG.pouch}</div><h4>Items</h4><p>${D.items.length} pieces of gear &amp; treats.</p></a>
         <a class="card" href="/enemies"><div class="icon">${SVG.skull}</div><h4>Bestiary</h4><p>${D.enemies.length} enemies &amp; their tactics.</p></a>
         <a class="card" href="/biomes"><div class="icon">${SVG.landmark}</div><h4>Biomes</h4><p>${(D.biomes || []).length} route plans and hazard notes.</p></a>
@@ -383,7 +382,7 @@
         <div class="breadcrumb">Fast routes through the parts of the game players check most.</div>
         <div class="cards">
           <a class="card" href="/breeding"><h4>Bloodline checklist</h4><p>Track dominant genes, recessive traits, mutation risk, disorders, and which parents should be retired before a bad litter snowballs.</p></a>
-          <a class="card" href="/combat"><h4>Battle fundamentals</h4><p>Plan AP use, movement lanes, status chains, and target priority before fights start eating your strongest cats.</p></a>
+          <a class="card" href="/combat"><h4>Battle fundamentals</h4><p>Plan movement lanes and target priority before a fight.</p></a>
           <a class="card" href="/biomes"><h4>Biome scouting</h4><p>Compare route hazards, loot pressure, enemy types, and which team shapes handle each biome cleanly.</p></a>
           <a class="card" href="/genes"><h4>Gene reference</h4><p>Use the gene table when deciding whether a promising kitten is a keeper, a breeder, or a short-lived tactical experiment.</p></a>
         </div>
@@ -420,7 +419,7 @@
           <thead><tr><th>Section</th><th class="num">Entries</th><th>Use it for</th></tr></thead>
           <tbody>
             <tr><td><a href="/cats">Cats</a></td><td class="num">${D.cats.length}</td><td>Stats, traits, roles, synergies, counters, and inherited genes.</td></tr>
-            <tr><td><a href="/abilities">Abilities</a></td><td class="num">${D.abilities.length}</td><td>AP costs, range, damage, status effects, and which cats use them.</td></tr>
+            <tr><td><a href="/abilities">Abilities</a></td><td class="num">${D.abilities.length}</td><td>Selected entries, including <a href="/abilities/gust">Gust and Gust+ targeting</a>.</td></tr>
             <tr><td><a href="/items">Items</a></td><td class="num">${D.items.length}</td><td>Gear slots, rarity, build notes, and where items matter.</td></tr>
             <tr><td><a href="/enemies">Bestiary</a></td><td class="num">${D.enemies.length}</td><td>Threat ratings, locations, weaknesses, and encounter planning.</td></tr>
             <tr><td><a href="/mutations">Mutations</a></td><td class="num">${(D.mutations || []).length}</td><td>Body-part effects, breeding notes, and tactical tradeoffs.</td></tr>
@@ -726,34 +725,36 @@
   function renderAbilitiesList() {
     const stateKey = 'abilities-filters';
     const state = loadState(stateKey, { type: 'all', search: '', sort: 'name', dir: 'asc' });
+    const types = ['all', 'reviewed', 'unverified'];
+    const reviewed = a => Boolean(a.lastUpdated && a.sources?.length);
+    state.sort = 'name';
+    if (!types.includes(state.type)) state.type = 'all';
 
     main.innerHTML = `
       ${adSlot('banner')}
       <div class="page">
         <h1>Abilities</h1>
         <div class="breadcrumb">Home / Abilities</div>
-        <p>All ${D.abilities.length} player-castable abilities. Click any name for synergy notes.</p>
+        <p>This is a partial list. See <a href="/abilities/gust">Gust and Gust+</a> for a worked targeting example. Entries marked unverified still need a source check.</p>
 
         <div class="toolbar" id="abilTb">
           <div class="filter-group">
-            <span class="filter-label">Type</span>
-            ${['all','fire','water','earth','dark','light','air','physical'].map(t => `<button data-f="type" data-v="${t}">${titleCase(t)}</button>`).join('')}
+            <span class="filter-label">Status</span>
+            ${types.map(t => `<button data-f="type" data-v="${esc(t)}">${esc(titleCase(t))}</button>`).join('')}
           </div>
-          <input type="text" class="filter-search" placeholder="Filter by name…" data-f="search" value="${esc(state.search)}">
+          <input type="text" class="filter-search" aria-label="Filter abilities by name" placeholder="Filter by name…" data-f="search" value="${esc(state.search)}">
           <span class="result-count" id="abilCount"></span>
         </div>
 
+        <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Ability details">
         <table class="data">
           <thead><tr>
             <th class="sortable" data-sort="name">Name</th>
-            <th class="sortable" data-sort="type">Type</th>
-            <th class="sortable num" data-sort="cost">AP</th>
-            <th class="sortable num" data-sort="range">Range</th>
-            <th class="sortable num" data-sort="damage">Damage</th>
-            <th>Effects</th>
+            <th>Base ability details</th>
           </tr></thead>
           <tbody id="abilBody"></tbody>
         </table>
+        </div>
       </div>
       ${adSlot('in-article')}
     `;
@@ -761,7 +762,7 @@
     function applyAndRender() {
       saveState(stateKey, state);
       let rows = D.abilities.slice();
-      if (state.type !== 'all') rows = rows.filter(a => a.type === state.type);
+      if (state.type !== 'all') rows = rows.filter(a => reviewed(a) === (state.type === 'reviewed'));
       if (state.search) {
         const q = state.search.toLowerCase();
         rows = rows.filter(a => a.name.toLowerCase().includes(q));
@@ -774,18 +775,13 @@
       });
 
       $('#abilBody').innerHTML = rows.length === 0
-        ? `<tr><td colspan="6"><div class="empty-result">No abilities match.</div></td></tr>`
+        ? `<tr><td colspan="2"><div class="empty-result">No abilities match.</div></td></tr>`
         : rows.map(a => `
           <tr>
             <td><a href="/abilities/${esc(a.id)}" class="row-link">${esc(a.name)}</a></td>
-            <td>${tag(a.type, a.type)}</td>
-            <td class="num">${a.cost}</td>
-            <td class="num">${a.range}</td>
-            <td class="num">${a.damage || '—'}</td>
-            <td>${(a.effects || []).map(e => {
-              const s = lookupStatus(e);
-              return s ? `<a href="/status">${tag(s.name)}</a>` : tag(e);
-            }).join(' ')}</td>
+            <td>${reviewed(a)
+              ? `${esc(a.class)} &middot; ${esc(titleCase(a.type))} &middot; ${a.cost} mana &middot; Range ${a.range} &middot; ${a.damage} direct damage &middot; ${esc(a.effects.join(', '))}`
+              : '<small>Unverified</small>'}</td>
           </tr>
         `).join('');
 
@@ -814,7 +810,35 @@
   function renderAbilityDetail(id) {
     const a = lookupAbility(id);
     if (!a) return render404(id);
+    if (id === 'gust') {
+      main.innerHTML = `
+        ${adSlot('banner')}
+        <article class="page">
+          <div class="breadcrumb"><a href="/abilities">Abilities</a> / Gust</div>
+          <h1>Gust and Gust+</h1>
+          <p>${esc(a.description)}</p>
+          <div class="callout tip"><strong>${esc(a.class)} · ${esc(titleCase(a.type))} · ${a.cost} mana</strong><br>Choose the tile beside the unit you want to move. A unit standing on the chosen tile is outside the push.</div>
+          <h2>Which tile should you pick?</h2>
+          <p>Work backward from the direction you want the unit to go. To push an enemy to the right, pick the tile immediately to its left. Check every other unit next to that tile, including your own cats.</p>
+          <h3>Example on an open row</h3>
+          <p>Suppose you have a cat on B, an empty tile on C and an enemy on D. The tiles run from A through E, left to right. Both A and E are clear.</p>
+          <ul>
+            <li><strong>Choose C to separate them.</strong> Base Gust pushes the cat from B to A and the enemy from D to E. One cast moves both units away from the center.</li>
+            <li><strong>Keep the cat on B?</strong> Avoid C if your plan depends on the cat staying there. Choosing D would leave the enemy on the center tile, so that also misses the intended push. Save the mana if neither outcome helps.</li>
+          </ul>
+          <h2>What changes with Gust+?</h2>
+          <p>Base Gust can target a tile up to ${a.range} tiles away. ${esc(a.upgrade.name)} increases knockback from one to ${a.upgrade.knockback} spaces. The area stays the same. Only units adjacent to the center are affected.</p>
+          <p>Check the longer path before casting the upgrade. If your goal is simply to move an enemy one space into reach, a three-space push may send it too far. Both versions deal ${a.damage} direct damage.</p>
+          <h2>Sources and corrections</h2>
+          <p>Reviewed <time datetime="${esc(a.lastUpdated)}">${esc(a.lastUpdated)}</time> using the ability descriptions and Mage data below.</p>
+          <ul>${a.sources.map(s => `<li><a href="${esc(s.url)}">${esc(s.label)}</a> · ${esc(s.site)}</li>`).join('')}</ul>
+          <p><a href="/contact">Report a correction</a> with your game version and the tooltip you see.</p>
+        </article>
+        ${adSlot('in-article')}`;
+      return;
+    }
     const usedBy = D.cats.filter(c => (c.abilities || []).includes(id));
+    const sourced = Boolean(a.lastUpdated && a.sources?.length);
     main.innerHTML = `
       ${adSlot('banner')}
       <div class="page">
@@ -822,12 +846,13 @@
         <div class="detail-grid">
           <div>
             <h1>${esc(a.name)} ${tag(a.type, a.type)}</h1>
+            ${sourced ? '' : '<div class="callout"><strong>Unverified entry.</strong> The ability name, effects and character links below still need confirmation. Check your in-game tooltip before planning a build. <a href="/contact">Report a correction</a>.</div>'}
             <p>${esc(a.description)}</p>
-            ${a.tip ? `<div class="callout tip"><strong>Tip:</strong> ${esc(a.tip)}</div>` : ''}
+            ${a.tip && sourced ? `<div class="callout tip"><strong>Tip</strong> ${esc(a.tip)}</div>` : ''}
             <h3>Used by</h3>
             <div class="chip-list">
               ${usedBy.length ? usedBy.map(c => `<a class="chip" href="/cats/${esc(c.id)}">${spriteMini(c)} ${esc(c.name)}</a>`).join('')
-                              : '<span class="qd">No cats start with this ability.</span>'}
+                              : '<span class="qd">No linked entries.</span>'}
             </div>
             <h3>Applied effects</h3>
             <div class="chip-list">
@@ -848,10 +873,10 @@
             <h4>${esc(a.name)}</h4>
             <dl>
               <dt>Type</dt><dd>${tag(a.type, a.type)}</dd>
-              <dt>AP cost</dt><dd>${a.cost}</dd>
+              ${sourced ? `<dt>Mana</dt><dd>${a.cost}</dd>
               <dt>Range</dt><dd>${a.range || 'Self'}</dd>
-              <dt>Damage</dt><dd>${a.damage || '—'}</dd>
-              <dt>Effects</dt><dd>${(a.effects || []).map(e => tag(e)).join(' ') || '—'}</dd>
+              <dt>Damage</dt><dd>${a.damage ?? '—'}</dd>
+              <dt>Effects</dt><dd>${(a.effects || []).map(e => tag(e)).join(' ') || '—'}</dd>` : '<dt>Stats</dt><dd>Unverified</dd>'}
             </dl>
           </div>
         </div>

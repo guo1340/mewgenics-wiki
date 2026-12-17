@@ -128,7 +128,7 @@ function routeInfo(route) {
     '/breeding': ['Breeding - Mewgenics Wiki', stripTags(D.pages.breeding?.body)],
     '/combat': ['Combat - Mewgenics Wiki', stripTags(D.pages.combat?.body)],
     '/cats': ['Cats - Mewgenics Wiki', 'All known Mewgenics cats with stats, traits, genes, abilities, synergies, counters, and roles.'],
-    '/abilities': ['Abilities - Mewgenics Wiki', 'All Mewgenics abilities with AP cost, range, damage, effects, and cat usage.'],
+    '/abilities': ['Abilities - Mewgenics Wiki', 'Browse selected Mewgenics ability entries and check the targeting differences between Gust and Gust+.'],
     '/items': ['Items - Mewgenics Wiki', 'Mewgenics item database with rarity, slot, effects, and build notes.'],
     '/enemies': ['Enemies - Mewgenics Wiki', 'Bestiary of Mewgenics enemies, locations, weaknesses, and tactical notes.'],
     '/locations': ['Locations - Mewgenics Wiki', 'Mewgenics locations, loot patterns, enemies, and route advice.'],
@@ -165,6 +165,9 @@ function routeInfo(route) {
   const spec = maps[section];
   if (spec) {
     const item = (D[spec[0]] || []).find((x) => x.id === id);
+    if (section === 'abilities' && item && !(item.lastUpdated && item.sources?.length)) {
+      return [`${item.name} (unverified) - Mewgenics Wiki`, `The ${item.name} entry is unverified. Check your current in-game tooltip before relying on its effects.`];
+    }
     if (item) return [`${item[spec[1]]} - Mewgenics Wiki`, item[spec[2]] || item[spec[1]]];
   }
   return ['Mewgenics Wiki', 'Unofficial Mewgenics wiki.'];
@@ -233,7 +236,7 @@ function outPath(route) {
 
 function writeSitemap(allRoutes) {
   // Keep the previous publication date unless the article itself changed.
-  const updated = new Set(['/', '/patches', '/contact']);
+  const updated = new Set(['/', '/patches', '/contact', '/abilities', '/abilities/gust', '/cats/tornado']);
   const urls = allRoutes.map((route) => {
     const depth = route.split('/').filter(Boolean).length;
     const loc = BASE_URL + (route === '/' ? '/' : route);

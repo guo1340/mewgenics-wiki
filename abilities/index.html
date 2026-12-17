@@ -5,17 +5,17 @@
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Abilities - Mewgenics Wiki</title>
-    <meta name="description" content="All Mewgenics abilities with AP cost, range, damage, effects, and cat usage." />
+    <meta name="description" content="Browse selected Mewgenics ability entries and check the targeting differences between Gust and Gust+." />
     <link rel="canonical" href="https://mewgenics.gamewikihub.com/abilities" />
     <meta property="og:site_name" content="Mewgenics Wiki" />
     <meta property="og:title" content="Abilities - Mewgenics Wiki" />
-    <meta property="og:description" content="All Mewgenics abilities with AP cost, range, damage, effects, and cat usage." />
+    <meta property="og:description" content="Browse selected Mewgenics ability entries and check the targeting differences between Gust and Gust+." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://mewgenics.gamewikihub.com/abilities" />
     <meta property="og:image" content="https://mewgenics.gamewikihub.com/assets/images/game/screenshots/library-hero.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Abilities - Mewgenics Wiki" />
-    <meta name="twitter:description" content="All Mewgenics abilities with AP cost, range, damage, effects, and cat usage." />
+    <meta name="twitter:description" content="Browse selected Mewgenics ability entries and check the targeting differences between Gust and Gust+." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -60,163 +60,101 @@
       <div class="page">
         <h1>Abilities</h1>
         <div class="breadcrumb">Home / Abilities</div>
-        <p>All 15 player-castable abilities. Click any name for synergy notes.</p>
+        <p>This is a partial list. See <a href="/abilities/gust">Gust and Gust+</a> for a worked targeting example. Entries marked unverified still need a source check.</p>
 
         <div class="toolbar" id="abilTb">
           <div class="filter-group">
-            <span class="filter-label">Type</span>
-            <button data-f="type" data-v="all">All</button><button data-f="type" data-v="fire">Fire</button><button data-f="type" data-v="water">Water</button><button data-f="type" data-v="earth">Earth</button><button data-f="type" data-v="dark">Dark</button><button data-f="type" data-v="light">Light</button><button data-f="type" data-v="air">Air</button><button data-f="type" data-v="physical">Physical</button>
+            <span class="filter-label">Status</span>
+            <button data-f="type" data-v="all">All</button><button data-f="type" data-v="reviewed">Reviewed</button><button data-f="type" data-v="unverified">Unverified</button>
           </div>
-          <input type="text" class="filter-search" placeholder="Filter by name…" data-f="search" value="">
+          <input type="text" class="filter-search" aria-label="Filter abilities by name" placeholder="Filter by name…" data-f="search" value="">
           <span class="result-count" id="abilCount">15 of 15</span>
         </div>
 
+        <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Ability details">
         <table class="data">
           <thead><tr>
             <th class="sortable" data-sort="name">Name</th>
-            <th class="sortable" data-sort="type">Type</th>
-            <th class="sortable num" data-sort="cost">AP</th>
-            <th class="sortable num" data-sort="range">Range</th>
-            <th class="sortable num" data-sort="damage">Damage</th>
-            <th>Effects</th>
+            <th>Base ability details</th>
           </tr></thead>
           <tbody id="abilBody">
           <tr>
             <td><a href="/abilities/bless" class="row-link">Bless</a></td>
-            <td><span class="tag light">light</span></td>
-            <td class="num">2</td>
-            <td class="num">3</td>
-            <td class="num">—</td>
-            <td><a href="/status"><span class="tag ">Cleanse</span></a> <span class="tag ">heal-5</span></td>
+            <td><small>Unverified</small></td>
           </tr>
 
           <tr>
             <td><a href="/abilities/curse-claw" class="row-link">Curse Claw</a></td>
-            <td><span class="tag dark">dark</span></td>
-            <td class="num">2</td>
-            <td class="num">1</td>
-            <td class="num">5</td>
-            <td><a href="/status"><span class="tag ">Curse</span></a></td>
+            <td><small>Unverified</small></td>
           </tr>
 
           <tr>
             <td><a href="/abilities/death-mark" class="row-link">Death Mark</a></td>
-            <td><span class="tag dark">dark</span></td>
-            <td class="num">4</td>
-            <td class="num">4</td>
-            <td class="num">—</td>
-            <td><a href="/status"><span class="tag ">Marked</span></a></td>
+            <td><small>Unverified</small></td>
           </tr>
 
           <tr>
             <td><a href="/abilities/fireball" class="row-link">Fireball</a></td>
-            <td><span class="tag fire">fire</span></td>
-            <td class="num">3</td>
-            <td class="num">3</td>
-            <td class="num">8</td>
-            <td><a href="/status"><span class="tag ">Burn</span></a></td>
+            <td><small>Unverified</small></td>
           </tr>
 
           <tr>
             <td><a href="/abilities/foresee" class="row-link">Foresee</a></td>
-            <td><span class="tag dark">dark</span></td>
-            <td class="num">4</td>
-            <td class="num">0</td>
-            <td class="num">—</td>
-            <td><a href="/status"><span class="tag ">Foresee</span></a></td>
+            <td><small>Unverified</small></td>
           </tr>
 
           <tr>
             <td><a href="/abilities/gust" class="row-link">Gust</a></td>
-            <td><span class="tag air">air</span></td>
-            <td class="num">2</td>
-            <td class="num">3</td>
-            <td class="num">5</td>
-            <td><span class="tag ">knockback-2</span></td>
+            <td>Mage &middot; Wind &middot; 3 mana &middot; Range 5 &middot; 0 direct damage &middot; Knockback 1</td>
           </tr>
 
           <tr>
             <td><a href="/abilities/heal-lick" class="row-link">Heal Lick</a></td>
-            <td><span class="tag water">water</span></td>
-            <td class="num">2</td>
-            <td class="num">1</td>
-            <td class="num">—</td>
-            <td><a href="/status"><span class="tag ">Healed</span></a></td>
+            <td><small>Unverified</small></td>
           </tr>
 
           <tr>
             <td><a href="/abilities/lucky-strike" class="row-link">Lucky Strike</a></td>
-            <td><span class="tag physical">physical</span></td>
-            <td class="num">2</td>
-            <td class="num">1</td>
-            <td class="num">6</td>
-            <td><span class="tag ">crit-100</span></td>
+            <td><small>Unverified</small></td>
           </tr>
 
           <tr>
             <td><a href="/abilities/root-bind" class="row-link">Root Bind</a></td>
-            <td><span class="tag earth">earth</span></td>
-            <td class="num">3</td>
-            <td class="num">2</td>
-            <td class="num">3</td>
-            <td><span class="tag ">root-2</span></td>
+            <td><small>Unverified</small></td>
           </tr>
 
           <tr>
             <td><a href="/abilities/shadow-step" class="row-link">Shadow Step</a></td>
-            <td><span class="tag dark">dark</span></td>
-            <td class="num">1</td>
-            <td class="num">4</td>
-            <td class="num">—</td>
-            <td><span class="tag ">stealth-1</span></td>
+            <td><small>Unverified</small></td>
           </tr>
 
           <tr>
             <td><a href="/abilities/singe" class="row-link">Singe</a></td>
-            <td><span class="tag fire">fire</span></td>
-            <td class="num">1</td>
-            <td class="num">1</td>
-            <td class="num">4</td>
-            <td><a href="/status"><span class="tag ">Burn</span></a></td>
+            <td><small>Unverified</small></td>
           </tr>
 
           <tr>
             <td><a href="/abilities/soak" class="row-link">Soak</a></td>
-            <td><span class="tag water">water</span></td>
-            <td class="num">2</td>
-            <td class="num">4</td>
-            <td class="num">2</td>
-            <td><a href="/status"><span class="tag ">Soak</span></a></td>
+            <td><small>Unverified</small></td>
           </tr>
 
           <tr>
             <td><a href="/abilities/stone-skin" class="row-link">Stone Skin</a></td>
-            <td><span class="tag earth">earth</span></td>
-            <td class="num">2</td>
-            <td class="num">0</td>
-            <td class="num">—</td>
-            <td><a href="/status"><span class="tag ">Stone Armor</span></a></td>
+            <td><small>Unverified</small></td>
           </tr>
 
           <tr>
             <td><a href="/abilities/tail-whip" class="row-link">Tail Whip</a></td>
-            <td><span class="tag physical">physical</span></td>
-            <td class="num">1</td>
-            <td class="num">1</td>
-            <td class="num">3</td>
-            <td></td>
+            <td><small>Unverified</small></td>
           </tr>
 
           <tr>
             <td><a href="/abilities/thump" class="row-link">Thump</a></td>
-            <td><span class="tag physical">physical</span></td>
-            <td class="num">2</td>
-            <td class="num">1</td>
-            <td class="num">9</td>
-            <td><span class="tag ">knockback-1</span></td>
+            <td><small>Unverified</small></td>
           </tr>
         </tbody>
         </table>
+        </div>
       </div>
 
       <div class="ad-slot ad-in-article" role="complementary" aria-label="Advertisements">
@@ -230,7 +168,7 @@
       </div>
 
     </main>
-      <aside class="right" id="rightNav"><h3>Quick Links</h3><ul><li><a href="/cats">All cats</a></li><li><a href="/classes">Classes</a></li><li><a href="/abilities">All abilities</a></li><li><a href="/mutations">Mutations</a></li><li><a href="/items">All items</a></li><li><a href="/enemies">Bestiary</a></li><li><a href="/strategies">Strategies</a></li><li><a href="/guides">Guides</a></li></ul><h3>Related</h3><ul><li><a href="/combat">Combat overview</a></li><li><a href="/status">Status effects</a></li></ul><h3>Did you know?</h3><p class="qd">Breeding power comes from stat inheritance, skill inheritance, mutations, and disorder control, not just one lucky cat.</p><h3>Contribute</h3><p class="qd">Found wrong info? Edit <code>js/data/*.js</code> in the GitHub repo and open a PR.</p>
+      <aside class="right" id="rightNav"><h3>Ability guides</h3><ul><li><a href="/abilities">Ability index</a></li><li><a href="/abilities/gust">Gust and Gust+</a></li></ul><h3>Targeting tip</h3><p class="qd">Before you cast Gust, check who stands beside the chosen tile. Your own cats can be pushed too.</p><h3>Corrections</h3><p class="qd"><a href="/contact">Report an issue</a> with the page and your game version.</p>
       <div class="ad-slot ad-rectangle" role="complementary" aria-label="Advertisements">
         <span class="ad-label">Advertisements</span>
         <ins class="adsbygoogle"

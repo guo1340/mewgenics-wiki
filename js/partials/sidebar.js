@@ -53,6 +53,17 @@
   }
 
   function renderRightNav(route, adHtml) {
+    if (route === '/abilities' || route === '/abilities/gust') {
+      return [
+        '<h3>Ability guides</h3><ul>',
+        '<li><a href="/abilities">Ability index</a></li>',
+        '<li><a href="/abilities/gust">Gust and Gust+</a></li>',
+        '</ul><h3>Targeting tip</h3>',
+        '<p class="qd">Before you cast Gust, check who stands beside the chosen tile. Your own cats can be pushed too.</p>',
+        '<h3>Corrections</h3><p class="qd"><a href="/contact">Report an issue</a> with the page and your game version.</p>',
+        adHtml || ''
+      ].join('');
+    }
     let extra = '';
     if (route.indexOf('/cats/') === 0) {
       extra = '<h3>This Cat</h3><ul>' +

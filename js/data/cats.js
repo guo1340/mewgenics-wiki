@@ -249,7 +249,6 @@
       "tt"
     ],
     "abilities": [
-      "gust",
       "shadow-step"
     ],
     "lore": "Cannot sit still. Has fallen off three different bookshelves in one combat round.",
