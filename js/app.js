@@ -1462,18 +1462,17 @@
         title: 'Privacy Policy',
         crumb: 'Privacy Policy',
         body: `
-          <p><strong>Effective date:</strong> May 8, 2026</p>
+          <p><strong>Effective date:</strong> December 18, 2026</p>
           <p>This Privacy Policy explains how GameWikiHub Mewgenics Wiki handles basic information when you visit this website.</p>
           <h3>Information we collect</h3>
-          <p>This site is a static wiki and does not require user accounts. We do not intentionally collect names, passwords, payment information, or private account details from visitors.</p>
+          <p>Reading guides requires no account. If you email us, we receive your address and the information you include so we can respond. Please leave out sensitive details.</p>
           <p>Basic technical information may be processed automatically by hosting, security, analytics, and advertising providers. This can include IP address, browser type, device type, pages visited, referring pages, approximate location, and timestamps.</p>
           <h3>Cookies and local storage</h3>
-          <p>The site may use browser storage such as <code>localStorage</code> to remember interface preferences, such as table filters. Third-party services such as analytics or advertising providers may use cookies or similar technologies according to their own policies.</p>
+          <p>The site may use browser storage such as <code>localStorage</code> to remember interface preferences, such as table filters. Clearing site data can erase your locally saved breeding log. Third-party services such as analytics or advertising providers may use cookies or similar technologies according to their own policies.</p>
           <h3>Analytics</h3>
-          <p>We may use analytics tools to understand site traffic, popular pages, search behavior, and technical issues. Analytics data is used to improve the site and prioritize wiki content.</p>
+          <p>We may use analytics tools to understand site traffic, popular pages, search behavior, and technical issues.</p>
           <h3>Advertising</h3>
-          <p>This site may use Google AdSense or other advertising providers. Advertising partners may use cookies or similar technologies to serve ads, measure ad performance, prevent fraud, and personalize or limit advertising depending on user settings and applicable law.</p>
-          <p>You can learn more about how Google uses information from sites and apps that use its services by visiting Google's privacy and advertising documentation.</p>
+          <p>Pages on this network load Google AdSense code. Google and other vendors use advertising cookies where permitted. These let Google and its partners show ads based on previous visits to this site or other websites. They may also process IP addresses and device identifiers to measure ads and detect fraud.</p><p>You can turn off personalized ads in <a href="https://www.google.com/settings/ads">Google Ads Settings</a>. This does not turn off all ads. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses site data</a> and <a href="https://optout.aboutads.info/">choices for participating third parties</a>.</p><p>You can block cookies or clear site data in your browser. Clearing data may remove saved preferences and consent choices for that site.</p>
           <h3>Third-party links</h3>
           <p>This wiki may link to external websites, stores, social platforms, developer posts, or community resources. We are not responsible for the privacy practices or content of third-party websites.</p>
           <h3>Children's privacy</h3>
