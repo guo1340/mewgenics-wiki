@@ -133,14 +133,17 @@
   {
     "id": "mossy-cloak",
     "name": "Mossy Cloak",
-    "slot": "body",
-    "rarity": "uncommon",
+    "slot": "unverified",
+    "rarity": "unverified",
     "effects": [
-      "+2 defense",
-      "Heal 1 HP per turn"
+      "Check identification"
     ],
-    "description": "Smells like a damp basement. The smell is regrowth.",
-    "drop": "Old Forest"
+    "correction": {
+      "heading": "Check the slot and the two bonuses",
+      "body": "If your cloak goes in the neck slot, look for the exact name. Thief's Cloak is a rare neck item with +10% dodge chance and +10% critical chance. A healing effect would not match that entry.",
+      "slug": "armor_sets",
+      "label": "Thief's Cloak in the equipment data"
+    }
   },
   {
     "id": "silver-whisker",
@@ -277,14 +280,17 @@
   {
     "id": "iron-collar",
     "name": "Iron Collar",
-    "slot": "neck",
-    "rarity": "uncommon",
+    "slot": "unverified",
+    "rarity": "unverified",
     "effects": [
-      "+5 defense",
-      "-1 speed"
+      "Check identification"
     ],
-    "description": "Heavy. Makes a dull clinking sound when the cat moves.",
-    "drop": "Old Forest, Mines"
+    "correction": {
+      "heading": "Identify a collar by its basic attack",
+      "body": "If the tooltip mentions Spin Attack, check Chub's Collar. That rare neck item grants one Strength and sets the basic attack to Spin Attack. A matching word in the name does not establish the same item.",
+      "slug": "neck_items",
+      "label": "Chub's Collar in the neck item data"
+    }
   },
   {
     "id": "salmon-supreme",

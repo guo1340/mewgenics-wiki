@@ -163,7 +163,7 @@
   },
   {
     "title": "Mossy Cloak",
-    "sub": "Item",
+    "sub": "Unverified item name",
     "href": "/items/mossy-cloak"
   },
   {
@@ -193,7 +193,7 @@
   },
   {
     "title": "Iron Collar",
-    "sub": "Item",
+    "sub": "Unverified item name",
     "href": "/items/iron-collar"
   },
   {
@@ -258,7 +258,7 @@
   },
   {
     "title": "Old Forest",
-    "sub": "Location",
+    "sub": "Unverified name · Act 1 routes",
     "href": "/locations/old-forest"
   },
   {

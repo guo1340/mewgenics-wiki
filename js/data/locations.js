@@ -75,20 +75,9 @@
   {
     "id": "old-forest",
     "name": "Old Forest",
-    "tier": "low",
-    "enemies": [
-      "moss-pup",
-      "cursed-crow",
-      "tree-husk"
-    ],
-    "drops": [
-      "Mossy Cloak",
-      "Iron Collar"
-    ],
-    "description": "Earth-typed biome. Damp, narrow corridors. Druid encounters can spawn rare seed items.",
-    "tips": "This biome is where many early runs collapse. Players often underestimate how tanky Tree Husks become if fights drag out. Fire damage massively speeds up clears and prevents attrition deaths.",
-    "meta": "Fire builds remain the dominant strategy here post-patch.",
-    "commonMistakes": "Players bring tanks instead of damage. Long fights here drain resources faster than they regenerate."
+    "tier": "unverified",
+    "description": "Check the two Act 1 routes from the Alley to the Caves or the Boneyard.",
+    "correction": true
   },
   {
     "id": "sunken-crypt",

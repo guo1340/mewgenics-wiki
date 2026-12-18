@@ -105,7 +105,6 @@
       crypts: '/assets/images/game/screenshots/gameplay-118.jpg'
     },
     locations: {
-      'old-forest': '/assets/images/game/biomes/alley.png',
       'ember-wastes': '/assets/images/game/screenshots/gameplay-130.jpg',
       garden: '/assets/images/game/biomes/alley.png'
     }
@@ -178,7 +177,7 @@
   /* Ad slots */
   function adSlot(format) {
     if (parseRoute() === '/abilities/bless' || (parseRoute().startsWith('/abilities/') && !lookupAbility(parseRoute().slice(11))?.sources?.length)) return '';
-    if (['/about', '/privacy-policy', '/contact', '/404.html', '/guides/genetics-guide', '/cats/sir-whiskers', '/items/cursed-idol', '/items/gravekeeper-mask'].includes(parseRoute())) return '';
+    if (['/items/iron-collar', '/items/mossy-cloak', '/locations/old-forest', '/about', '/privacy-policy', '/contact', '/404.html', '/guides/genetics-guide', '/cats/sir-whiskers', '/items/cursed-idol', '/items/gravekeeper-mask'].includes(parseRoute())) return '';
     const f = format || 'rectangle';
     const isBanner = f === 'banner';
 
@@ -998,9 +997,9 @@
         <div class="cards">
           ${D.locations.filter(l => !l.example).map(l => `
             <a class="card" href="/locations/${esc(l.id)}/">
-              ${media(l.image, l.name)}
+              ${l.correction ? '' : media(l.image, l.name)}
               <h4>${esc(l.name)} ${tag(l.tier, l.tier === 'high' ? 'epic' : (l.tier === 'mid' ? 'rare' : (l.tier === 'low' ? 'uncommon' : 'common')))}</h4>
-              <p>${esc(l.description.slice(0, 100))}…</p>
+              <p>${esc(l.description.slice(0, 100))}${l.correction ? '' : '…'}</p>
             </a>
           `).join('')}
         </div>
@@ -1012,6 +1011,25 @@
   function renderLocationDetail(id) {
     const l = lookupLocation(id);
     if (!l) return render404(id);
+    if (l.correction) {
+      main.innerHTML = `
+        <article class="page">
+          <div class="breadcrumb"><a href="/locations/">Locations</a> / Old Forest</div>
+          <h1>Old Forest (unverified)</h1>
+          <p>We could not match Old Forest to a chapter in the published adventure map. We withdrew the earlier enemy list, drop locations and fire strategy. If you are planning Act 1, choose your route by the chapter you want to reach.</p>
+          <h2>Which way from the Alley?</h2>
+          <ul>
+            <li><strong>For the Caves</strong>, take the Sewers branch. Defeat the final boss of the Alley to unlock the Sewers, then complete the Sewers to unlock the Caves.</li>
+            <li><strong>For the Boneyard</strong>, clear the hard path in the Alley to unlock the Junkyard. Beat the Junkyard to unlock the Boneyard.</li>
+          </ul>
+          <h2>Cleared the Caves but still missing Act 2?</h2>
+          <p>Check whether you have completed the Boneyard as well. Act 2 requires both third chapters. If you have only completed the Caves, plan your next trip through the Junkyard. If you have only completed the Boneyard, take the Sewers route.</p>
+          <h2>Check your map</h2>
+          <p>Compare the <a href="https://mewgenics.wiki.gg/wiki/Chapters">chapter map and Act 2 requirements</a> with the <a href="https://mewgenics.wiki.gg/wiki/Sewers">Sewers</a>, <a href="https://mewgenics.wiki.gg/wiki/Caves">Caves</a>, <a href="https://mewgenics.wiki.gg/wiki/Junkyard">Junkyard</a> and <a href="https://mewgenics.wiki.gg/wiki/Boneyard">Boneyard</a> entries.</p>
+          <p>If your map shows Old Forest, <a href="/contact/">send the chapter name</a> with your game version, language and mod list. Correction published 2026-12-18.</p>
+        </article>`;
+      return;
+    }
     if (l.example) return renderBattleExample(l.example, (l.example.subject || l.name) + ' · ' + l.example.topic, 'Locations', 'locations');
     main.innerHTML = `
       ${adSlot('banner')}
