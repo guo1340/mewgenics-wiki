@@ -1489,14 +1489,19 @@
     {
       "id": "ember-charm",
       "name": "Ember Charm",
-      "slot": "neck",
-      "rarity": "rare",
+      "slot": "unverified",
+      "rarity": "unverified",
       "effects": [
-        "+20% fire damage",
-        "Immune to Burn"
+        "Check identification"
       ],
-      "description": "A tiny charm shaped like a flame. Warm even in winter.",
-      "drop": "Ember Wastes"
+      "correction": {
+        "heading": "Does Ember protect the wearer?",
+        "body": "Look for Ember in the trinket slot. This uncommon item adds 1 damage and 1 Burn to Fire Element attacks. If you want protection, check your active set bonus before stepping into danger. Fire immunity appears under the Molten set bonus. The Ember tooltip alone gives you no reason to expect it.",
+        "slug": "trinkets",
+        "label": "Ember in the trinket data",
+        "more": "Ember",
+        "link": "Ember and the Molten bonus"
+      }
     },
     {
       "id": "tide-charm",
@@ -1636,13 +1641,21 @@
     {
       "id": "phoenix-feather",
       "name": "Phoenix Feather",
-      "slot": "held",
-      "rarity": "legendary",
+      "slot": "unverified",
+      "rarity": "unverified",
       "effects": [
-        "Revive once at 50% HP"
+        "Check identification"
       ],
-      "description": "A feather that has already burned. Once.",
-      "drop": "Ember Wastes — boss only"
+      "correction": {
+        "heading": "Which tooltip mentions revival?",
+        "body": "Read the slot before you equip anything. Phoenix Necklace goes on the neck and gives Speed and Charge when movement ends. The half-health revival text appears on Brain Maggot, a cursed head item that costs 3 Intelligence. Once equipped, it cannot be removed normally. If you want to keep that slot free, check the curse before committing.",
+        "slug": "parasites",
+        "label": "Brain Maggot in the parasite data",
+        "more": "Phoenix_Necklace",
+        "link": "Phoenix Necklace effects",
+        "second": "Brain_Maggot",
+        "secondLabel": "Brain Maggot and its curse"
+      }
     },
     {
       "id": "whisker-of-the-empress",
@@ -1931,7 +1944,7 @@
     },
     {
       "title": "Ember Charm",
-      "sub": "Item",
+      "sub": "Unverified item name",
       "href": "/items/ember-charm"
     },
     {
@@ -1961,7 +1974,7 @@
     },
     {
       "title": "Phoenix Feather",
-      "sub": "Item",
+      "sub": "Unverified item name",
       "href": "/items/phoenix-feather"
     },
     {

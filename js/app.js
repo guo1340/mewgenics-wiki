@@ -83,12 +83,10 @@
       'cursed-idol': '/assets/images/game/items/alien-blaster.svg',
       'mossy-cloak': '/assets/images/game/items/snakeskin-hat.svg',
       'silver-whisker': '/assets/images/game/items/rifle.svg',
-      'ember-charm': '/assets/images/game/items/air-horn.svg',
       'gravekeeper-mask': '/assets/images/game/items/snakeskin-hat.svg',
       'feather-bow': '/assets/images/game/items/rifle.svg',
       'iron-collar': '/assets/images/game/items/snakeskin-hat.svg',
       'salmon-supreme': '/assets/images/game/items/snack.svg',
-      'phoenix-feather': '/assets/images/game/items/air-horn.svg'
     },
     enemies: {
     },
@@ -171,7 +169,7 @@
   /* Ad slots */
   function adSlot(format) {
     if (parseRoute() === '/abilities/bless' || (parseRoute().startsWith('/abilities/') && !lookupAbility(parseRoute().slice(11))?.sources?.length)) return '';
-    if (['/biomes/crypts', '/locations/ember-wastes', '/enemies/sand-wyrm', '/locations/garden', '/enemies/tree-husk', '/enemies/moss-pup', '/items/iron-collar', '/items/mossy-cloak', '/locations/old-forest', '/about', '/privacy-policy', '/contact', '/404.html', '/guides/genetics-guide', '/cats/sir-whiskers', '/items/cursed-idol', '/items/gravekeeper-mask'].includes(parseRoute())) return '';
+    if (['/items/ember-charm', '/items/phoenix-feather', '/biomes/crypts', '/locations/ember-wastes', '/enemies/sand-wyrm', '/locations/garden', '/enemies/tree-husk', '/enemies/moss-pup', '/items/iron-collar', '/items/mossy-cloak', '/locations/old-forest', '/about', '/privacy-policy', '/contact', '/404.html', '/guides/genetics-guide', '/cats/sir-whiskers', '/items/cursed-idol', '/items/gravekeeper-mask'].includes(parseRoute())) return '';
     const f = format || 'rectangle';
     const isBanner = f === 'banner';
 
@@ -740,19 +738,34 @@
      ITEMS
      ============================================================ */
   function renderItemsList() {
-    const stateKey = 'items-filters';
+    const stateKey = 'items-filters-v2';
     const state = loadState(stateKey, { slot: 'all', rarity: 'all', search: '', sort: 'name', dir: 'asc' });
 
-    const slots = ['all', ...new Set(D.items.map(i => i.slot))];
+    const items = D.items.map(i => i.example ? i : {
+      id: i.id, name: i.name, slot: 'unverified', rarity: 'unverified',
+      effects: [i.correction ? 'See correction' : 'Awaiting review']
+    });
+    const slots = ['all', ...new Set(items.map(i => i.slot))];
+    const rarities = ['all', ...new Set(items.map(i => i.rarity))];
+    const itemRows = rows => rows.map(i => `
+          <tr>
+            <td><a href="/items/${esc(i.id)}/" class="row-link">${esc(i.name)}</a></td>
+            <td>${tag(i.slot)}</td>
+            <td>${tag(i.rarity, i.rarity)}</td>
+            <td>${i.effects.map(e => `<span class="chip">${esc(e)}</span>`).join(' ')}</td>
+          </tr>`).join('');
 
     main.innerHTML = `
       ${adSlot('banner')}
       <div class="page">
         <h1>Items</h1>
         <div class="breadcrumb">Home / Items</div>
-        <p>Check <a href="/items/whisker-of-the-empress/">Radar Dish targeting</a>, compare <a href="/items/catnip/">Small Catnip Baggy mana gains</a> or see <a href="/items/tide-charm/">when Water Feeder applies Wet</a>.</p>
-        <p class="callout warn">Only those three guides have been checked. The other item names, effects and rarities in this list are unverified.</p>
-
+        <h2>Which cat needs the item?</h2>
+        <p>If a cat is short of mana, check <a href="/items/catnip/">Small Catnip Baggy</a>. Its single use gives 7 mana. A cat with 3 mana can reach a cost of 10 if it can hold that much and has no other modifiers.</p>
+        <p>For the neck slot, choose between <a href="/items/whisker-of-the-empress/">Radar Dish</a> and <a href="/items/tide-charm/">Water Feeder</a>. The dish marks a random enemy, so plan for a different target if you need one particular enemy marked. The feeder gives the wearer Health Regen and applies Wet at the start of its turn.</p>
+        <p class="callout warn">This partial list shows stats only for those three items. An unverified name links to a correction or an older page awaiting review. Check the tooltip in your game before relying on it.</p>
+        <p>Compare the <a href="https://mewgenics.wiki.gg/wiki/Small_Catnip_Baggy">consumable</a>, <a href="https://mewgenics.wiki.gg/wiki/Radar_Dish">dish</a> and <a href="https://mewgenics.wiki.gg/wiki/Water_Feeder">feeder</a> records or <a href="/contact/">report a correction</a>.</p>
+        ${window.__GW_PRERENDER__ ? '' : `
         <div class="toolbar" id="itemsTb">
           <div class="filter-group">
             <span class="filter-label">Slot</span>
@@ -760,12 +773,11 @@
           </div>
           <div class="filter-group">
             <span class="filter-label">Rarity</span>
-            ${['all','common','uncommon','rare','epic','legendary'].map(t => `<button data-f="rarity" data-v="${t}">${titleCase(t)}</button>`).join('')}
+            ${rarities.map(t => `<button data-f="rarity" data-v="${t}">${titleCase(t)}</button>`).join('')}
           </div>
-          <input type="text" class="filter-search" placeholder="Filter by name…" data-f="search" value="${esc(state.search)}">
+          <input type="text" aria-label="Filter items by name" class="filter-search" placeholder="Filter by name…" data-f="search" value="${esc(state.search)}">
           <span class="result-count" id="itemsCount"></span>
-        </div>
-
+        </div>`}
         <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Item list"><table class="data">
           <thead><tr>
             <th class="sortable" data-sort="name">Name</th>
@@ -773,7 +785,7 @@
             <th class="sortable" data-sort="rarity">Rarity</th>
             <th>Effects</th>
           </tr></thead>
-          <tbody id="itemsBody"></tbody>
+          <tbody id="itemsBody">${itemRows(items)}</tbody>
         </table></div>
       </div>
       ${adSlot('in-article')}
@@ -781,7 +793,7 @@
 
     function applyAndRender() {
       saveState(stateKey, state);
-      let rows = D.items.slice();
+      let rows = items.slice();
       if (state.slot !== 'all')   rows = rows.filter(i => i.slot === state.slot);
       if (state.rarity !== 'all') rows = rows.filter(i => i.rarity === state.rarity);
       if (state.search) {
@@ -799,14 +811,7 @@
 
       $('#itemsBody').innerHTML = rows.length === 0
         ? `<tr><td colspan="4"><div class="empty-result">No items match.</div></td></tr>`
-        : rows.map(i => `
-          <tr>
-            <td><a href="/items/${esc(i.id)}/" class="row-link">${esc(i.name)}</a></td>
-            <td>${tag(i.slot)}</td>
-            <td>${tag(i.rarity, i.rarity)}</td>
-            <td>${(i.effects || []).map(e => `<span class="chip">${esc(e)}</span>`).join(' ')}</td>
-          </tr>
-        `).join('');
+        : itemRows(rows);
 
       $('#itemsCount').textContent = `${rows.length} of ${D.items.length}`;
       document.querySelectorAll('#itemsTb [data-f="slot"]').forEach(b => b.classList.toggle('active', b.dataset.v === state.slot));
@@ -844,7 +849,7 @@
           <p>We withdrew the earlier stats and drop location. We could not match this exact name to an entry in the published item records. Do not plan a farming route around it.</p>
           <h2>${esc(c.heading)}</h2>
           <p>${esc(c.body)}</p>
-          <p><a href="https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/items/${esc(c.slug)}">${esc(c.label)}</a> · <a href="https://mewgenics.wiki.gg/wiki/Items">Item list</a></p>
+          <p><a href="https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/items/${esc(c.slug)}">${esc(c.label)}</a>${c.more ? ` · <a href="https://mewgenics.wiki.gg/wiki/${esc(c.more)}">${esc(c.link)}</a>` : ''}${c.second ? ` · <a href="https://mewgenics.wiki.gg/wiki/${esc(c.second)}">${esc(c.secondLabel)}</a>` : ''} · <a href="https://mewgenics.wiki.gg/wiki/Items">Item list</a></p>
           <p>If your game shows this exact name, please <a href="/contact/">report the full tooltip</a> with the game version, language and any active mods.</p>
           <p>Correction published 2026-12-18.</p>
         </article>`;

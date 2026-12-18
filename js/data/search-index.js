@@ -173,7 +173,7 @@
   },
   {
     "title": "Ember Charm",
-    "sub": "Item",
+    "sub": "Unverified item name",
     "href": "/items/ember-charm"
   },
   {
@@ -203,7 +203,7 @@
   },
   {
     "title": "Phoenix Feather",
-    "sub": "Item",
+    "sub": "Unverified item name",
     "href": "/items/phoenix-feather"
   },
   {
