@@ -130,7 +130,7 @@ function routeInfo(route) {
     '/cats': ['Mewgenics Cats - Mana, Turn Order and Healing Examples', 'Use your own cat’s stats to plan a spell, compare turn order, check Burn damage or work out how much HP returns after battle.'],
     '/abilities': ['Abilities - Mewgenics Wiki', 'Compare Fire Blast damage, Tail Whip reach, Gust targeting and Shadowstep movement. Filter reviewed guides and unverified names.'],
     '/items': ['Items - Mewgenics Wiki', 'Compare Radar Dish targeting, Water Feeder timing and Catnip mana gains. Filter equipment by name, slot or rarity. Older entries are awaiting review.'],
-    '/enemies': ['Enemies - Mewgenics Wiki', 'Plan for a dash, counterattack, explosion or teleport with five battle examples. Older enemy profiles are awaiting review.'],
+    '/enemies': ['Enemies - Mewgenics Wiki', 'Plan for a dash, counterattack, explosion or teleport with five battle examples. Check creature size and identify unconfirmed names.'],
     '/locations': ['Locations - Mewgenics Wiki', 'Choose how to handle Butch on The Path or check your Sealed Crypt progress in the Boneyard. Older location entries are awaiting review.'],
     '/classes': ['Classes - Mewgenics Wiki', 'Class roles, strengths, weaknesses, and build notes.'],
     '/mutations': ['Mutations - Mewgenics Wiki', 'Mutation index with body-part effects and breeding notes.'],
@@ -168,6 +168,7 @@ function routeInfo(route) {
     if (['cats', 'enemies', 'items', 'locations'].includes(section) && item?.example) {
       return [`${item.example.subject || item.name} · ${item.example.topic} - Mewgenics Wiki`, item.example.summary];
     }
+    if (section === 'enemies' && item?.correction) return [item.name + ' (unverified) - Mewgenics Wiki', item.correction.heading + ' The old stats and drops have been withdrawn.'];
     if (section === 'locations' && item?.correction) return [item.name + ' (unverified) - Mewgenics Wiki', item.description];
     if (section === 'items' && item?.correction) return [item.name + ' (unverified) - Mewgenics Wiki', item.correction.heading + '. The earlier drop claim has been withdrawn.'];
     if (section === 'mutations' && id === 'rat-tail') return ['Rat Tail Mutation or Trinket? - Mewgenics Wiki', item.effect];
@@ -219,7 +220,7 @@ function buildPage(template, route) {
     html = html.replace('</head>', '  <link rel="stylesheet" href="/css/breeding-log.css" />\n  </head>');
     html = html.replace('</body>', '  <script defer src="/js/breeding-log.js"></script>\n  </body>');
   }
-  if (['/items/iron-collar', '/items/mossy-cloak', '/locations/old-forest', '/about', '/privacy-policy', '/contact', '/guides/genetics-guide', '/abilities/bless', '/cats/sir-whiskers', '/items/cursed-idol', '/items/gravekeeper-mask'].includes(route) ||
+  if (['/enemies/tree-husk', '/enemies/moss-pup', '/items/iron-collar', '/items/mossy-cloak', '/locations/old-forest', '/about', '/privacy-policy', '/contact', '/guides/genetics-guide', '/abilities/bless', '/cats/sir-whiskers', '/items/cursed-idol', '/items/gravekeeper-mask'].includes(route) ||
       (route.startsWith('/abilities/') && !D.abilities.find(a => a.id === route.slice(11))?.sources?.length)) {
     html = html.replace(/<script\s+async\s+src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[^"]*"[^>]*><\/script>/, '');
   }
@@ -263,7 +264,7 @@ function writeSitemap(allRoutes) {
     '/enemies/rat', '/enemies/moss-pup', '/cats/box',
     '/status', '/strategies/burn-stack', '/guides/beginner-guide', '/guides/genetics-guide', '/guides', '/cats/sprinkles', '/items/tide-charm', '/items', '/enemies/fire-imp',
     '/cats', '/cats/mossback', '/cats/oracle', '/cats/mittens', '/cats/biscuit', '/strategies', '/strategies/shadow-flank', '/cats/tornado', '/cats/phantom', '/cats/rustback', '/cats/goldie', '/cats/midnight', '/cats/sir-whiskers']);
-  const revised = new Set(['/items/iron-collar', '/items/mossy-cloak', '/locations/old-forest', '/locations', '/items/cursed-idol', '/items/gravekeeper-mask', '/items', '/mutations/rat-tail', '/mutations', '/abilities/bless', '/abilities', '/guides/genetics-guide', '/strategies', '/strategies/mark-and-execute', '/strategies/rooted-tank',
+  const revised = new Set(['/enemies/tree-husk', '/enemies/moss-pup', '/items/iron-collar', '/items/mossy-cloak', '/locations/old-forest', '/locations', '/items/cursed-idol', '/items/gravekeeper-mask', '/items', '/mutations/rat-tail', '/mutations', '/abilities/bless', '/abilities', '/guides/genetics-guide', '/strategies', '/strategies/mark-and-execute', '/strategies/rooted-tank',
     '/items', '/items/whisker-of-the-empress', '/enemies', '/enemies/crypt-king',
     '/locations', '/locations/sunken-crypt', '/cats', '/cats/rustback',
     '/enemies/rat', '/enemies/cursed-crow', '/enemies/ghost-cat']);

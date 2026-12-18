@@ -238,24 +238,23 @@
   {
     "id": "tree-husk",
     "name": "Tree Husk",
-    "type": "earth",
-    "hp": 45,
-    "speed": 2,
-    "threat": "high",
-    "attacks": [
-      "Slam (8 dmg)",
-      "Root (applies Root)"
-    ],
-    "drops": [
-      "Bark Plate",
-      "Mossy Cloak (rare)"
-    ],
-    "tactics": "This enemy kills more new runs than most bosses. The danger is not burst damage — it is getting locked into long fights where Root prevents repositioning. Fire comps destroy it quickly before the sustain becomes overwhelming.",
-    "community": "Community considers this the \"tutorial's final exam.\" Players underestimate it because it looks slow.",
-    "commonMistakes": "Bringing defensive builds makes fights drag out. Offense wins against Tree Husk.",
-    "locations": [
-      "old-forest"
-    ]
+    "threat": "unverified",
+    "correction": {
+      "heading": "Did you encounter a Husk in The End?",
+      "body": "The enemy named Husk uses a multi-hit melee attack. Other living Husks can add hits. If you are choosing between spending an attack on a Husk and walking past a group, check how many are still alive before you risk the melee attack.",
+      "question": "Check the tile after a kill",
+      "advice": "A defeated Husk turns into an Edema. Watch its transformation timer. If it reaches zero, another Husk appears. Destroying the Edema before then prevents that transformation. If you finish it from melee range, it tries to spawn thorny tumors around the killer. The projectile can be blocked, so check the surrounding tiles again after the hit.",
+      "sources": [
+        [
+          "Husk",
+          "Husk attacks and transformation"
+        ],
+        [
+          "Edema",
+          "Edema timer and death effect"
+        ]
+      ]
+    }
   },
   {
     "id": "ghost-cat",
@@ -354,20 +353,23 @@
   {
     "id": "moss-pup",
     "name": "Moss Pup",
-    "type": "earth",
-    "hp": 12,
-    "speed": 4,
-    "threat": "low",
-    "attacks": [
-      "Tackle (3 dmg)"
-    ],
-    "drops": [
-      "Moss Tuft"
-    ],
-    "tactics": "Mostly harmless solo. Tutorial-tier.",
-    "locations": [
-      "old-forest"
-    ]
+    "threat": "unverified",
+    "correction": {
+      "heading": "Check the enemy type before approaching",
+      "body": "If the name is unclear, compare the exact label with the list of Dog type units. It includes Half-Dog and Turtle. A resemblance to a pup does not identify a unit or establish how hard it hits.",
+      "question": "Can you move through it?",
+      "advice": "Count the squares the enemy occupies. A two-by-two enemy covers four tiles and counts as large. Trample cannot move you through a large enemy. Choose a route around it. Even a one-tile target can block this plan if it is immune to knockback.",
+      "sources": [
+        [
+          "Category:Dog_type_units",
+          "Dog type unit list"
+        ],
+        [
+          "Trample",
+          "Trample restrictions"
+        ]
+      ]
+    }
   },
   {
     "id": "crypt-king",

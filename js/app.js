@@ -91,9 +91,7 @@
       'phoenix-feather': '/assets/images/game/items/air-horn.svg'
     },
     enemies: {
-      'tree-husk': '/assets/images/game/enemies/amoeba.png',
       'sand-wyrm': '/assets/images/game/enemies/amoeba.png',
-      'moss-pup': '/assets/images/game/enemies/amoeba.png'
     },
     biomes: {
       alley: '/assets/images/game/biomes/alley.png',
@@ -177,7 +175,7 @@
   /* Ad slots */
   function adSlot(format) {
     if (parseRoute() === '/abilities/bless' || (parseRoute().startsWith('/abilities/') && !lookupAbility(parseRoute().slice(11))?.sources?.length)) return '';
-    if (['/items/iron-collar', '/items/mossy-cloak', '/locations/old-forest', '/about', '/privacy-policy', '/contact', '/404.html', '/guides/genetics-guide', '/cats/sir-whiskers', '/items/cursed-idol', '/items/gravekeeper-mask'].includes(parseRoute())) return '';
+    if (['/enemies/tree-husk', '/enemies/moss-pup', '/items/iron-collar', '/items/mossy-cloak', '/locations/old-forest', '/about', '/privacy-policy', '/contact', '/404.html', '/guides/genetics-guide', '/cats/sir-whiskers', '/items/cursed-idol', '/items/gravekeeper-mask'].includes(parseRoute())) return '';
     const f = format || 'rectangle';
     const isBanner = f === 'banner';
 
@@ -894,38 +892,24 @@
       <div class="page">
         <h1>Bestiary</h1>
         <div class="breadcrumb">Home / Enemies</div>
+        <h2>Check your next move</h2>
+        <p>Read the enemy name and check the space it occupies. A large enemy covering two by two or three by three tiles blocks Trample. For a smaller target, check for knockback immunity before planning a path through it.</p>
+        <p>When the same enemy looks different, check for a Champion or Elite variant before relying on its usual stats. See <a href="https://mewgenics.wiki.gg/wiki/Enemies">enemy sizes and variants</a> and <a href="https://mewgenics.wiki.gg/wiki/Trample">Trample restrictions</a>.</p>
         <h2>Battle examples</h2>
         <div class="cards">
           ${D.enemies.filter(e => e.example).map(e => `
             <a class="card" href="/enemies/${esc(e.id)}/">
-              <h4>${esc(e.name)} · ${esc(e.example.topic)}</h4>
-              <p>${esc(e.example.summary)}</p>
+              <h4>${esc(e.name)}</h4>
+              <p>${esc(e.example.topic)}</p>
             </a>`).join('')}
         </div>
-        <h2>Older profiles awaiting review</h2>
-        <p class="callout warn">The enemy names, stats and locations in this table are unverified. Check your in-game tooltip before planning a fight.</p>
-        <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Unverified enemy profiles">
-        <table class="data">
-          <thead><tr>
-            <th>Enemy</th><th>Type</th><th class="num">HP</th><th class="num">Speed</th><th>Threat</th><th>Found in</th>
-          </tr></thead>
-          <tbody>
-            ${D.enemies.filter(e => !e.example).map(e => `
-              <tr>
-                <td><a href="/enemies/${esc(e.id)}/" class="row-link">${esc(e.name)}</a></td>
-                <td>${tag(e.type, e.type)}</td>
-                <td class="num">${e.hp}</td>
-                <td class="num">${e.speed}</td>
-                <td>${tag(e.threat, e.threat === 'boss' ? 'legendary' : (e.threat === 'high' ? 'epic' : (e.threat === 'medium' ? 'uncommon' : 'common')))}</td>
-                <td>${(e.locations || []).map(l => {
-                  const loc = lookupLocation(l);
-                  return loc ? `<a href="/locations/${esc(loc.id)}/">${esc(loc.name)}</a>` : esc(l);
-                }).join(', ')}</td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
-        </div>
+        <h2>Unverified names</h2>
+        <p>We could not confirm these names in the enemy list. Check your game before using an older profile. The first two links below explain corrections.</p>
+        <ul>
+          <li><a href="/enemies/tree-husk/">Tree Husk</a> · Check the Husk and Edema cycle</li>
+          <li><a href="/enemies/moss-pup/">Moss Pup</a> · Check the unit type and footprint</li>
+          <li><a href="/enemies/sand-wyrm/">Sand Wyrm</a> · Awaiting review</li>
+        </ul>
       </div>
       ${adSlot('in-article')}
     `;
@@ -934,6 +918,26 @@
   function renderEnemyDetail(id) {
     const e = lookupEnemy(id);
     if (!e) return render404(id);
+    if (e.correction) {
+      const c = e.correction;
+      main.innerHTML = `
+        <article class="page">
+          <div class="breadcrumb"><a href="/enemies/">Bestiary</a> / ${esc(e.name)}</div>
+          <h1>${esc(e.name)} (unverified)</h1>
+          <p>We withdrew this profile’s stats, location, combat advice and drops. We could not match its name to an enemy in the published records. The following checks do not assume an alias.</p>
+          <h2>${esc(c.heading)}</h2>
+          <p>${esc(c.body)}</p>
+          <h2>${esc(c.question)}</h2>
+          <p>${esc(c.advice)}</p>
+          <h2>Check the records</h2>
+          <ul>
+            ${c.sources.map(([key,label]) => `<li><a href="https://mewgenics.wiki.gg/wiki/${esc(key)}">${esc(label)}</a></li>`).join('')}
+            <li><a href="https://mewgenics.wiki.gg/wiki/Enemies">Enemy list and sizes</a></li>
+          </ul>
+          <p>If your game shows this name, <a href="/contact/">report the exact tooltip</a> with the chapter, version, language and mod list. Correction published 2026-12-18.</p>
+        </article>`;
+      return;
+    }
     if (e.example) return renderBattleExample(e.example, e.name + ' · ' + e.example.topic, 'Enemies', 'enemies');
     main.innerHTML = `
       ${adSlot('banner')}

@@ -1986,7 +1986,7 @@
     },
     {
       "title": "Tree Husk",
-      "sub": "Enemy",
+      "sub": "Unverified enemy name",
       "href": "/enemies/tree-husk"
     },
     {
@@ -2001,7 +2001,7 @@
     },
     {
       "title": "Moss Pup",
-      "sub": "Enemy",
+      "sub": "Unverified enemy name",
       "href": "/enemies/moss-pup"
     },
     {
