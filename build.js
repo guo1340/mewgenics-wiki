@@ -193,6 +193,7 @@ function headBlock(route) {
   return [
     `<title>${escText(title)}</title>`,
     `<meta name="description" content="${escAttr(description)}" />`,
+    ...(D.correctionRoutes.has(route) ? ['<meta name="robots" content="noindex, follow" />'] : []),
     `<link rel="canonical" href="${escAttr(canonical)}" />`,
     `<meta property="og:site_name" content="Mewgenics Wiki" />`,
     `<meta property="og:title" content="${escAttr(title)}" />`,
@@ -286,7 +287,13 @@ function run() {
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, buildPage(template, route), 'utf8');
   });
-  writeSitemap(allRoutes);
+  for (const route of D.correctionRoutes) {
+    if (!allRoutes.includes(route)) throw new Error('Unknown correction route ' + route);
+  }
+  if (D.searchIndex.some(row => D.correctionRoutes.has(row.href.replace(/\/$/, '')))) {
+    throw new Error('Correction notice in search index');
+  }
+  writeSitemap(allRoutes.filter(route => !D.correctionRoutes.has(route)));
   console.log('Static prerender complete: ' + allRoutes.length + ' HTML files generated.');
 }
 

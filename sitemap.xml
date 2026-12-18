@@ -199,49 +199,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://mewgenics.gamewikihub.com/abilities/singe/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://mewgenics.gamewikihub.com/abilities/heal-lick/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://mewgenics.gamewikihub.com/abilities/soak/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://mewgenics.gamewikihub.com/abilities/stone-skin/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://mewgenics.gamewikihub.com/abilities/thump/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://mewgenics.gamewikihub.com/abilities/shadow-step/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://mewgenics.gamewikihub.com/abilities/curse-claw/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://mewgenics.gamewikihub.com/abilities/lucky-strike/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -255,24 +213,6 @@
   <url>
     <loc>https://mewgenics.gamewikihub.com/abilities/bless/</loc>
     <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://mewgenics.gamewikihub.com/abilities/root-bind/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://mewgenics.gamewikihub.com/abilities/foresee/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://mewgenics.gamewikihub.com/abilities/death-mark/</loc>
-    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -307,26 +247,8 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://mewgenics.gamewikihub.com/items/cursed-idol/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://mewgenics.gamewikihub.com/items/mossy-cloak/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://mewgenics.gamewikihub.com/items/silver-whisker/</loc>
     <lastmod>2026-06-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://mewgenics.gamewikihub.com/items/ember-charm/</loc>
-    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -337,32 +259,14 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://mewgenics.gamewikihub.com/items/gravekeeper-mask/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://mewgenics.gamewikihub.com/items/feather-bow/</loc>
     <lastmod>2026-06-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://mewgenics.gamewikihub.com/items/iron-collar/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://mewgenics.gamewikihub.com/items/salmon-supreme/</loc>
     <lastmod>2026-06-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://mewgenics.gamewikihub.com/items/phoenix-feather/</loc>
-    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -391,25 +295,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://mewgenics.gamewikihub.com/enemies/tree-husk/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://mewgenics.gamewikihub.com/enemies/ghost-cat/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://mewgenics.gamewikihub.com/enemies/sand-wyrm/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://mewgenics.gamewikihub.com/enemies/moss-pup/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -427,25 +313,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://mewgenics.gamewikihub.com/locations/old-forest/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://mewgenics.gamewikihub.com/locations/sunken-crypt/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://mewgenics.gamewikihub.com/locations/ember-wastes/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://mewgenics.gamewikihub.com/locations/garden/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -579,12 +447,6 @@
   <url>
     <loc>https://mewgenics.gamewikihub.com/biomes/desert/</loc>
     <lastmod>2026-06-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://mewgenics.gamewikihub.com/biomes/crypts/</loc>
-    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>

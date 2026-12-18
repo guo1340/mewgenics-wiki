@@ -1,5 +1,32 @@
 (function(root){
   root.WikiData = root.WikiData || {};
+  // Keep corrections accessible by their original URLs. On re-verification,
+  // remove the route here and restore its entry in both search indexes.
+  root.WikiData.correctionRoutes = new Set([
+    "/abilities/curse-claw",
+    "/abilities/death-mark",
+    "/abilities/foresee",
+    "/abilities/heal-lick",
+    "/abilities/lucky-strike",
+    "/abilities/root-bind",
+    "/abilities/singe",
+    "/abilities/soak",
+    "/abilities/stone-skin",
+    "/abilities/thump",
+    "/biomes/crypts",
+    "/enemies/moss-pup",
+    "/enemies/sand-wyrm",
+    "/enemies/tree-husk",
+    "/items/cursed-idol",
+    "/items/ember-charm",
+    "/items/gravekeeper-mask",
+    "/items/iron-collar",
+    "/items/mossy-cloak",
+    "/items/phoenix-feather",
+    "/locations/ember-wastes",
+    "/locations/garden",
+    "/locations/old-forest"
+  ]);
   if (typeof require === 'function' && typeof module !== 'undefined' && module.exports) {
     root.__GW_PRERENDER__ = true;
     require('./data/core.js');
@@ -1822,44 +1849,9 @@
       "href": "/abilities/fireball"
     },
     {
-      "title": "Singe",
-      "sub": "Unverified",
-      "href": "/abilities/singe"
-    },
-    {
-      "title": "Heal Lick",
-      "sub": "Unverified",
-      "href": "/abilities/heal-lick"
-    },
-    {
-      "title": "Soak",
-      "sub": "Unverified",
-      "href": "/abilities/soak"
-    },
-    {
-      "title": "Stone Skin",
-      "sub": "Unverified",
-      "href": "/abilities/stone-skin"
-    },
-    {
-      "title": "Thump",
-      "sub": "Unverified",
-      "href": "/abilities/thump"
-    },
-    {
       "title": "Shadowstep (Shadow Step, ZIP!)",
       "sub": "Ability",
       "href": "/abilities/shadow-step"
-    },
-    {
-      "title": "Curse Claw",
-      "sub": "Unverified",
-      "href": "/abilities/curse-claw"
-    },
-    {
-      "title": "Lucky Strike",
-      "sub": "Unverified",
-      "href": "/abilities/lucky-strike"
     },
     {
       "title": "Gust",
@@ -1870,21 +1862,6 @@
       "title": "Bless",
       "sub": "Enemy actions · Shield or Damage Up",
       "href": "/abilities/bless"
-    },
-    {
-      "title": "Root Bind",
-      "sub": "Unverified",
-      "href": "/abilities/root-bind"
-    },
-    {
-      "title": "Foresee",
-      "sub": "Unverified",
-      "href": "/abilities/foresee"
-    },
-    {
-      "title": "Death Mark",
-      "sub": "Unverified",
-      "href": "/abilities/death-mark"
     },
     {
       "title": "Tail Whip",
@@ -1912,24 +1889,9 @@
       "href": "/items/catnip/"
     },
     {
-      "title": "Cursed Idol",
-      "sub": "Unverified item name",
-      "href": "/items/cursed-idol"
-    },
-    {
-      "title": "Mossy Cloak",
-      "sub": "Unverified item name",
-      "href": "/items/mossy-cloak"
-    },
-    {
       "title": "Silver Whisker",
       "sub": "Item",
       "href": "/items/silver-whisker"
-    },
-    {
-      "title": "Ember Charm",
-      "sub": "Unverified item name",
-      "href": "/items/ember-charm"
     },
     {
       "title": "Water Feeder",
@@ -1937,29 +1899,14 @@
       "href": "/items/tide-charm/"
     },
     {
-      "title": "Gravekeeper Mask",
-      "sub": "Unverified item name",
-      "href": "/items/gravekeeper-mask"
-    },
-    {
       "title": "Feather Bow",
       "sub": "Item",
       "href": "/items/feather-bow"
     },
     {
-      "title": "Iron Collar",
-      "sub": "Unverified item name",
-      "href": "/items/iron-collar"
-    },
-    {
       "title": "Salmon Supreme",
       "sub": "Item",
       "href": "/items/salmon-supreme"
-    },
-    {
-      "title": "Phoenix Feather",
-      "sub": "Unverified item name",
-      "href": "/items/phoenix-feather"
     },
     {
       "title": "Radar Dish",
@@ -1982,24 +1929,9 @@
       "href": "/enemies/fire-imp/"
     },
     {
-      "title": "Tree Husk",
-      "sub": "Unverified enemy name",
-      "href": "/enemies/tree-husk"
-    },
-    {
       "title": "Shade Cat",
       "sub": "Ghost Cat correction · teleports and backstabs",
       "href": "/enemies/ghost-cat/"
-    },
-    {
-      "title": "Sand Wyrm",
-      "sub": "Unverified enemy name",
-      "href": "/enemies/sand-wyrm"
-    },
-    {
-      "title": "Moss Pup",
-      "sub": "Unverified enemy name",
-      "href": "/enemies/moss-pup"
     },
     {
       "title": "Dybbuk",
@@ -2012,24 +1944,9 @@
       "href": "/locations/backyard/"
     },
     {
-      "title": "Old Forest",
-      "sub": "Unverified name · Act 1 routes",
-      "href": "/locations/old-forest"
-    },
-    {
       "title": "Sealed Crypt",
       "sub": "Boneyard · Sunken Crypt correction",
       "href": "/locations/sunken-crypt/"
-    },
-    {
-      "title": "Ember Wastes",
-      "sub": "Unverified location name",
-      "href": "/locations/ember-wastes"
-    },
-    {
-      "title": "Sunlit Garden",
-      "sub": "Unverified location name",
-      "href": "/locations/garden"
     },
     {
       "title": "Fighter",
@@ -2140,11 +2057,6 @@
       "title": "Desert",
       "sub": "Biome",
       "href": "/biomes/desert"
-    },
-    {
-      "title": "Crypts",
-      "sub": "Unverified biome name",
-      "href": "/biomes/crypts"
     },
     {
       "title": "Burn",

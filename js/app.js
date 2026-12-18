@@ -1557,7 +1557,9 @@
     return index;
   }
 
-  const searchIndex = buildSearchIndex();
+  // Apply the same exclusions to the fallback index and older cached lists.
+  const searchIndex = buildSearchIndex().filter(item =>
+    !D.correctionRoutes?.has(item.href.replace(/\/$/, '')));
 
   // Use directory URLs in live search and filter results as well as in static pages.
   function pageHref(href) {
