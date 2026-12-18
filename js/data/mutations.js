@@ -29,9 +29,9 @@
     "id": "rat-tail",
     "name": "Rat Tail",
     "part": "Tail",
-    "polarity": "mixed",
-    "effect": "Tail mutation with stat tradeoff and possible utility interactions.",
-    "notes": "Tail slot matters because some tail effects compete with range/carry/knockback style builds."
+    "polarity": "positive",
+    "effect": "The Rat Tail mutation gives +1 Dexterity. The trinket of the same name gives +1 Luck.",
+    "comparison": true
   },
   {
     "id": "turtle-tail",

@@ -158,7 +158,7 @@
   },
   {
     "title": "Cursed Idol",
-    "sub": "Item",
+    "sub": "Unverified item name",
     "href": "/items/cursed-idol"
   },
   {
@@ -183,7 +183,7 @@
   },
   {
     "title": "Gravekeeper Mask",
-    "sub": "Item",
+    "sub": "Unverified item name",
     "href": "/items/gravekeeper-mask"
   },
   {
@@ -323,7 +323,7 @@
   },
   {
     "title": "Rat Tail",
-    "sub": "Mutation",
+    "sub": "Mutation +1 Dexterity or trinket +1 Luck?",
     "href": "/mutations/rat-tail"
   },
   {

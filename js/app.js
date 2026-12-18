@@ -178,7 +178,7 @@
   /* Ad slots */
   function adSlot(format) {
     if (parseRoute() === '/abilities/bless' || (parseRoute().startsWith('/abilities/') && !lookupAbility(parseRoute().slice(11))?.sources?.length)) return '';
-    if (['/about', '/privacy-policy', '/contact', '/404.html', '/guides/genetics-guide', '/cats/sir-whiskers'].includes(parseRoute())) return '';
+    if (['/about', '/privacy-policy', '/contact', '/404.html', '/guides/genetics-guide', '/cats/sir-whiskers', '/items/cursed-idol', '/items/gravekeeper-mask'].includes(parseRoute())) return '';
     const f = format || 'rectangle';
     const isBanner = f === 'banner';
 
@@ -842,6 +842,21 @@
   function renderItemDetail(id) {
     const i = lookupItem(id);
     if (!i) return render404(id);
+    if (i.correction) {
+      const c = i.correction;
+      main.innerHTML = `
+        <article class="page">
+          <div class="breadcrumb"><a href="/items/">Items</a> / ${esc(i.name)}</div>
+          <h1>${esc(i.name)} (unverified)</h1>
+          <p>We withdrew the earlier stats and drop location. We could not match this exact name to an entry in the published item records. Do not plan a farming route around it.</p>
+          <h2>${esc(c.heading)}</h2>
+          <p>${esc(c.body)}</p>
+          <p><a href="https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/items/${esc(c.slug)}">${esc(c.label)}</a> · <a href="https://mewgenics.wiki.gg/wiki/Items">Item list</a></p>
+          <p>If your game shows this exact name, please <a href="/contact/">report the full tooltip</a> with the game version, language and any active mods.</p>
+          <p>Correction published 2026-12-18.</p>
+        </article>`;
+      return;
+    }
     if (i.example) return renderBattleExample(i.example, i.name + ' · ' + i.example.topic, 'Items', 'items');
     main.innerHTML = `
       ${adSlot('banner')}
@@ -1109,6 +1124,36 @@
   function renderMutationDetail(id) {
     const m = lookupMutation(id);
     if (!m) return render404(id);
+    if (m.comparison) {
+      main.innerHTML = `
+        ${adSlot('banner')}
+        <article class="page">
+          <div class="breadcrumb"><a href="/mutations/">Mutations</a> / Rat Tail</div>
+          <h1>Rat Tail mutation or trinket?</h1>
+          <p>${esc(m.effect)}</p>
+          <h2>Check where the name appears</h2>
+          <ul>
+            <li><strong>Tail mutation.</strong> Look for Rat Tail among the cat's mutations. Its record is <code>tail.1500</code>. Count one extra point of Dexterity here.</li>
+            <li><strong>Equipped item.</strong> A common trinket called Rat Tail uses the item ID <code>RatTail</code>. Count one extra point of Luck for the cat wearing it.</li>
+          </ul>
+          <h2>Why the event name can mislead you</h2>
+          <p>Both records list the Dead Rat event. If your notes say only “Rat Tail from Dead Rat”, check the mutation and equipment entries before recording the bonus. The event name alone leaves the stat uncertain.</p>
+          <h2>Check a stat total</h2>
+          <p>Suppose a cat starts with 4 Dexterity and 5 Luck. With just the mutation, expect 5 Dexterity and 5 Luck. With just the trinket, expect 4 Dexterity and 6 Luck. These examples assume every other modifier stays fixed.</p>
+          <p>When comparing kittens in the <a href="/guides/genetics-guide/">breeding log</a>, write down equipment separately so a Luck bonus from the trinket stays out of your inheritance estimate.</p>
+          <h2>Sources and scope</h2>
+          <p>Mewgenics community data checked 2026-12-18. The comparison covers the individual bonuses. It does not predict event odds or inheritance.</p>
+          <ul>
+            <li><a href="https://mewgenics.wiki.gg/wiki/Mutations">Mutation list and Dead Rat event</a></li>
+            <li><a href="https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/mutations/tail">Tail record 1500</a></li>
+            <li><a href="https://mewgenics.wiki.gg/wiki/Rat_Tail">Rat Tail trinket and event pool</a></li>
+            <li><a href="https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/items/trinkets">Trinket record RatTail</a></li>
+          </ul>
+          <p><a href="/contact/">Report a correction</a></p>
+        </article>
+        ${adSlot('in-article')}`;
+      return;
+    }
     main.innerHTML = `
       ${adSlot('banner')}
       <div class="page">

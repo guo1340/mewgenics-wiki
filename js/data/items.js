@@ -118,14 +118,17 @@
   {
     "id": "cursed-idol",
     "name": "Cursed Idol",
-    "slot": "held",
-    "rarity": "rare",
+    "slot": "unverified",
+    "rarity": "unverified",
     "effects": [
-      "+5 magic",
-      "-2 luck"
+      "Check identification"
     ],
-    "description": "Cold to the touch. Hums when no one is looking.",
-    "drop": "Sunken Crypt"
+    "correction": {
+      "heading": "Compare the Golden Idol tooltip",
+      "body": "The published cursed item data lists Golden Idol as a trinket that turns into coins on returning home. If that matches your tooltip, look for Golden Idol in the item data. The shared word “idol” alone cannot identify a drop.",
+      "slug": "cursed_items",
+      "label": "Golden Idol in the cursed item data"
+    }
   },
   {
     "id": "mossy-cloak",
@@ -247,14 +250,17 @@
   {
     "id": "gravekeeper-mask",
     "name": "Gravekeeper Mask",
-    "slot": "head",
-    "rarity": "epic",
+    "slot": "unverified",
+    "rarity": "unverified",
     "effects": [
-      "+3 magic",
-      "Inflict Curse on melee hit"
+      "Check identification"
     ],
-    "description": "Found buried with someone who wasn't buried.",
-    "drop": "Sunken Crypt"
+    "correction": {
+      "heading": "Check the mask name and effect together",
+      "body": "The face equipment data lists Bandit Mask with a coin effect on basic attack damage. Infamous Mask blocks attacks from the front. Check the exact name and effect before using either entry. A mask icon alone cannot tell you which item you found.",
+      "slug": "face_items",
+      "label": "Bandit Mask and Infamous Mask records"
+    }
   },
   {
     "id": "feather-bow",
