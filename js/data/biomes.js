@@ -64,12 +64,9 @@
   {
     "id": "crypts",
     "name": "Crypts",
-    "tier": "late",
-    "hazards": [
-      "heavy curses",
-      "durable enemies"
-    ],
-    "plan": "Cleanse and anti-boss damage are mandatory. Preserve rare cats by retreating from doomed fights."
+    "tier": "unverified",
+    "plan": "Find the Boneyard in Act 1 and check the Sealed Crypt door before your next attempt.",
+    "correction": true
   }
 ];
 })(typeof window !== 'undefined' ? window : globalThis);

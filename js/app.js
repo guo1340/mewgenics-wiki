@@ -99,10 +99,8 @@
       caves: '/assets/images/game/biomes/caves.png',
       junkyard: '/assets/images/game/biomes/junkyard.png',
       desert: '/assets/images/game/screenshots/gameplay-130.jpg',
-      crypts: '/assets/images/game/screenshots/gameplay-118.jpg'
     },
     locations: {
-      'ember-wastes': '/assets/images/game/screenshots/gameplay-130.jpg',
     }
   };
 
@@ -173,7 +171,7 @@
   /* Ad slots */
   function adSlot(format) {
     if (parseRoute() === '/abilities/bless' || (parseRoute().startsWith('/abilities/') && !lookupAbility(parseRoute().slice(11))?.sources?.length)) return '';
-    if (['/enemies/sand-wyrm', '/locations/garden', '/enemies/tree-husk', '/enemies/moss-pup', '/items/iron-collar', '/items/mossy-cloak', '/locations/old-forest', '/about', '/privacy-policy', '/contact', '/404.html', '/guides/genetics-guide', '/cats/sir-whiskers', '/items/cursed-idol', '/items/gravekeeper-mask'].includes(parseRoute())) return '';
+    if (['/biomes/crypts', '/locations/ember-wastes', '/enemies/sand-wyrm', '/locations/garden', '/enemies/tree-husk', '/enemies/moss-pup', '/items/iron-collar', '/items/mossy-cloak', '/locations/old-forest', '/about', '/privacy-policy', '/contact', '/404.html', '/guides/genetics-guide', '/cats/sir-whiskers', '/items/cursed-idol', '/items/gravekeeper-mask'].includes(parseRoute())) return '';
     const f = format || 'rectangle';
     const isBanner = f === 'banner';
 
@@ -1013,6 +1011,26 @@
   function renderLocationDetail(id) {
     const l = lookupLocation(id);
     if (!l) return render404(id);
+    if (id === 'ember-wastes') {
+      main.innerHTML = `
+        <article class="page">
+          <div class="breadcrumb"><a href="/locations/">Locations</a> / Ember Wastes</div>
+          <h1>Ember Wastes (unverified)</h1>
+          <p>We could not verify this chapter name. We withdrew the enemy and drop list, the claim that Speed stacking is essential and the blanket rule about fire damage.</p>
+          <h2>Looking for the lava pools?</h2>
+          <p>Check the map for <strong>The Core</strong>, the Act 2 chapter unlocked by beating the Bunker. Lava is common there. Read the tile name before deciding where to move.</p>
+          <ul>
+            <li><strong>Fire</strong> adds 1 Burn on entry and 2 if you start your turn there.</li>
+            <li><strong>Lava</strong> costs 2 movement to cross and adds 4 Burn on entry or at the start of your turn there.</li>
+          </ul>
+          <h2>Will crossing a single tile matter?</h2>
+          <p>Suppose a cat with no Burn crosses one hazardous tile and ends on safe ground. With no other effects, choosing Lava over Fire adds three extra stacks on entry. At the start of the next turn, four stacks deal four damage and fall to three. One stack deals one damage and clears. If you plan to stop on the hazard, the tile can add Burn again, so this example no longer applies.</p>
+          <h2>Check the records</h2>
+          <p><a href="https://mewgenics.wiki.gg/wiki/Chapters">Chapter map</a> · <a href="https://mewgenics.wiki.gg/wiki/The_Core">The Core</a> · <a href="https://mewgenics.wiki.gg/wiki/Tiles">Tile effects</a> · <a href="https://mewgenics.wiki.gg/wiki/Burn">Burn timing</a></p>
+          <p>If your map shows Ember Wastes, <a href="/contact/">send the map label</a> with the version, language and mods. Correction published 2026-12-18.</p>
+        </article>`;
+      return;
+    }
     if (id === 'garden') {
       main.innerHTML = `
         <article class="page">
@@ -1219,7 +1237,7 @@
         <div class="cards">
           ${(D.biomes || []).map(b => `
             <a class="card" href="/biomes/${esc(b.id)}/">
-              ${media(b.image, b.name)}
+              ${b.correction ? "" : media(b.image, b.name)}
               <h4>${esc(b.name)} ${tag(b.tier)}</h4>
               <p>${esc(b.plan)}</p>
             </a>`).join('')}
@@ -1232,6 +1250,23 @@
   function renderBiomeDetail(id) {
     const b = lookupBiome(id);
     if (!b) return render404(id);
+    if (id === 'crypts') {
+      main.innerHTML = `
+        <article class="page">
+          <div class="breadcrumb"><a href="/biomes/">Biomes</a> / Crypts</div>
+          <h1>Crypts (unverified)</h1>
+          <p>The community chapter guide mentions Crypts in its development notes. We could not verify it as a playable chapter. We withdrew the late-game tier, curse warning and mandatory loadout advice.</p>
+          <h2>Which route leads to the sealed door?</h2>
+          <p>In Act 1, beat the hard path through the Alley to unlock the Junkyard. Beat the Junkyard to unlock the Boneyard. Look there for the <strong>Sealed Crypt</strong> event. A Boneyard visit alone does not count as a successful attempt to break the door.</p>
+          <h2>Read the door before counting attempts</h2>
+          <p>If the text suggests a graverobber tried to get in, you already have two successful bashes. You need three more. If the door looks heavily damaged and the cat thinks it can break through, you have four successes and need one more. The fifth unlocks the Meat Golem event and removes Sealed Crypt from the Boneyard event pool.</p>
+          <p>For the risks of trying again, see <a href="/locations/sunken-crypt/">Sealed Crypt choices</a>.</p>
+          <h2>Check the records</h2>
+          <p><a href="https://mewgenics.wiki.gg/wiki/Chapters">Chapter list and development notes</a> · <a href="https://mewgenics.wiki.gg/wiki/Junkyard">Junkyard unlock</a> · <a href="https://mewgenics.wiki.gg/wiki/Boneyard">Boneyard events</a> · <a href="https://mewgenics.wiki.gg/wiki/Sealed_Crypt_(Event)">Door progress</a></p>
+          <p>If Crypts appears as a chapter, <a href="/contact/">send the map label</a> with your version, language and mods. Correction published 2026-12-18.</p>
+        </article>`;
+      return;
+    }
     main.innerHTML = `
       ${adSlot('banner')}
       <div class="page">

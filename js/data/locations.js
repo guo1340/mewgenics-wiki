@@ -158,19 +158,9 @@
   {
     "id": "ember-wastes",
     "name": "Ember Wastes",
-    "tier": "high",
-    "enemies": [
-      "sand-wyrm"
-    ],
-    "drops": [
-      "Ember Charm",
-      "Phoenix Feather",
-      "Salmon Supreme"
-    ],
-    "description": "Endgame biome. High reward, brutal punishment for slow teams. Hazard tiles tick fire damage every turn.",
-    "tips": "The biome where the game stops forgiving slow teams. Action economy becomes everything here. Most successful runs entering Ember Wastes already have a fully online build before the first encounter even starts.",
-    "meta": "Speed stacking essential post-v0.7. Slow builds no longer viable.",
-    "commonMistakes": "Players greed for raw damage. Speed wins more reliably than stats here."
+    "tier": "unverified",
+    "description": "Compare Fire and Lava before moving through The Core in Act 2.",
+    "correction": true
   },
   {
     "id": "garden",

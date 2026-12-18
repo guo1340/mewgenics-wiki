@@ -268,7 +268,7 @@
   },
   {
     "title": "Ember Wastes",
-    "sub": "Location",
+    "sub": "Unverified location name",
     "href": "/locations/ember-wastes"
   },
   {
@@ -388,7 +388,7 @@
   },
   {
     "title": "Crypts",
-    "sub": "Biome",
+    "sub": "Unverified biome name",
     "href": "/biomes/crypts"
   },
   {
