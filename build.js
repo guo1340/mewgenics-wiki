@@ -134,7 +134,7 @@ function routeInfo(route) {
     '/locations': ['Locations - Mewgenics Wiki', 'Choose how to handle Butch on The Path or check your Sealed Crypt progress in the Boneyard. Older location entries are awaiting review.'],
     '/classes': ['Classes - Mewgenics Wiki', 'Class roles, strengths, weaknesses, and build notes.'],
     '/mutations': ['Mutations - Mewgenics Wiki', 'Mutation index with body-part effects and breeding notes.'],
-    '/biomes': ['Biomes - Mewgenics Wiki', 'Biome hazards, route tiers, and team planning notes.'],
+    '/biomes': ['Biomes - Mewgenics Wiki', 'Find the route through Sewers or Junkyard. Check which Act 1 chapter you still need to complete to unlock the Desert.'],
     '/status': ['Status effects and timing - Mewgenics Wiki', 'Compare Burn, Poison and Bleed at 3 HP. Look up trigger timing, stack changes, movement restrictions and defensive effects.'],
     '/genes': ['Gene Index - Mewgenics Wiki', 'Dominant and recessive gene effects used in breeding decisions.'],
     '/strategies': ['Strategies - Mewgenics Wiki', 'Plan a push and heal, share Marked across two attacks, stack Burn with Gust or line up a teleport. Each battle example explains the turn order.'],
@@ -265,7 +265,7 @@ function writeSitemap(allRoutes) {
     '/enemies/rat', '/enemies/moss-pup', '/cats/box',
     '/status', '/strategies/burn-stack', '/guides/beginner-guide', '/guides/genetics-guide', '/guides', '/cats/sprinkles', '/items/tide-charm', '/items', '/enemies/fire-imp',
     '/cats', '/cats/mossback', '/cats/oracle', '/cats/mittens', '/cats/biscuit', '/strategies', '/strategies/shadow-flank', '/cats/tornado', '/cats/phantom', '/cats/rustback', '/cats/goldie', '/cats/midnight', '/cats/sir-whiskers']);
-  const revised = new Set(['/items/ember-charm', '/items/phoenix-feather', '/biomes', '/biomes/crypts', '/locations/ember-wastes', '/enemies/sand-wyrm', '/locations/garden', '/enemies/tree-husk', '/enemies/moss-pup', '/items/iron-collar', '/items/mossy-cloak', '/locations/old-forest', '/locations', '/items/cursed-idol', '/items/gravekeeper-mask', '/items', '/mutations/rat-tail', '/mutations', '/abilities/bless', '/abilities', '/guides/genetics-guide', '/strategies', '/strategies/mark-and-execute', '/strategies/rooted-tank',
+  const revised = new Set(['/biomes/graveyard', '/items/ember-charm', '/items/phoenix-feather', '/biomes', '/biomes/crypts', '/locations/ember-wastes', '/enemies/sand-wyrm', '/locations/garden', '/enemies/tree-husk', '/enemies/moss-pup', '/items/iron-collar', '/items/mossy-cloak', '/locations/old-forest', '/locations', '/items/cursed-idol', '/items/gravekeeper-mask', '/items', '/mutations/rat-tail', '/mutations', '/abilities/bless', '/abilities', '/guides/genetics-guide', '/strategies', '/strategies/mark-and-execute', '/strategies/rooted-tank',
     '/items', '/items/whisker-of-the-empress', '/enemies', '/enemies/crypt-king',
     '/locations', '/locations/sunken-crypt', '/cats', '/cats/rustback',
     '/enemies/rat', '/enemies/cursed-crow', '/enemies/ghost-cat']);

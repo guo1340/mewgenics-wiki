@@ -93,7 +93,6 @@
     biomes: {
       alley: '/assets/images/game/biomes/alley.png',
       sewer: '/assets/images/game/biomes/alley.png',
-      graveyard: '/assets/images/game/screenshots/gameplay-118.jpg',
       caves: '/assets/images/game/biomes/caves.png',
       junkyard: '/assets/images/game/biomes/junkyard.png',
       desert: '/assets/images/game/screenshots/gameplay-130.jpg',
@@ -1238,15 +1237,27 @@
       <div class="page">
         <h1>Biomes &amp; Routes</h1>
         <div class="breadcrumb">Home / Biomes</div>
-        <p>Route planning matters because each biome pressures different parts of your team and bloodline.</p>
-        <div class="cards">
-          ${(D.biomes || []).map(b => `
-            <a class="card" href="/biomes/${esc(b.id)}/">
-              ${b.correction ? "" : media(b.image, b.name)}
-              <h4>${esc(b.name)} ${tag(b.tier)}</h4>
-              <p>${esc(b.plan)}</p>
-            </a>`).join('')}
+        <h2>Which chapter are you missing?</h2>
+        <p>To reach the <strong>Desert</strong> in Act 2, finish both the Caves and the Boneyard. Both are Chapter 3 destinations in Act 1. If you already cleared one, take the other branch on your next trip.</p>
+        <p>After the tutorial, start in the <a href="/biomes/alley/">Alley</a>. If the exit you want is locked, check which path you have completed there.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem">
+          <section>
+            <h3>Still need the Caves?</h3>
+            <p>Defeat the final boss in the Alley to unlock the <a href="/biomes/sewer/">Sewers</a>. Complete the Sewers to unlock the <a href="/biomes/caves/">Caves</a>.</p>
+          </section>
+          <section>
+            <h3>Still need the Boneyard?</h3>
+            <p>Beat the hard path in the Alley to unlock the <a href="/biomes/junkyard/">Junkyard</a>. Complete the Junkyard to unlock the <a href="/biomes/graveyard/">Boneyard</a>.</p>
+          </section>
         </div>
+        <h2>After both clears</h2>
+        <p>Return home and look for Act 2 when you plan the next adventure. Its first chapter is the <a href="/biomes/desert/">Desert</a>. For example, if you cleared the Caves and just beat the Junkyard, finish the Boneyard before checking for Act 2 again.</p>
+        <h2>Looking for the crypt?</h2>
+        <p>The <a href="/locations/sunken-crypt/">Sealed Crypt</a> is a Boneyard event. Our <a href="/biomes/crypts/">Crypts correction</a> explains the unverified chapter name.</p>
+        <p>These routes cover the opening branches. Older combat tips in the linked guides may still need review.</p>
+        <h2>Check the routes</h2>
+        <p><a href="https://mewgenics.wiki.gg/wiki/Chapters">Chapter map</a> · <a href="https://mewgenics.wiki.gg/wiki/Sewers">Sewers</a> · <a href="https://mewgenics.wiki.gg/wiki/Caves">Caves</a> · <a href="https://mewgenics.wiki.gg/wiki/Junkyard">Junkyard</a> · <a href="https://mewgenics.wiki.gg/wiki/Boneyard">Boneyard</a> · <a href="https://mewgenics.wiki.gg/wiki/Desert">Desert unlock</a></p>
+        <p>Checked 2026-12-18. <a href="/contact/">Report a route change</a> with your game version.</p>
       </div>
       ${adSlot('in-article')}
     `;
@@ -1255,6 +1266,30 @@
   function renderBiomeDetail(id) {
     const b = lookupBiome(id);
     if (!b) return render404(id);
+    if (id === 'graveyard') {
+      main.innerHTML = `
+        ${adSlot('banner')}
+        <article class="page">
+          <div class="breadcrumb"><a href="/biomes/">Biomes</a> / Boneyard</div>
+          <h1>Boneyard</h1>
+          <p>Looking for the graveyard? Beat the Junkyard to unlock the Boneyard in Act 1, Chapter 3. The map data calls the chapter <code>boneyard</code> and its opening cutscene <code>graveyard</code>. We kept the old page address and removed the earlier advice to build around curses.</p>
+          <h2>Which tombstone should you hit first?</h2>
+          <p>All three versions have 3 HP. Read the tooltip before you commit an attack. The key question is whether leaving the stone intact costs you something before another cat can act.</p>
+          <ul>
+            <li><strong>Mana Drain.</strong> Each unit loses its mana at the end of its own turn, after natural regeneration. If you need to save mana, break the stone before ending that turn. If you cannot, consider spending the mana now.</li>
+            <li><strong>Zombie.</strong> A standing stone summons a Zombie Cat at the end of the round. If the last cat to act can destroy it, that may prevent an extra enemy from joining the fight.</li>
+            <li><strong>Ghost.</strong> Breaking the stone can release an enemy or yield coins. If you can barely handle the enemies already present, leave this stone alone.</li>
+          </ul>
+          <h2>One attack left before the round ends</h2>
+          <p>Suppose a Ghost stone and a Zombie stone are both in reach and you can destroy either. Choose Zombie to stop its summon. The Ghost stone gives you a gamble instead. The listed chances for a Spookie and a Scary are 2 in 6 and 1 in 6. Together that gives a 3 in 6 chance, or 50%, of adding an enemy while the Zombie stone stays up.</p>
+          <p>For the sealed door between battles, see <a href="/locations/sunken-crypt/">Sealed Crypt choices</a>.</p>
+          <h2>Check the records</h2>
+          <p><a href="https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/maps/boneyard">Map and cutscene names</a> · <a href="https://mewgenics.wiki.gg/wiki/Boneyard">Chapter access</a> · <a href="https://mewgenics.wiki.gg/wiki/Tombstone_(Object)">Tombstone effects and chances</a> · <a href="https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/characters/inanimate_objects">Object data</a></p>
+          <p>Checked 2026-12-18. <a href="/contact/">Report a correction</a> with your version and tooltip.</p>
+        </article>
+        ${adSlot('in-article')}`;
+      return;
+    }
     if (id === 'crypts') {
       main.innerHTML = `
         <article class="page">

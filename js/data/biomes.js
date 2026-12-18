@@ -23,13 +23,9 @@
   },
   {
     "id": "graveyard",
-    "name": "Graveyard",
-    "tier": "mid",
-    "hazards": [
-      "curse pressure",
-      "undead enemies"
-    ],
-    "plan": "Bring sustain, cleanse, and burst for priority casters. Avoid long fights if your healer gets cursed."
+    "name": "Boneyard",
+    "tier": "Act 1, Chapter 3",
+    "plan": "Reach the Boneyard through the Junkyard. Read the tombstone tooltip before spending mana or risking a ghost for coins."
   },
   {
     "id": "caves",

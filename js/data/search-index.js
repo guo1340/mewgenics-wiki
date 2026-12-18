@@ -367,8 +367,8 @@
     "href": "/biomes/sewer"
   },
   {
-    "title": "Graveyard",
-    "sub": "Biome",
+    "title": "Boneyard (Graveyard)",
+    "sub": "Act 1, Chapter 3",
     "href": "/biomes/graveyard"
   },
   {
