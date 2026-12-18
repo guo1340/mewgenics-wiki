@@ -178,7 +178,7 @@
   /* Ad slots */
   function adSlot(format) {
     if (parseRoute() === '/abilities/bless' || (parseRoute().startsWith('/abilities/') && !lookupAbility(parseRoute().slice(11))?.sources?.length)) return '';
-    if (['/about', '/privacy-policy', '/contact', '/404.html', '/guides/genetics-guide'].includes(parseRoute())) return '';
+    if (['/about', '/privacy-policy', '/contact', '/404.html', '/guides/genetics-guide', '/cats/sir-whiskers'].includes(parseRoute())) return '';
     const f = format || 'rectangle';
     const isBanner = f === 'banner';
 

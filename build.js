@@ -216,7 +216,7 @@ function buildPage(template, route) {
     html = html.replace('</head>', '  <link rel="stylesheet" href="/css/breeding-log.css" />\n  </head>');
     html = html.replace('</body>', '  <script defer src="/js/breeding-log.js"></script>\n  </body>');
   }
-  if (['/about', '/privacy-policy', '/contact', '/guides/genetics-guide', '/abilities/bless'].includes(route) ||
+  if (['/about', '/privacy-policy', '/contact', '/guides/genetics-guide', '/abilities/bless', '/cats/sir-whiskers'].includes(route) ||
       (route.startsWith('/abilities/') && !D.abilities.find(a => a.id === route.slice(11))?.sources?.length)) {
     html = html.replace(/<script\s+async\s+src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[^"]*"[^>]*><\/script>/, '');
   }
