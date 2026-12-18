@@ -2,8 +2,8 @@
   root.WikiData = root.WikiData || {};
   root.WikiData["searchIndex"] = [
   {
-    "title": "Sir Whiskers",
-    "sub": "Example · Can this Mage afford Fire Blast?",
+    "title": "Fire Blast mana",
+    "sub": "Example · Cast now or wait?",
     "href": "/cats/sir-whiskers/"
   },
   {

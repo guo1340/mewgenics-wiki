@@ -3,28 +3,28 @@
   root.WikiData["cats"] = [
   {
     "id": "sir-whiskers",
-    "name": "Sir Whiskers",
+    "name": "Fire Blast mana",
     "abilities": [],
     "example": {
-      "topic": "Can this Mage afford Fire Blast?",
-      "summary": "Compare the mana cost of Fire Blast with current mana, mana capacity and end-of-turn recovery.",
-      "lead": "Sir Whiskers is a nickname for this example. We could not verify a fixed starter with that name in the tutorial records. Use the cat and spell values in your own run.",
+      "topic": "Cast now or wait?",
+      "summary": "See when a 7-mana spell is out of reach even after a full turn of recovery.",
+      "lead": "Check your maximum mana first. If it is below the spell cost, waiting for ordinary recovery alone cannot close the gap. The two Mages below are fictional examples. Use the values in your own battle.",
       "sections": [
         [
-          "Check the spell before choosing a target",
-          "A Mage collar affects the abilities offered after battles. If your cat has Fire Blast, check its displayed cost. The base spell costs 7 mana and applies Burn in an area. A name alone does not tell you which spells a cat knows."
+          "Read the cost on your spell",
+          "Assume both Mages know the base Fire Blast. It costs 7 mana and applies Burn in an area. The examples cover mana only. Check the target and any changes to your displayed cost before committing."
         ],
         [
-          "Separate a low balance from a low limit",
-          "Charisma affects maximum mana. The standard cap is three times Charisma. Intelligence affects mana recovery at the end of a turn. Check both the cap and the recovery amount before deciding to wait."
+          "Check the ceiling",
+          "The ordinary mana cap is three times Charisma. At 2 Charisma the cap is 6. At 3 Charisma it is 9. The first Mage cannot hold 7 mana without a change to the cap or a different rule. A cheaper spell may still be affordable."
         ],
         [
-          "Two cats with the same current mana",
-          "Suppose each cat holds 5 mana and recovers 2 at the end of its turn. The first has 2 Charisma, so its cap is 6. It can only keep 6 mana, one short of the spell. The second has 3 Charisma and a cap of 9. With no spending or other effects, it reaches 7 and can cover the base cost."
+          "Compare the next turn",
+          "Suppose each Mage has 5 mana and gains 2 at the end of a turn. Assume no other gains, spending or modifiers. Add 2 to 5 and keep the smaller of that sum and the cap. The first Mage keeps 6, still one short. The second keeps 7, enough for Fire Blast."
         ],
         [
-          "Choose your next action",
-          "Waiting for one recovery works for the second cat. For the first, look for an affordable action or a way to raise the cap. Recheck the displayed numbers if an effect changes the cost or your stats."
+          "Can you spend mana while waiting?",
+          "If the second Mage spends 1 mana now, only 4 remain. Recovery brings that to 6, so casting Fire Blast on the next turn would require 1 more. With a steady gain of 2 and no other changes, the second recovery brings the balance to 8. If the spell matters next turn, save the point."
         ]
       ],
       "next": [
@@ -33,27 +33,11 @@
       ],
       "sources": [
         {
-          "label": "Tutorial cats and starting abilities",
-          "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/tutorial_cats"
-        },
-        {
-          "label": "Named special stray records",
-          "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/special_strays"
-        },
-        {
-          "label": "Random names and the list of possible names",
-          "url": "https://mewgenics.wiki.gg/wiki/Cats/Name_List"
-        },
-        {
-          "label": "Collars and class ability rewards",
-          "url": "https://mewgenics.wiki.gg/wiki/Classes"
-        },
-        {
-          "label": "Speed, initiative and mana stats",
+          "label": "Charisma and maximum mana",
           "url": "https://mewgenics.wiki.gg/wiki/Stats"
         },
         {
-          "label": "Round order, tied initiative and default actions",
+          "label": "End-of-turn recovery",
           "url": "https://mewgenics.wiki.gg/wiki/Battle"
         },
         {
@@ -65,7 +49,7 @@
           "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/abilities/mage_abilities"
         }
       ],
-      "reviewed": "2026-12-17"
+      "reviewed": "2026-12-18"
     }
   },
   {
