@@ -113,7 +113,7 @@
   },
   {
     "title": "Bless",
-    "sub": "Unverified",
+    "sub": "Enemy actions · Shield or Damage Up",
     "href": "/abilities/bless"
   },
   {

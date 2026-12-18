@@ -176,7 +176,40 @@
   {
     "id": "bless",
     "name": "Bless",
-    "description": "Two enemy abilities share the name Bless in the game data. Neither record establishes a single player ability with this name."
+    "description": "Look at the status gained after the heal. Cherubim gives Holy Shield. A separate enemy ability also named Bless gives Damage Up. Both leave the caster out.",
+    "base": "Enemy actions | Holy Shield or Damage Up",
+    "heading": "Which Bless did you see?",
+    "lastUpdated": "2026-12-18",
+    "sections": [
+      [
+        "A shield after the heal",
+        "In The Infinite, Cherubim uses Bless on allies and tries to keep enemies outside the area. Its attack record, CherubimHeal, lists 4 healing and one Holy Shield. The shield blocks a whole instance of incoming damage. Check for the shield before spending a powerful single hit."
+      ],
+      [
+        "More damage after the heal",
+        "The other record, BBBless, targets allies only. It lists 5 healing and one Damage Up instead of a shield. Check the recipient for other effects before assuming the next hit will land. Neither enemy record tells you what a playable cat can learn."
+      ],
+      [
+        "Why the green number can mislead",
+        "Suppose a target is missing only 2 health. If recovery stops at full health, either 4 or 5 healing would restore just 2. That leaves the same visible gain. Compare the status icons before and after the action, then check who cast it. If you missed the icons and the caster, leave the identification open."
+      ],
+      [
+        "What happens if you attack Cherubim?",
+        "An ability hit can send Cherubim off the board and prime Crash for the next turn. Watch the marked area and move vulnerable cats out if you can. The marker belongs to the incoming attack, not to the earlier heal."
+      ]
+    ],
+    "sources": [
+      {
+        "label": "Cherubim behavior, Bless and Crash",
+        "site": "Mewgenics Wiki",
+        "url": "https://mewgenics.wiki.gg/wiki/Cherubim"
+      },
+      {
+        "label": "Compare CherubimHeal and BBBless",
+        "site": "Mewgenics Wiki",
+        "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/abilities/special_enemy_abilities"
+      }
+    ]
   },
   {
     "id": "root-bind",

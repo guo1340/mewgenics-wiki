@@ -168,6 +168,7 @@ function routeInfo(route) {
     if (['cats', 'enemies', 'items', 'locations'].includes(section) && item?.example) {
       return [`${item.example.subject || item.name} · ${item.example.topic} - Mewgenics Wiki`, item.example.summary];
     }
+    if (section === 'abilities' && id === 'bless') return ['Bless: Cherubim or Damage Up? - Mewgenics Wiki', item.description];
     if (section === 'abilities' && item && !(item.lastUpdated && item.sources?.length)) {
       return [`${item.name} (unverified) - Mewgenics Wiki`, `The ${item.name} entry is unverified. Check your current in-game tooltip before relying on its effects.`];
     }
@@ -215,7 +216,7 @@ function buildPage(template, route) {
     html = html.replace('</head>', '  <link rel="stylesheet" href="/css/breeding-log.css" />\n  </head>');
     html = html.replace('</body>', '  <script defer src="/js/breeding-log.js"></script>\n  </body>');
   }
-  if (['/about', '/privacy-policy', '/contact', '/guides/genetics-guide'].includes(route) ||
+  if (['/about', '/privacy-policy', '/contact', '/guides/genetics-guide', '/abilities/bless'].includes(route) ||
       (route.startsWith('/abilities/') && !D.abilities.find(a => a.id === route.slice(11))?.sources?.length)) {
     html = html.replace(/<script\s+async\s+src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[^"]*"[^>]*><\/script>/, '');
   }
@@ -259,7 +260,7 @@ function writeSitemap(allRoutes) {
     '/enemies/rat', '/enemies/moss-pup', '/cats/box',
     '/status', '/strategies/burn-stack', '/guides/beginner-guide', '/guides/genetics-guide', '/guides', '/cats/sprinkles', '/items/tide-charm', '/items', '/enemies/fire-imp',
     '/cats', '/cats/mossback', '/cats/oracle', '/cats/mittens', '/cats/biscuit', '/strategies', '/strategies/shadow-flank', '/cats/tornado', '/cats/phantom', '/cats/rustback', '/cats/goldie', '/cats/midnight', '/cats/sir-whiskers']);
-  const revised = new Set(['/guides/genetics-guide', '/strategies', '/strategies/mark-and-execute', '/strategies/rooted-tank',
+  const revised = new Set(['/abilities/bless', '/abilities', '/guides/genetics-guide', '/strategies', '/strategies/mark-and-execute', '/strategies/rooted-tank',
     '/items', '/items/whisker-of-the-empress', '/enemies', '/enemies/crypt-king',
     '/locations', '/locations/sunken-crypt', '/cats', '/cats/rustback',
     '/enemies/rat', '/enemies/cursed-crow', '/enemies/ghost-cat']);

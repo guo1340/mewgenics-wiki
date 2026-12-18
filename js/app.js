@@ -177,7 +177,7 @@
 
   /* Ad slots */
   function adSlot(format) {
-    if (parseRoute().startsWith('/abilities/') && !lookupAbility(parseRoute().slice(11))?.sources?.length) return '';
+    if (parseRoute() === '/abilities/bless' || (parseRoute().startsWith('/abilities/') && !lookupAbility(parseRoute().slice(11))?.sources?.length)) return '';
     if (['/about', '/privacy-policy', '/contact', '/404.html', '/guides/genetics-guide'].includes(parseRoute())) return '';
     const f = format || 'rectangle';
     const isBanner = f === 'banner';
@@ -736,7 +736,7 @@
         <div class="callout tip"><strong>${esc(a.base)}</strong></div>
         ${a.sections.map(([heading, body]) => `<h2>${esc(heading)}</h2><p>${esc(body)}</p>`).join('')}
         <h2>Sources and corrections</h2>
-        <p>Reviewed <time datetime="${esc(a.lastUpdated)}">${esc(a.lastUpdated)}</time>. The worked examples use hypothetical positions and unmodified values.</p>
+        <p>Reviewed <time datetime="${esc(a.lastUpdated)}">${esc(a.lastUpdated)}</time>. ${id === 'bless' ? 'Enemy records and base effects. The missing-health example is hypothetical.' : 'The worked examples use hypothetical positions and unmodified values.'}</p>
         <ul>${a.sources.map(s => `<li><a href="${esc(s.url)}">${esc(s.label)}</a> &middot; ${esc(s.site)}</li>`).join('')}</ul>
         <p><a href="/contact/">Report a correction</a> with your game version and the tooltip you see.</p>
       </article>
