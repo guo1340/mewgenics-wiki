@@ -168,6 +168,7 @@
   /* Ad slots */
   function adSlot(format) {
     if (parseRoute() === '/abilities/bless' || (parseRoute().startsWith('/abilities/') && !lookupAbility(parseRoute().slice(11))?.sources?.length)) return '';
+    if (D.correctionRoutes.has(parseRoute())) return '';
     if (['/items/ember-charm', '/items/phoenix-feather', '/biomes/crypts', '/locations/ember-wastes', '/enemies/sand-wyrm', '/locations/garden', '/enemies/tree-husk', '/enemies/moss-pup', '/items/iron-collar', '/items/mossy-cloak', '/locations/old-forest', '/about', '/privacy-policy', '/contact', '/404.html', '/guides/genetics-guide', '/cats/sir-whiskers', '/items/cursed-idol', '/items/gravekeeper-mask'].includes(parseRoute())) return '';
     const f = format || 'rectangle';
     const isBanner = f === 'banner';
@@ -762,7 +763,7 @@
         <h2>Which cat needs the item?</h2>
         <p>If a cat is short of mana, check <a href="/items/catnip/">Small Catnip Baggy</a>. Its single use gives 7 mana. A cat with 3 mana can reach a cost of 10 if it can hold that much and has no other modifiers.</p>
         <p>For the neck slot, choose between <a href="/items/whisker-of-the-empress/">Radar Dish</a> and <a href="/items/tide-charm/">Water Feeder</a>. The dish marks a random enemy, so plan for a different target if you need one particular enemy marked. The feeder gives the wearer Health Regen and applies Wet at the start of its turn.</p>
-        <p class="callout warn">This partial list shows stats only for those three items. An unverified name links to a correction or an older page awaiting review. Check the tooltip in your game before relying on it.</p>
+        <p class="callout warn">For contact damage, <a href="/items/spiked-collar/">Spiked Collar</a> starts the wearer with two Thorns. This partial list shows four documented items. Unverified names link to corrections. Check the tooltip in your game before relying on it.</p>
         <p>Compare the <a href="https://mewgenics.wiki.gg/wiki/Small_Catnip_Baggy">consumable</a>, <a href="https://mewgenics.wiki.gg/wiki/Radar_Dish">dish</a> and <a href="https://mewgenics.wiki.gg/wiki/Water_Feeder">feeder</a> records or <a href="/contact/">report a correction</a>.</p>
         ${window.__GW_PRERENDER__ ? '' : `
         <div class="toolbar" id="itemsTb">
@@ -1266,6 +1267,7 @@
   function renderBiomeDetail(id) {
     const b = lookupBiome(id);
     if (!b) return render404(id);
+    if (b.example) return renderBattleExample(b.example, b.name + ' · ' + b.example.topic, 'Biomes', 'biomes');
     if (id === 'graveyard') {
       main.innerHTML = `
         ${adSlot('banner')}

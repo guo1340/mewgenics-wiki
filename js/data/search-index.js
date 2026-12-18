@@ -92,39 +92,14 @@
     "href": "/items/spiked-collar"
   },
   {
-    "title": "Lucky Bell",
-    "sub": "Item",
-    "href": "/items/lucky-bell"
-  },
-  {
-    "title": "Tuna Treat",
-    "sub": "Item",
-    "href": "/items/tuna-treat"
-  },
-  {
     "title": "Catnip · baggies and pickups",
     "sub": "Mana · Small Catnip Baggy, Large Catnip Baggy, Kilo of Catnip",
     "href": "/items/catnip/"
   },
   {
-    "title": "Silver Whisker",
-    "sub": "Item",
-    "href": "/items/silver-whisker"
-  },
-  {
     "title": "Water Feeder",
     "sub": "Former Tide Charm link · name unverified",
     "href": "/items/tide-charm/"
-  },
-  {
-    "title": "Feather Bow",
-    "sub": "Item",
-    "href": "/items/feather-bow"
-  },
-  {
-    "title": "Salmon Supreme",
-    "sub": "Item",
-    "href": "/items/salmon-supreme"
   },
   {
     "title": "Radar Dish",
@@ -252,7 +227,7 @@
     "href": "/biomes/alley"
   },
   {
-    "title": "Sewer",
+    "title": "Sewers",
     "sub": "Biome",
     "href": "/biomes/sewer"
   },

@@ -5,35 +5,69 @@
     "id": "spiked-collar",
     "name": "Spiked Collar",
     "slot": "neck",
-    "rarity": "common",
+    "rarity": "uncommon",
     "effects": [
-      "+3 attack"
+      "+2 Thorns"
     ],
-    "description": "A practical collar with sharp metal studs. Adds bite to a swipe.",
-    "drop": "Unverified"
+    "example": {
+      "topic": "How contact damage works",
+      "summary": "Spiked Collar is an uncommon neck item. The wearer starts battle with two Thorns. The earlier attack bonus listed here was incorrect.",
+      "lead": "Spiked Collar is an uncommon neck item. The wearer starts battle with two Thorns. The earlier attack bonus listed here was incorrect.",
+      "sections": [
+        [
+          "Count contacts instead of attacks",
+          "Thorns deals one point of damage per stack to a unit that makes contact with the wearer. With only the collar’s two stacks and no modifiers, one qualifying contact deals two damage to the other unit. Two separate contacts with the stacks unchanged deal four in total."
+        ],
+        [
+          "Who should wear it?",
+          "Compare a cat you intend to keep behind cover with a frontliner likely to take contact hits. If the first cat avoids contact throughout the fight, the collar contributes zero contact damage there. On the frontliner, check how much health the cat can spare. Retaliation alone does not establish that the trade is safe."
+        ],
+        [
+          "Check the tooltip",
+          "Look for the neck slot, uncommon rarity and two Thorns. Do not add two to the damage preview of every attack. We have no verified farming location to recommend."
+        ]
+      ],
+      "next": [
+        "Compare neck equipment",
+        "/items/"
+      ],
+      "kind": "Equipment",
+      "reviewed": "2026-12-18",
+      "sources": [
+        {
+          "label": "Spiked Collar",
+          "url": "https://mewgenics.wiki.gg/wiki/Spiked_Collar"
+        },
+        {
+          "label": "Thorns (Status)",
+          "url": "https://mewgenics.wiki.gg/wiki/Thorns_(Status)"
+        },
+        {
+          "label": "Mewgenics Wiki:Gon/items/neck items",
+          "url": "https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/items/neck_items"
+        }
+      ]
+    }
   },
   {
     "id": "lucky-bell",
     "name": "Lucky Bell",
-    "slot": "neck",
-    "rarity": "uncommon",
-    "effects": [
-      "+10% crit chance",
-      "+5 luck"
-    ],
-    "description": "A tiny bell that rings just before something good happens.",
-    "drop": "Treat chests"
+    "correction": {
+      "heading": "Check the source of a critical hit",
+      "body": "We could not substantiate the old claims about critical chance or luck. If a number changed, compare the same cat before and after equipping the item and include the neck slot tooltip.",
+      "slug": "neck_items",
+      "label": "Compare neck items"
+    }
   },
   {
     "id": "tuna-treat",
     "name": "Tuna Treat",
-    "slot": "consumable",
-    "rarity": "common",
-    "effects": [
-      "+15 HP"
-    ],
-    "description": "A reliable, oily snack. Cats love it. Floors don't.",
-    "drop": "Common loot"
+    "correction": {
+      "heading": "Do not budget a heal from this listing",
+      "body": "The old fixed heal was unsupported. To report a healing consumable, include its remaining uses and the target’s health before and after use. A nearly full health bar can hide part of a heal.",
+      "slug": "consumables",
+      "label": "Compare consumables"
+    }
   },
   {
     "id": "catnip",
@@ -148,14 +182,12 @@
   {
     "id": "silver-whisker",
     "name": "Silver Whisker",
-    "slot": "held",
-    "rarity": "epic",
-    "effects": [
-      "+15% magic damage",
-      "+1 ability range"
-    ],
-    "description": "Plucked from a cat that no longer exists. Better not to ask.",
-    "drop": "Boss reward"
+    "correction": {
+      "heading": "Check range and damage separately",
+      "body": "The previous spell damage and range bonuses are unsupported. Include the exact spell, its targeting preview and the equipped tooltip if you see this name.",
+      "slug": "trinkets",
+      "label": "Compare trinkets"
+    }
   },
   {
     "id": "ember-charm",
@@ -273,14 +305,12 @@
   {
     "id": "feather-bow",
     "name": "Feather Bow",
-    "slot": "neck",
-    "rarity": "common",
-    "effects": [
-      "+1 speed",
-      "-1 attack"
-    ],
-    "description": "Pretty. Mostly cosmetic. The speed bonus isn't.",
-    "drop": "Common loot"
+    "correction": {
+      "heading": "Check the slot before comparing speed",
+      "body": "The previous speed and attack tradeoff is unsupported. A screenshot showing the slot and effect together would help distinguish an accessory from a weapon with a similar translated name.",
+      "slug": "neck_items",
+      "label": "Compare neck items"
+    }
   },
   {
     "id": "iron-collar",
@@ -300,14 +330,12 @@
   {
     "id": "salmon-supreme",
     "name": "Salmon Supreme",
-    "slot": "consumable",
-    "rarity": "rare",
-    "effects": [
-      "Full HP heal",
-      "Cleanse all"
-    ],
-    "description": "A whole salmon. Hand-prepared. Disappears in seconds.",
-    "drop": "Rare drops, shops"
+    "correction": {
+      "heading": "Check healing and status removal separately",
+      "body": "We withdrew the full-heal and cleanse claims. If reporting a possible match, record which status was present, its duration and whether it disappeared immediately or at the next turn.",
+      "slug": "consumables",
+      "label": "Compare consumables"
+    }
   },
   {
     "id": "phoenix-feather",
