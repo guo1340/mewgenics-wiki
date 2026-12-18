@@ -113,6 +113,25 @@
       card.append(scores);
       summary.append(card);
     }
+    // Match by kitten identity within a group, regardless of parent order.
+    const kittens = new Map();
+    for (const r of rows) {
+      const id = JSON.stringify([fold(r.group), fold(r.kitten)]);
+      if (!kittens.has(id)) kittens.set(id, []);
+      kittens.get(id).push(r);
+    }
+    const combined = document.createElement('ul');
+    for (const entries of kittens.values()) {
+      if (entries.length < 2) continue;
+      const pair = r => JSON.stringify([fold(r.parentA), fold(r.parentB)].sort());
+      const first = entries[0];
+      const label = first.group + ' · ' + first.kitten + ' — ';
+      const results = entries.map(r => r.stat + ' ' + r.c + ' (' + outcomes[classify(r.a, r.b, r.c)] + ')');
+      combined.append(text('li', label + (entries.every(r => pair(r) === pair(first))
+        ? results.join(', ')
+        : 'Parent labels differ. Check the observations before comparing stats.')));
+    }
+    if (combined.childElementCount) summary.append(text('h3', 'Stats by kitten'), combined);
     rows.forEach((r, i) => {
       const line = document.createElement('li');
       line.append(text('span', r.group + ' · ' + r.stat + ' · ' + r.parentA + ' ' + r.a + ' × ' + r.parentB + ' ' + r.b +

@@ -259,7 +259,7 @@ function writeSitemap(allRoutes) {
     '/enemies/rat', '/enemies/moss-pup', '/cats/box',
     '/status', '/strategies/burn-stack', '/guides/beginner-guide', '/guides/genetics-guide', '/guides', '/cats/sprinkles', '/items/tide-charm', '/items', '/enemies/fire-imp',
     '/cats', '/cats/mossback', '/cats/oracle', '/cats/mittens', '/cats/biscuit', '/strategies', '/strategies/shadow-flank', '/cats/tornado', '/cats/phantom', '/cats/rustback', '/cats/goldie', '/cats/midnight', '/cats/sir-whiskers']);
-  const revised = new Set(['/strategies', '/strategies/mark-and-execute', '/strategies/rooted-tank',
+  const revised = new Set(['/guides/genetics-guide', '/strategies', '/strategies/mark-and-execute', '/strategies/rooted-tank',
     '/items', '/items/whisker-of-the-empress', '/enemies', '/enemies/crypt-king',
     '/locations', '/locations/sunken-crypt', '/cats', '/cats/rustback',
     '/enemies/rat', '/enemies/cursed-crow', '/enemies/ghost-cat']);
