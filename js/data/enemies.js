@@ -333,22 +333,27 @@
   {
     "id": "sand-wyrm",
     "name": "Sand Wyrm",
-    "type": "earth",
-    "hp": 60,
-    "speed": 4,
-    "threat": "high",
-    "attacks": [
-      "Burrow",
-      "Eruption (10 AoE dmg)"
-    ],
-    "drops": [
-      "Wyrm Scale",
-      "Silver Whisker (rare)"
-    ],
-    "tactics": "Burrows then re-emerges. Track its tile telegraph and move before it surfaces.",
-    "locations": [
-      "ember-wastes"
-    ]
+    "threat": "unverified",
+    "correction": {
+      "heading": "Which Desert worm is on the board?",
+      "body": "Read the unit name before choosing a destination. A Death Worm occupies two tiles by two. After its dash it digs underground. If your cat ends movement on top of the buried worm, the worm can eat it. Check the landing tile even when the path looks clear.",
+      "question": "Is the worm gaining height instead?",
+      "advice": "A Bone Worm stays in place and gains range as it grows taller. Damage makes it shorter. If you see that name, consider hitting it to reduce its reach before moving a vulnerable cat closer. Neither record confirms the name Sand Wyrm.",
+      "sources": [
+        [
+          "Death_Worm",
+          "Death Worm footprint and burrow"
+        ],
+        [
+          "Bone_Worm",
+          "Bone Worm height and range"
+        ],
+        [
+          "The_Desert",
+          "Desert enemy list"
+        ]
+      ]
+    }
   },
   {
     "id": "moss-pup",

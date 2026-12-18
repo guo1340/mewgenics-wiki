@@ -238,7 +238,7 @@
   },
   {
     "title": "Sand Wyrm",
-    "sub": "Enemy",
+    "sub": "Unverified enemy name",
     "href": "/enemies/sand-wyrm"
   },
   {
@@ -273,7 +273,7 @@
   },
   {
     "title": "Sunlit Garden",
-    "sub": "Location",
+    "sub": "Unverified location name",
     "href": "/locations/garden"
   },
   {

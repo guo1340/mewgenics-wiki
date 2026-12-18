@@ -175,16 +175,9 @@
   {
     "id": "garden",
     "name": "Sunlit Garden",
-    "tier": "low",
-    "enemies": [
-      "moss-pup",
-      "rat"
-    ],
-    "drops": [
-      "Feather Bow"
-    ],
-    "description": "A peaceful event biome. No bosses, lighter enemies, slightly inflated treat drops. Good for warming up new generations.",
-    "tips": "If a kitten survives the Garden it has a higher chance of inheriting Lucky."
+    "tier": "unverified",
+    "description": "Check Lucky and Luck separately before choosing a chapter or breeding pair.",
+    "correction": true
   }
 ];
 })(typeof window !== 'undefined' ? window : globalThis);

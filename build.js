@@ -220,7 +220,7 @@ function buildPage(template, route) {
     html = html.replace('</head>', '  <link rel="stylesheet" href="/css/breeding-log.css" />\n  </head>');
     html = html.replace('</body>', '  <script defer src="/js/breeding-log.js"></script>\n  </body>');
   }
-  if (['/enemies/tree-husk', '/enemies/moss-pup', '/items/iron-collar', '/items/mossy-cloak', '/locations/old-forest', '/about', '/privacy-policy', '/contact', '/guides/genetics-guide', '/abilities/bless', '/cats/sir-whiskers', '/items/cursed-idol', '/items/gravekeeper-mask'].includes(route) ||
+  if (['/enemies/sand-wyrm', '/locations/garden', '/enemies/tree-husk', '/enemies/moss-pup', '/items/iron-collar', '/items/mossy-cloak', '/locations/old-forest', '/about', '/privacy-policy', '/contact', '/guides/genetics-guide', '/abilities/bless', '/cats/sir-whiskers', '/items/cursed-idol', '/items/gravekeeper-mask'].includes(route) ||
       (route.startsWith('/abilities/') && !D.abilities.find(a => a.id === route.slice(11))?.sources?.length)) {
     html = html.replace(/<script\s+async\s+src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[^"]*"[^>]*><\/script>/, '');
   }
@@ -264,7 +264,7 @@ function writeSitemap(allRoutes) {
     '/enemies/rat', '/enemies/moss-pup', '/cats/box',
     '/status', '/strategies/burn-stack', '/guides/beginner-guide', '/guides/genetics-guide', '/guides', '/cats/sprinkles', '/items/tide-charm', '/items', '/enemies/fire-imp',
     '/cats', '/cats/mossback', '/cats/oracle', '/cats/mittens', '/cats/biscuit', '/strategies', '/strategies/shadow-flank', '/cats/tornado', '/cats/phantom', '/cats/rustback', '/cats/goldie', '/cats/midnight', '/cats/sir-whiskers']);
-  const revised = new Set(['/enemies/tree-husk', '/enemies/moss-pup', '/items/iron-collar', '/items/mossy-cloak', '/locations/old-forest', '/locations', '/items/cursed-idol', '/items/gravekeeper-mask', '/items', '/mutations/rat-tail', '/mutations', '/abilities/bless', '/abilities', '/guides/genetics-guide', '/strategies', '/strategies/mark-and-execute', '/strategies/rooted-tank',
+  const revised = new Set(['/enemies/sand-wyrm', '/locations/garden', '/enemies/tree-husk', '/enemies/moss-pup', '/items/iron-collar', '/items/mossy-cloak', '/locations/old-forest', '/locations', '/items/cursed-idol', '/items/gravekeeper-mask', '/items', '/mutations/rat-tail', '/mutations', '/abilities/bless', '/abilities', '/guides/genetics-guide', '/strategies', '/strategies/mark-and-execute', '/strategies/rooted-tank',
     '/items', '/items/whisker-of-the-empress', '/enemies', '/enemies/crypt-king',
     '/locations', '/locations/sunken-crypt', '/cats', '/cats/rustback',
     '/enemies/rat', '/enemies/cursed-crow', '/enemies/ghost-cat']);

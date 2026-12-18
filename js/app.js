@@ -91,7 +91,6 @@
       'phoenix-feather': '/assets/images/game/items/air-horn.svg'
     },
     enemies: {
-      'sand-wyrm': '/assets/images/game/enemies/amoeba.png',
     },
     biomes: {
       alley: '/assets/images/game/biomes/alley.png',
@@ -104,7 +103,6 @@
     },
     locations: {
       'ember-wastes': '/assets/images/game/screenshots/gameplay-130.jpg',
-      garden: '/assets/images/game/biomes/alley.png'
     }
   };
 
@@ -175,7 +173,7 @@
   /* Ad slots */
   function adSlot(format) {
     if (parseRoute() === '/abilities/bless' || (parseRoute().startsWith('/abilities/') && !lookupAbility(parseRoute().slice(11))?.sources?.length)) return '';
-    if (['/enemies/tree-husk', '/enemies/moss-pup', '/items/iron-collar', '/items/mossy-cloak', '/locations/old-forest', '/about', '/privacy-policy', '/contact', '/404.html', '/guides/genetics-guide', '/cats/sir-whiskers', '/items/cursed-idol', '/items/gravekeeper-mask'].includes(parseRoute())) return '';
+    if (['/enemies/sand-wyrm', '/locations/garden', '/enemies/tree-husk', '/enemies/moss-pup', '/items/iron-collar', '/items/mossy-cloak', '/locations/old-forest', '/about', '/privacy-policy', '/contact', '/404.html', '/guides/genetics-guide', '/cats/sir-whiskers', '/items/cursed-idol', '/items/gravekeeper-mask'].includes(parseRoute())) return '';
     const f = format || 'rectangle';
     const isBanner = f === 'banner';
 
@@ -904,11 +902,11 @@
             </a>`).join('')}
         </div>
         <h2>Unverified names</h2>
-        <p>We could not confirm these names in the enemy list. Check your game before using an older profile. The first two links below explain corrections.</p>
+        <p>We could not confirm these names in the enemy list. Check your game before using an older profile. Each link explains what changed.</p>
         <ul>
           <li><a href="/enemies/tree-husk/">Tree Husk</a> · Check the Husk and Edema cycle</li>
           <li><a href="/enemies/moss-pup/">Moss Pup</a> · Check the unit type and footprint</li>
-          <li><a href="/enemies/sand-wyrm/">Sand Wyrm</a> · Awaiting review</li>
+          <li><a href="/enemies/sand-wyrm/">Sand Wyrm</a> · Compare Death Worm and Bone Worm</li>
         </ul>
       </div>
       ${adSlot('in-article')}
@@ -1015,6 +1013,27 @@
   function renderLocationDetail(id) {
     const l = lookupLocation(id);
     if (!l) return render404(id);
+    if (id === 'garden') {
+      main.innerHTML = `
+        <article class="page">
+          <div class="breadcrumb"><a href="/locations/">Locations</a> / Sunlit Garden</div>
+          <h1>Sunlit Garden (unverified)</h1>
+          <p>We could not confirm Sunlit Garden on the Mewgenics chapter list. We withdrew the enemy list, rewards and claim that surviving here improves a kitten’s chance of inheriting Lucky.</p>
+          <h2>Are you looking for Lucky or a high Luck stat?</h2>
+          <p>Check the cat’s passive abilities first. <strong>Lucky</strong> is a Collarless passive that adds four Luck. The upgraded version adds seven instead. The upgrade changes the bonus by three points. A high number on the stat screen alone does not tell you whether the cat has that passive.</p>
+          <h2>What to check before choosing parents</h2>
+          <p>If you want to pass on the ability, check for the exact passive name on the parents. If you only care about the resulting score, compare the kitten’s Luck separately. Keep a note of any active bonuses before comparing two cats. We found no evidence that a trip to this location helps either goal.</p>
+          <h2>Check the records</h2>
+          <ul>
+            <li><a href="https://mewgenics.wiki.gg/wiki/Chapters">Adventure map and chapter names</a></li>
+            <li><a href="https://mewgenics.wiki.gg/wiki/Lucky">Lucky and Lucky+ bonuses</a></li>
+            <li><a href="https://mewgenics.wiki.gg/wiki/Luck">Luck stat</a></li>
+            <li><a href="https://mewgenics.wiki.gg/wiki/Breeding">Passive inheritance</a></li>
+          </ul>
+          <p>If this name appears on your map, <a href="/contact/">report the location</a> with its chapter, language, version and mods. Correction published 2026-12-18.</p>
+        </article>`;
+      return;
+    }
     if (l.correction) {
       main.innerHTML = `
         <article class="page">
