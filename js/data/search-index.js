@@ -297,53 +297,8 @@
     "href": "/status/#stealth"
   },
   {
-    "title": "Fire affinity (F)",
-    "sub": "Gene",
-    "href": "/genes"
-  },
-  {
-    "title": "Water affinity (W)",
-    "sub": "Gene",
-    "href": "/genes"
-  },
-  {
-    "title": "Earth affinity (E)",
-    "sub": "Gene",
-    "href": "/genes"
-  },
-  {
-    "title": "Dark affinity (D)",
-    "sub": "Gene",
-    "href": "/genes"
-  },
-  {
-    "title": "Long-haired (L)",
-    "sub": "Gene",
-    "href": "/genes"
-  },
-  {
-    "title": "Tabby pattern (T)",
-    "sub": "Gene",
-    "href": "/genes"
-  },
-  {
-    "title": "Mutant (M)",
-    "sub": "Gene",
-    "href": "/genes"
-  },
-  {
-    "title": "Battle-Scarred (B)",
-    "sub": "Gene",
-    "href": "/genes"
-  },
-  {
-    "title": "Swift (S)",
-    "sub": "Gene",
-    "href": "/genes"
-  },
-  {
-    "title": "Nine-Lives (N)",
-    "sub": "Gene",
+    "title": "Gene Index · Starting stats, Stimulation and mutations",
+    "sub": "Breeding",
     "href": "/genes"
   },
   {

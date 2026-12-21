@@ -150,74 +150,19 @@
   ],
   "genes": [
     {
-      "id": "F",
-      "name": "Fire affinity (F)",
-      "dominant": "Fire affinity",
-      "recessive": "No affinity",
-      "effect": "+10% fire damage when FF (homozygous dominant). +5% when Ff."
+      "name": "Starting stats",
+      "href": "/genetics/",
+      "effect": "Each of the seven core stats comes from one parent at a time. Later stat gains stay with the parent."
     },
     {
-      "id": "W",
-      "name": "Water affinity (W)",
-      "dominant": "Water affinity",
-      "recessive": "No affinity",
-      "effect": "+10% water damage when WW."
+      "name": "Room Stimulation",
+      "href": "/breeding/",
+      "effect": "Positive Stimulation favors the higher value. Negative Stimulation favors the lower one. Check your room before pairing."
     },
     {
-      "id": "E",
-      "name": "Earth affinity (E)",
-      "dominant": "Earth affinity",
-      "recessive": "No affinity",
-      "effect": "+5 HP when EE."
-    },
-    {
-      "id": "D",
-      "name": "Dark affinity (D)",
-      "dominant": "Dark affinity",
-      "recessive": "No affinity",
-      "effect": "Unlocks Curse abilities when DD. Reduced healing received."
-    },
-    {
-      "id": "L",
-      "name": "Long-haired (L)",
-      "dominant": "Long-haired",
-      "recessive": "Short-haired",
-      "effect": "+1 defense when LL. Cosmetic when Ll."
-    },
-    {
-      "id": "T",
-      "name": "Tabby pattern (T)",
-      "dominant": "Tabby",
-      "recessive": "Solid coat",
-      "effect": "Cosmetic. Used as breeding flag for some questlines."
-    },
-    {
-      "id": "M",
-      "name": "Mutant (M)",
-      "dominant": "Mutant",
-      "recessive": "Normal",
-      "effect": "Random extra trait when MM. Effects vary wildly."
-    },
-    {
-      "id": "B",
-      "name": "Battle-Scarred (B)",
-      "dominant": "Battle-Scarred",
-      "recessive": "Pristine",
-      "effect": "+1 attack per scar when BB. Stacks with combat history."
-    },
-    {
-      "id": "S",
-      "name": "Swift (S)",
-      "dominant": "Swift",
-      "recessive": "Steady",
-      "effect": "+1 speed when SS."
-    },
-    {
-      "id": "N",
-      "name": "Nine-Lives (N)",
-      "dominant": "Nine-Lives",
-      "recessive": "Normal",
-      "effect": "Survive a lethal blow once per fight when NN. Extremely rare."
+      "name": "Inherited mutations",
+      "href": "/mutations/",
+      "effect": "Compare the same part on both cats. A body part can be rerolled after inheritance, so check the kitten too."
     }
   ],
   "patches": [
@@ -2112,53 +2057,8 @@
       "href": "/status/#stealth"
     },
     {
-      "title": "Fire affinity (F)",
-      "sub": "Gene",
-      "href": "/genes"
-    },
-    {
-      "title": "Water affinity (W)",
-      "sub": "Gene",
-      "href": "/genes"
-    },
-    {
-      "title": "Earth affinity (E)",
-      "sub": "Gene",
-      "href": "/genes"
-    },
-    {
-      "title": "Dark affinity (D)",
-      "sub": "Gene",
-      "href": "/genes"
-    },
-    {
-      "title": "Long-haired (L)",
-      "sub": "Gene",
-      "href": "/genes"
-    },
-    {
-      "title": "Tabby pattern (T)",
-      "sub": "Gene",
-      "href": "/genes"
-    },
-    {
-      "title": "Mutant (M)",
-      "sub": "Gene",
-      "href": "/genes"
-    },
-    {
-      "title": "Battle-Scarred (B)",
-      "sub": "Gene",
-      "href": "/genes"
-    },
-    {
-      "title": "Swift (S)",
-      "sub": "Gene",
-      "href": "/genes"
-    },
-    {
-      "title": "Nine-Lives (N)",
-      "sub": "Gene",
+      "title": "Gene Index · Starting stats, Stimulation and mutations",
+      "sub": "Breeding",
       "href": "/genes"
     },
     {

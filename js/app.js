@@ -368,24 +368,37 @@
      GUIDES
      ============================================================ */
   function renderGuidesList() {
-    const guides = D.guides || [];
+    const choices = [
+      ['beginner-guide', 'First trip', 'Choose your tutorial pair, check mana costs and budget Food before ending the day.'],
+      ['team-building', 'Party roles', 'Decide who can hold the front and who needs a clear shot. Then check the basic attacks on your collars.'],
+      ['genetics-guide', 'Breeding log', 'Enter a starting stat for each parent and kitten to count matches for that pair.'],
+      ['mutations-guide', 'Inherited parts', 'Compare Ram Horns and Deer Horns for a cat with a melee basic attack.']
+    ];
     main.innerHTML = `
       ${adSlot('banner')}
-      <div class="page guide-page">
+      <article class="page guide-page">
         <h1>Mewgenics Strategy Guides</h1>
-        <div class="breadcrumb">Home / Guides</div>
-        <p class="lede">These are the high-value strategy pages: beginner planning, genetics, mutations, team building, and decision-making topics that help players decide what to actually do.</p>
+        <div class="breadcrumb"><a href="/">Home</a> / Guides</div>
+        <p class="lede">Heading out? Start with the tutorial or plan your party. Back at the house? Count tonight’s Food before deciding which kittens to compare.</p>
         <div class="guide-grid">
-          ${guides.map(g => `
-            <a class="card guide-card" href="/guides/${esc(g.id)}/">
-              <span class="guide-priority">${esc(g.priority || g.category || 'Guide')}</span>
-              <h4>${esc(g.title)}</h4>
-              <p>${esc(g.summary)}</p>
-              <span class="guide-date">Updated ${esc(g.updated || '')}</span>
-            </a>
-          `).join('')}
+          ${choices.map(([id, label, tip]) => {
+            const guide = D.guides.find(g => g.id === id);
+            return `
+              <a class="card guide-card" href="/guides/${esc(id)}/">
+                <span class="guide-priority">${esc(label)}</span>
+                <h2>${esc(guide.title)}</h2>
+                <p>${esc(tip)}</p>
+                <span class="guide-date">Updated ${esc(guide.updated)}</span>
+              </a>`;
+          }).join('')}
         </div>
-      </div>
+        <h2>Can you feed the house tonight?</h2>
+        <p>Suppose you have seven indoor cats that each eat one Food, five Food in storage and room for ten more. You’re two short. If Tracy has a pack in stock at P Mart, five coins buy ten Food. After the purchase and one night’s meals, you have 5 + 10 − 7 = <strong>8 Food left</strong>.</p>
+        <p>With the same seven cats and no other changes, that covers one more night and leaves one Food. If your roster changes, count again. Check for special diets before using one Food per cat.</p>
+        <h2>Which kitten fits the team?</h2>
+        <p>If you want extra knockback from Ram Horns, check for a melee basic attack first. A ranged basic won’t trigger that bonus. Compare <a href="/classes/">collar attacks</a> before using the <a href="/genes/">gene index</a> to check starting stats and inherited parts separately.</p>
+        <p>Desktop 1.1 references · <a href="https://mewgenics.wiki.gg/wiki/Food">Food and shop prices</a> · <a href="https://mewgenics.wiki.gg/wiki/Mutations">Horn effects</a> · <a href="https://mewgenics.wiki.gg/wiki/Breeding">Inheritance</a> · <a href="https://mewgenics.wiki.gg/wiki/Version_History">Version history</a></p>
+      </article>
       ${adSlot('in-article')}
     `;
   }
@@ -1410,26 +1423,28 @@
   function renderGenesList() {
     main.innerHTML = `
       ${adSlot('banner')}
-      <div class="page">
+      <article class="page">
         <h1>Gene Index</h1>
-        <div class="breadcrumb">Home / Genes</div>
-        <p>Every gene tracked by the breeding system. See <a href="/genetics/">Genetics</a> for inheritance rules and <a href="/breeding/">Breeding</a> for how to combine them.</p>
-        <table class="data">
-          <thead><tr>
-            <th>Gene</th><th>Dominant</th><th>Recessive</th><th>Effect</th>
-          </tr></thead>
-          <tbody>
-            ${D.genes.map(g => `
-              <tr>
-                <td><strong>${esc(g.name)}</strong></td>
-                <td>${esc(g.dominant)}</td>
-                <td>${esc(g.recessive)}</td>
-                <td>${esc(g.effect)}</td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
-      </div>
+        <div class="breadcrumb"><a href="/">Home</a> / Genes</div>
+        <p>Compare the starting value of each stat with the same stat on both parents. Check visible parts separately. A kitten can inherit a parent’s Speed without getting its ears.</p>
+        <h2>What can a kitten inherit?</h2>
+        <div class="cards">
+          ${D.genes.map(g => `
+            <a class="card" href="${esc(g.href)}">
+              <h3>${esc(g.name)}</h3>
+              <p>${esc(g.effect)}</p>
+            </a>`).join('')}
+        </div>
+        <h2>Why does the kitten have 5 Speed?</h2>
+        <p>Suppose one parent started with 4 Speed and the other with 6. At the inheritance step the kitten gets 4 or 6. The midpoint, 5, is neither parent’s value.</p>
+        <ol>
+          <li><strong>Check the display.</strong> Tink’s base stat upgrade separates starting stats from modifiers. A parent that started at 4 and later gained 1 still contributes 4.</li>
+          <li><strong>Check the pair.</strong> If both confirmed starting values are 4 and 6 and the kitten reads 5, record that as a nonmatch. Leave the cause open until you can verify all three readings.</li>
+          <li><strong>Check the part separately.</strong> If the kitten also has Ram Horns, note that under ears. The horns add one point of knockback to a melee basic attack. They don’t tell you which parent supplied Speed.</li>
+        </ol>
+        <p>An earlier version of this index assigned letter pairs to effects such as fire damage. We removed those unsupported entries. Use the <a href="/guides/genetics-guide/">breeding log</a> to compare observed values.</p>
+        <p>Desktop 1.1 references · <a href="https://mewgenics.wiki.gg/wiki/Stats">Starting stats</a> · <a href="https://mewgenics.wiki.gg/wiki/Breeding">Inheritance steps</a> · <a href="https://mewgenics.wiki.gg/wiki/Tink">Base stat display</a> · <a href="https://mewgenics.wiki.gg/wiki/Mutations">Ear mutations</a> · <a href="https://mewgenics.wiki.gg/wiki/Version_History">Version history</a></p>
+      </article>
       ${adSlot('in-article')}
     `;
   }
@@ -1599,7 +1614,7 @@
     (D.mutations || []).forEach(m => index.push({ title: m.name, sub: 'Mutation', href: '/mutations/' + m.id }));
     (D.biomes || []).forEach(b => index.push({ title: b.name, sub: 'Biome', href: '/biomes/' + b.id }));
     (D.statuses || []).forEach(s   => index.push({ title: s.name, sub: 'Status',   href: '/status/#' + s.id }));
-    (D.genes || []).forEach(g      => index.push({ title: g.name, sub: 'Gene',     href: '/genes' }));
+    (D.genes || []).forEach(g      => index.push({ title: g.name, sub: 'Breeding', href: '/genes' }));
     (D.strategies || []).forEach(s => index.push({ title: s.title, sub: 'Strategy', href: '/strategies/' + s.id }));
     (D.guides || []).forEach(g => index.push({ title: g.title, sub: 'Guide', href: '/guides/' + g.id }));
     (D.patches || []).forEach(p    => index.push({ title: 'Patch ' + p.version, sub: 'Patch', href: '/patches' }));

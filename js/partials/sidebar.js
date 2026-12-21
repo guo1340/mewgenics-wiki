@@ -53,6 +53,13 @@
   }
 
   function renderRightNav(route, adHtml) {
+    if (route === '/genes' || route === '/guides') {
+      return '<h3>At the house</h3><ul>' +
+        '<li><a href="/genetics/">Compare siblings</a></li>' +
+        '<li><a href="/breeding/">Plan a room</a></li>' +
+        '<li><a href="/guides/genetics-guide/">Breeding log</a></li>' +
+        '</ul><h3>Corrections</h3><p class="qd"><a href="/contact/">Report a mistake</a> with your game version.</p>' + (adHtml || '');
+    }
     if (['/combat', '/patches', '/locations'].includes(route)) {
       return '<h3>Player guides</h3><ul>' +
         '<li><a href="/guides/beginner-guide/">First adventure</a></li>' +

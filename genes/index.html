@@ -4,18 +4,18 @@
     <meta charset="UTF-8" />
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gene Index - Mewgenics Wiki</title>
-    <meta name="description" content="Dominant and recessive gene effects used in breeding decisions." />
+    <title>Mewgenics gene index | Check kitten stats and parts</title>
+    <meta name="description" content="Compare starting Speed with both parents. Check room Stimulation, inherited parts and what to do when a kitten’s stats differ." />
     <link rel="canonical" href="https://mewgenics.gamewikihub.com/genes/" />
     <meta property="og:site_name" content="Mewgenics Wiki" />
-    <meta property="og:title" content="Gene Index - Mewgenics Wiki" />
-    <meta property="og:description" content="Dominant and recessive gene effects used in breeding decisions." />
+    <meta property="og:title" content="Mewgenics gene index | Check kitten stats and parts" />
+    <meta property="og:description" content="Compare starting Speed with both parents. Check room Stimulation, inherited parts and what to do when a kitten’s stats differ." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://mewgenics.gamewikihub.com/genes/" />
     <meta property="og:image" content="https://mewgenics.gamewikihub.com/assets/images/game/screenshots/library-hero.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Gene Index - Mewgenics Wiki" />
-    <meta name="twitter:description" content="Dominant and recessive gene effects used in breeding decisions." />
+    <meta name="twitter:title" content="Mewgenics gene index | Check kitten stats and parts" />
+    <meta name="twitter:description" content="Compare starting Speed with both parents. Check room Stimulation, inherited parts and what to do when a kitten’s stats differ." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -57,89 +57,36 @@
           data-full-width-responsive="true"></ins>
       </div>
 
-      <div class="page">
+      <article class="page">
         <h1>Gene Index</h1>
-        <div class="breadcrumb">Home / Genes</div>
-        <p>Every gene tracked by the breeding system. See <a href="/genetics/">Genetics</a> for inheritance rules and <a href="/breeding/">Breeding</a> for how to combine them.</p>
-        <table class="data">
-          <thead><tr>
-            <th>Gene</th><th>Dominant</th><th>Recessive</th><th>Effect</th>
-          </tr></thead>
-          <tbody>
+        <div class="breadcrumb"><a href="/">Home</a> / Genes</div>
+        <p>Compare the starting value of each stat with the same stat on both parents. Check visible parts separately. A kitten can inherit a parent’s Speed without getting its ears.</p>
+        <h2>What can a kitten inherit?</h2>
+        <div class="cards">
 
-              <tr>
-                <td><strong>Fire affinity (F)</strong></td>
-                <td>Fire affinity</td>
-                <td>No affinity</td>
-                <td>+10% fire damage when FF (homozygous dominant). +5% when Ff.</td>
-              </tr>
-
-              <tr>
-                <td><strong>Water affinity (W)</strong></td>
-                <td>Water affinity</td>
-                <td>No affinity</td>
-                <td>+10% water damage when WW.</td>
-              </tr>
-
-              <tr>
-                <td><strong>Earth affinity (E)</strong></td>
-                <td>Earth affinity</td>
-                <td>No affinity</td>
-                <td>+5 HP when EE.</td>
-              </tr>
-
-              <tr>
-                <td><strong>Dark affinity (D)</strong></td>
-                <td>Dark affinity</td>
-                <td>No affinity</td>
-                <td>Unlocks Curse abilities when DD. Reduced healing received.</td>
-              </tr>
-
-              <tr>
-                <td><strong>Long-haired (L)</strong></td>
-                <td>Long-haired</td>
-                <td>Short-haired</td>
-                <td>+1 defense when LL. Cosmetic when Ll.</td>
-              </tr>
-
-              <tr>
-                <td><strong>Tabby pattern (T)</strong></td>
-                <td>Tabby</td>
-                <td>Solid coat</td>
-                <td>Cosmetic. Used as breeding flag for some questlines.</td>
-              </tr>
-
-              <tr>
-                <td><strong>Mutant (M)</strong></td>
-                <td>Mutant</td>
-                <td>Normal</td>
-                <td>Random extra trait when MM. Effects vary wildly.</td>
-              </tr>
-
-              <tr>
-                <td><strong>Battle-Scarred (B)</strong></td>
-                <td>Battle-Scarred</td>
-                <td>Pristine</td>
-                <td>+1 attack per scar when BB. Stacks with combat history.</td>
-              </tr>
-
-              <tr>
-                <td><strong>Swift (S)</strong></td>
-                <td>Swift</td>
-                <td>Steady</td>
-                <td>+1 speed when SS.</td>
-              </tr>
-
-              <tr>
-                <td><strong>Nine-Lives (N)</strong></td>
-                <td>Nine-Lives</td>
-                <td>Normal</td>
-                <td>Survive a lethal blow once per fight when NN. Extremely rare.</td>
-              </tr>
-
-          </tbody>
-        </table>
-      </div>
+            <a class="card" href="/genetics/">
+              <h3>Starting stats</h3>
+              <p>Each of the seven core stats comes from one parent at a time. Later stat gains stay with the parent.</p>
+            </a>
+            <a class="card" href="/breeding/">
+              <h3>Room Stimulation</h3>
+              <p>Positive Stimulation favors the higher value. Negative Stimulation favors the lower one. Check your room before pairing.</p>
+            </a>
+            <a class="card" href="/mutations/">
+              <h3>Inherited mutations</h3>
+              <p>Compare the same part on both cats. A body part can be rerolled after inheritance, so check the kitten too.</p>
+            </a>
+        </div>
+        <h2>Why does the kitten have 5 Speed?</h2>
+        <p>Suppose one parent started with 4 Speed and the other with 6. At the inheritance step the kitten gets 4 or 6. The midpoint, 5, is neither parent’s value.</p>
+        <ol>
+          <li><strong>Check the display.</strong> Tink’s base stat upgrade separates starting stats from modifiers. A parent that started at 4 and later gained 1 still contributes 4.</li>
+          <li><strong>Check the pair.</strong> If both confirmed starting values are 4 and 6 and the kitten reads 5, record that as a nonmatch. Leave the cause open until you can verify all three readings.</li>
+          <li><strong>Check the part separately.</strong> If the kitten also has Ram Horns, note that under ears. The horns add one point of knockback to a melee basic attack. They don’t tell you which parent supplied Speed.</li>
+        </ol>
+        <p>An earlier version of this index assigned letter pairs to effects such as fire damage. We removed those unsupported entries. Use the <a href="/guides/genetics-guide/">breeding log</a> to compare observed values.</p>
+        <p>Desktop 1.1 references · <a href="https://mewgenics.wiki.gg/wiki/Stats">Starting stats</a> · <a href="https://mewgenics.wiki.gg/wiki/Breeding">Inheritance steps</a> · <a href="https://mewgenics.wiki.gg/wiki/Tink">Base stat display</a> · <a href="https://mewgenics.wiki.gg/wiki/Mutations">Ear mutations</a> · <a href="https://mewgenics.wiki.gg/wiki/Version_History">Version history</a></p>
+      </article>
 
       <div class="ad-slot ad-in-article" role="complementary" aria-label="Advertisements">
         <span class="ad-label">Advertisements</span>
@@ -152,7 +99,7 @@
       </div>
 
     </main>
-      <aside class="right" id="rightNav"><h3>Quick Links</h3><ul><li><a href="/cats/">All cats</a></li><li><a href="/classes/">Classes</a></li><li><a href="/abilities/">All abilities</a></li><li><a href="/mutations/">Mutations</a></li><li><a href="/items/">All items</a></li><li><a href="/enemies/">Bestiary</a></li><li><a href="/strategies/">Strategies</a></li><li><a href="/guides/">Guides</a></li></ul><h3>Did you know?</h3><p class="qd">Breeding power comes from stat inheritance, skill inheritance, mutations, and disorder control, not just one lucky cat.</p><h3>Contribute</h3><p class="qd">Found wrong info? Edit <code>js/data/*.js</code> in the GitHub repo and open a PR.</p>
+      <aside class="right" id="rightNav"><h3>At the house</h3><ul><li><a href="/genetics/">Compare siblings</a></li><li><a href="/breeding/">Plan a room</a></li><li><a href="/guides/genetics-guide/">Breeding log</a></li></ul><h3>Corrections</h3><p class="qd"><a href="/contact/">Report a mistake</a> with your game version.</p>
       <div class="ad-slot ad-rectangle" role="complementary" aria-label="Advertisements">
         <span class="ad-label">Advertisements</span>
         <ins class="adsbygoogle"
