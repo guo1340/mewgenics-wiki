@@ -1120,7 +1120,7 @@
           ${(D.classes || []).map(c => `
             <a class="card" href="/classes/${esc(c.id)}/">
               ${media(c.image, c.name)}
-              <h4>${esc(c.name)} ${tag(c.difficulty)}</h4>
+              <h4>${esc(c.name)}${c.difficulty ? ' ' + tag(c.difficulty) : ''}</h4>
               <p><strong>${esc(c.role)}</strong></p>
               <p>${esc(c.summary)}</p>
             </a>
@@ -1134,6 +1134,25 @@
   function renderClassDetail(id) {
     const c = lookupClass(id);
     if (!c) return render404(id);
+    if (c.guide) {
+      main.innerHTML = `
+        ${adSlot('banner')}
+        <article class="page">
+          <div class="breadcrumb"><a href="/classes/">Classes</a> / ${esc(c.name)}</div>
+          <h1>${esc(c.guide.title)}</h1>
+          <p>${esc(c.guide.lead)}</p>
+          <p class="callout tip">These examples use desktop 1.1 with no other modifiers. On a beta build, compare your tooltips first. See the <a href="https://mewgenics.wiki.gg/wiki/Version_History">version history</a>.</p>
+          ${c.guide.sections.map(s => `
+            <h2>${esc(s.heading)}</h2>
+            ${s.paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}
+            <p><small>References · ${s.sources.map(([label, path]) => `<a href="https://mewgenics.wiki.gg/wiki/${esc(path)}">${esc(label)}</a>`).join(' · ')}</small></p>
+          `).join('')}
+          <p>For more on the order of actions, see the <a href="/cats/tornado/">turn order example</a>.</p>
+        </article>
+        ${adSlot('in-article')}
+      `;
+      return;
+    }
     main.innerHTML = `
       ${adSlot('banner')}
       <div class="page">

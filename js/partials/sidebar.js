@@ -53,6 +53,14 @@
   }
 
   function renderRightNav(route, adHtml) {
+    if (route === '/classes/druid') {
+      return '<h3>Battle planning</h3><ul>' +
+        '<li><a href="/classes/">Class directory</a></li>' +
+        '<li><a href="/cats/">Cat stats and mana</a></li>' +
+        '<li><a href="/status/">Status effects</a></li>' +
+        '</ul><h3>Corrections</h3><p class="qd"><a href="/contact/">Report a mistake</a> with your game version.</p>' +
+        (adHtml || '');
+    }
     if (['/enemies/rat', '/enemies/cursed-crow', '/enemies/ghost-cat'].includes(route)) {
       const links = [
         ['/enemies/rat', 'Lil’ Rat dash'],
