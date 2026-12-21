@@ -167,6 +167,7 @@
 
   /* Ad slots */
   function adSlot(format) {
+    if (parseRoute() === '/mutations' || (parseRoute().startsWith('/mutations/') && parseRoute() !== '/mutations/rat-tail')) return '';
     if (parseRoute() === '/abilities/bless' || (parseRoute().startsWith('/abilities/') && !lookupAbility(parseRoute().slice(11))?.sources?.length)) return '';
     if (D.correctionRoutes.has(parseRoute())) return '';
     if (['/items/ember-charm', '/items/phoenix-feather', '/biomes/crypts', '/locations/ember-wastes', '/enemies/sand-wyrm', '/locations/garden', '/enemies/tree-husk', '/enemies/moss-pup', '/items/iron-collar', '/items/mossy-cloak', '/locations/old-forest', '/about', '/privacy-policy', '/contact', '/404.html', '/guides/genetics-guide', '/cats/sir-whiskers', '/items/cursed-idol', '/items/gravekeeper-mask'].includes(parseRoute())) return '';
@@ -1168,9 +1169,10 @@
       <div class="page">
         <h1>Mutations</h1>
         <div class="breadcrumb">Home / Mutations</div>
-        <p>Mutations are inheritable body changes that can alter stats, skills, utility, or combat behavior. Many are tradeoffs; the best ones improve a class plan without damaging its key stat.</p>
+        <p>Start with the part group and the full mutation name. Extra Paw appears with tails, while Ram Horns and Deer Horns appear with ears. Open a row for an example and the limits of its effect.</p>
+        <p>Compare the listings with your own tooltip. The <a href="https://mewgenics.wiki/mutations/">community mutation table</a> groups parts by slot. The Rat Tail guide also explains the equipment bonus.</p>
         <table class="data">
-          <thead><tr><th>Mutation</th><th>Body part</th><th>Type</th><th>Effect</th></tr></thead>
+          <thead><tr><th>Mutation</th><th>Part group</th><th>Focus</th><th>Effect</th></tr></thead>
           <tbody>${(D.mutations || []).map(m => `
             <tr>
               <td><a href="/mutations/${esc(m.id)}/" class="row-link">${esc(m.name)}</a></td>
@@ -1218,18 +1220,17 @@
         ${adSlot('in-article')}`;
       return;
     }
+    const next = lookupMutation(m.other);
     main.innerHTML = `
-      ${adSlot('banner')}
-      <div class="page">
-        <div class="breadcrumb"><a href="/mutations/">Mutations</a> / ${esc(m.name)}</div>
-        <h1>${esc(m.name)} ${tag(m.polarity)}</h1>
-        <p><strong>Body part:</strong> ${esc(m.part)}</p>
-        <p><strong>Effect:</strong> ${esc(m.effect)}</p>
-        <div class="callout tip"><strong>Breeding note:</strong> ${esc(m.notes)}</div>
-        <p>Mutation value depends on class role. A speed penalty may be acceptable on a Tank but disastrous on a Thief or Hunter.</p>
-      </div>
-      ${adSlot('in-article')}
-    `;
+      <article class="page">
+        <div class="breadcrumb"><a href="/mutations/">Mutations</a> / ${esc(m.part)}</div>
+        <h1>${esc(m.name)}</h1>
+        <p>${esc(m.effect)}</p>
+        ${m.advice.map(entry => `<h2>${esc(entry.heading)}</h2><p>${esc(entry.text)}</p>`).join('')}
+        <h2>Reference</h2>
+        <p><a href="https://mewgenics.wiki/mutations/">Community mutation table</a> · ${esc(m.refs)}. Checked 21 December 2026. Use your game tooltip if a later patch changes the effect.</p>
+        <p>Related guide · <a href="/mutations/${esc(next.id)}/">${esc(next.name)}</a></p>
+      </article>`;
   }
 
   function renderBiomesList() {

@@ -133,7 +133,7 @@ function routeInfo(route) {
     '/enemies': ['Enemies - Mewgenics Wiki', 'Plan for a dash, counterattack, explosion or teleport with five battle examples. Check creature size and identify unconfirmed names.'],
     '/locations': ['Locations - Mewgenics Wiki', 'Choose how to handle Butch on The Path or check your Sealed Crypt progress in the Boneyard. Older location entries are awaiting review.'],
     '/classes': ['Classes - Mewgenics Wiki', 'Class roles, strengths, weaknesses, and build notes.'],
-    '/mutations': ['Mutations - Mewgenics Wiki', 'Mutation index with body-part effects and breeding notes.'],
+    '/mutations': ['Mutations - Mewgenics Wiki', 'Compare mutation slots, stat changes and conditional effects, including Extra Paw, horn types and rerolls.'],
     '/biomes': ['Biomes - Mewgenics Wiki', 'Find the route through Sewers or Junkyard. Check which Act 1 chapter you still need to complete to unlock the Desert.'],
     '/status': ['Status effects and timing - Mewgenics Wiki', 'Compare Burn, Poison and Bleed at 3 HP. Look up trigger timing, stack changes, movement restrictions and defensive effects.'],
     '/genes': ['Gene Index - Mewgenics Wiki', 'Dominant and recessive gene effects used in breeding decisions.'],
@@ -222,7 +222,7 @@ function buildPage(template, route) {
     html = html.replace('</head>', '  <link rel="stylesheet" href="/css/breeding-log.css" />\n  </head>');
     html = html.replace('</body>', '  <script defer src="/js/breeding-log.js"></script>\n  </body>');
   }
-  if (D.correctionRoutes.has(route) || ['/items/ember-charm', '/items/phoenix-feather', '/biomes/crypts', '/locations/ember-wastes', '/enemies/sand-wyrm', '/locations/garden', '/enemies/tree-husk', '/enemies/moss-pup', '/items/iron-collar', '/items/mossy-cloak', '/locations/old-forest', '/about', '/privacy-policy', '/contact', '/guides/genetics-guide', '/abilities/bless', '/cats/sir-whiskers', '/items/cursed-idol', '/items/gravekeeper-mask'].includes(route) ||
+  if ((route === '/mutations' || (route.startsWith('/mutations/') && route !== '/mutations/rat-tail')) || D.correctionRoutes.has(route) || ['/items/ember-charm', '/items/phoenix-feather', '/biomes/crypts', '/locations/ember-wastes', '/enemies/sand-wyrm', '/locations/garden', '/enemies/tree-husk', '/enemies/moss-pup', '/items/iron-collar', '/items/mossy-cloak', '/locations/old-forest', '/about', '/privacy-policy', '/contact', '/guides/genetics-guide', '/abilities/bless', '/cats/sir-whiskers', '/items/cursed-idol', '/items/gravekeeper-mask'].includes(route) ||
       (route.startsWith('/abilities/') && !D.abilities.find(a => a.id === route.slice(11))?.sources?.length)) {
     html = html.replace(/<script\s+async\s+src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[^"]*"[^>]*><\/script>/, '');
   }
@@ -274,7 +274,7 @@ function writeSitemap(allRoutes) {
     const depth = route.split('/').filter(Boolean).length;
     const loc = publicUrl(route);
     const priority = route === '/' ? '1.0' : depth === 1 ? '0.8' : '0.7';
-    return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${revised.has(route) ? '2026-12-18' : updated.has(route) ? '2026-12-17' : '2026-06-03'}</lastmod>\n    <changefreq>${route === '/' ? 'daily' : 'weekly'}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
+    return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${(route === '/mutations' || (route.startsWith('/mutations/') && route !== '/mutations/rat-tail')) ? '2026-12-21' : revised.has(route) ? '2026-12-18' : updated.has(route) ? '2026-12-17' : '2026-06-03'}</lastmod>\n    <changefreq>${route === '/' ? 'daily' : 'weekly'}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
   }).join('\n');
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`, 'utf8');
 }

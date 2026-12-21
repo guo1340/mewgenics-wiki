@@ -1988,17 +1988,17 @@
     },
     {
       "title": "Extra Paw",
-      "sub": "Mutation",
+      "sub": "Tail · Strength",
       "href": "/mutations/extra-paw"
     },
     {
       "title": "Ram Horns",
-      "sub": "Mutation",
+      "sub": "Ear · Knockback",
       "href": "/mutations/ram-horns"
     },
     {
       "title": "Deer Horns",
-      "sub": "Mutation",
+      "sub": "Ear · Bleed",
       "href": "/mutations/deer-horns"
     },
     {
@@ -2007,33 +2007,33 @@
       "href": "/mutations/rat-tail"
     },
     {
-      "title": "Turtle Tail / Turtle Part",
-      "sub": "Mutation",
+      "title": "Turtle Bod and Turtle Head",
+      "sub": "Body and tail · Comparison",
       "href": "/mutations/turtle-tail"
     },
     {
-      "title": "Thorns",
-      "sub": "Mutation",
+      "title": "Thorn Tail and Deer Horns",
+      "sub": "Tail and ear · Thorns",
       "href": "/mutations/thorns"
     },
     {
       "title": "Exposed Brain",
-      "sub": "Mutation",
+      "sub": "Head · Tradeoff",
       "href": "/mutations/exposed-brain"
     },
     {
-      "title": "Mouth Skill Reroll",
-      "sub": "Mutation",
+      "title": "Clown Lips and level-up rerolls",
+      "sub": "Mouth · Reroll",
       "href": "/mutations/mouth-reroll"
     },
     {
-      "title": "Cursed Item Removal Tail",
-      "sub": "Mutation",
+      "title": "Mr. Worm and cursed equipment",
+      "sub": "Tail · Equipment",
       "href": "/mutations/cursed-item-tail"
     },
     {
-      "title": "Cyclops / One Eye",
-      "sub": "Mutation",
+      "title": "Cyclops and the cost of a miss",
+      "sub": "Head · Defect",
       "href": "/mutations/one-eye"
     },
     {
