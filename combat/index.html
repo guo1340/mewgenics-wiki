@@ -4,18 +4,18 @@
     <meta charset="UTF-8" />
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Combat - Mewgenics Wiki</title>
-    <meta name="description" content="Combat is turn-based and grid-based. Cats and enemies use movement, active skills, passive effects, terrain, objects, weather, and status effects to create tact" />
+    <title>Mewgenics Combat | Turn order and mana timing</title>
+    <meta name="description" content="Compare two Speed values, plan around tied initiative and check if spending mana now leaves enough to cast on your next turn." />
     <link rel="canonical" href="https://mewgenics.gamewikihub.com/combat/" />
     <meta property="og:site_name" content="Mewgenics Wiki" />
-    <meta property="og:title" content="Combat - Mewgenics Wiki" />
-    <meta property="og:description" content="Combat is turn-based and grid-based. Cats and enemies use movement, active skills, passive effects, terrain, objects, weather, and status effects to create tact" />
+    <meta property="og:title" content="Mewgenics Combat | Turn order and mana timing" />
+    <meta property="og:description" content="Compare two Speed values, plan around tied initiative and check if spending mana now leaves enough to cast on your next turn." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://mewgenics.gamewikihub.com/combat/" />
     <meta property="og:image" content="https://mewgenics.gamewikihub.com/assets/images/game/screenshots/library-hero.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Combat - Mewgenics Wiki" />
-    <meta name="twitter:description" content="Combat is turn-based and grid-based. Cats and enemies use movement, active skills, passive effects, terrain, objects, weather, and status effects to create tact" />
+    <meta name="twitter:title" content="Mewgenics Combat | Turn order and mana timing" />
+    <meta name="twitter:description" content="Compare two Speed values, plan around tied initiative and check if spending mana now leaves enough to cast on your next turn." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -60,24 +60,15 @@
       <div class="page">
         <h1>Combat</h1>
         <div class="breadcrumb">Home / Combat</div>
-
-        <p>Combat is turn-based and grid-based. Cats and enemies use movement, active skills, passive effects, terrain, objects, weather, and status effects to create tactical chain reactions.</p>
-        <h3>Combat priorities</h3>
-        <ul>
-          <li><strong>Action economy:</strong> extra turns, first-turn effects, summons, and disables are extremely valuable.</li>
-          <li><strong>Positioning:</strong> chokepoints, line of sight, knockback, and hazards often matter more than raw damage.</li>
-          <li><strong>Status control:</strong> Burn, Wet, Frozen, Bleed, Curse, Charm, Madness, Root, and Stun can swing fights.</li>
-          <li><strong>Protect carries:</strong> injuries can damage the long-term breeding plan, not just the current run.</li>
-        </ul>
-        <h3>Beginner combat plan</h3>
-        <ol>
-          <li>Kill enemy status casters and ranged units first.</li>
-          <li>Do not spend all movement walking into unknown threats.</li>
-          <li>Use tanks to block lanes, not to chase enemies across the map.</li>
-          <li>Save burst skills for enemies that are about to act.</li>
-          <li>Retreat mentally before disaster: losing one run can be fine; losing your best bloodline is not.</li>
-        </ol>
-
+        <p>Check the turn order before committing your first cat. If two cats tie, plan for either one to go first. A setup move is only useful if the other cat can act on it in time.</p>
+<h2>Can you rely on the order?</h2>
+<p>Suppose a helper needs to act before a hitter. For ordinary turns, initiative equals base initiative plus twice Speed. In this example both cats have zero base initiative and no extra turns.</p>
+<ul><li><strong>Speed 6 and 5.</strong> The helper has 12 initiative and the hitter has 10. The helper goes first. Check the bar for an enemy between them.</li><li><strong>Both at Speed 5.</strong> Both have 10 initiative. The game breaks the tie randomly. If the hitter goes first, choose a target it can handle without help.</li></ul>
+<p>Look again after a Speed change. Some enemies have fixed initiative, and an enemy can have bonus turns marked with a chevron. Counting just the regular turns can leave you exposed.</p>
+<h2>Can you pay for the follow-up?</h2>
+<p>A cat starts its turn with 4 mana. You want a spell costing 6. Ordinary mana regeneration happens at the end of that cat’s turn. Even with 3 regeneration, you are 2 short right now.</p>
+<p>With no other effects and a cap of at least 7, saving the 4 gives you 7 after regeneration. Spending 2 instead leaves 5 after regeneration. If you need that spell next turn, consider using the basic attack and saving the mana. The usual allowance is one move and one basic attack per turn.</p>
+<p>These are hypothetical desktop 1.1 examples. Check <a href="https://mewgenics.wiki.gg/wiki/Battle">battle timing</a> and <a href="https://mewgenics.wiki.gg/wiki/Stats">the stat definitions</a> for exceptions.</p>
         <h2>Try a turn</h2><p><a href="/classes/fighter/">Budget mana for a Fighter</a> or <a href="/classes/druid/">check which targets a Druid can reach</a>.</p>
       </div>
 
@@ -92,7 +83,7 @@
       </div>
 
     </main>
-      <aside class="right" id="rightNav"><h3>Quick Links</h3><ul><li><a href="/cats/">All cats</a></li><li><a href="/classes/">Classes</a></li><li><a href="/abilities/">All abilities</a></li><li><a href="/mutations/">Mutations</a></li><li><a href="/items/">All items</a></li><li><a href="/enemies/">Bestiary</a></li><li><a href="/strategies/">Strategies</a></li><li><a href="/guides/">Guides</a></li></ul><h3>Did you know?</h3><p class="qd">Breeding power comes from stat inheritance, skill inheritance, mutations, and disorder control, not just one lucky cat.</p><h3>Contribute</h3><p class="qd">Found wrong info? Edit <code>js/data/*.js</code> in the GitHub repo and open a PR.</p>
+      <aside class="right" id="rightNav"><h3>Player guides</h3><ul><li><a href="/guides/beginner-guide/">First adventure</a></li><li><a href="/cats/tornado/">Turn order</a></li><li><a href="/items/catnip/">Catnip and mana</a></li><li><a href="/guides/genetics-guide/">Breeding log</a></li></ul><h3>Corrections</h3><p class="qd"><a href="/contact/">Report a mistake</a> with your game version.</p>
       <div class="ad-slot ad-rectangle" role="complementary" aria-label="Advertisements">
         <span class="ad-label">Advertisements</span>
         <ins class="adsbygoogle"

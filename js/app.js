@@ -284,6 +284,7 @@
      HOME
      ============================================================ */
   function renderHome() {
+    const archivePick = D.patches.find(p => p.version === 'Butch Jobs beta 1.2.21726') || D.patches[0];
     main.innerHTML = `
       ${adSlot('banner')}
       <div class="hero">
@@ -320,10 +321,10 @@
       <div class="page">
         <h2>From the patch archive</h2>
         <div class="patch">
-          <div class="patch-meta"><span class="ver">${esc(D.patches[0].version)}</span><span>${esc(D.patches[0].date)}</span></div>
-          <ul>${D.patches[0].changes.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
+          <div class="patch-meta"><span class="ver">${esc(archivePick.version)}</span><span>${esc(archivePick.date)}</span></div>
+          <ul>${archivePick.changes.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
         </div>
-        <p><a href="${esc(D.patches[0].source)}">Developer announcement</a></p>
+        <p><a href="${esc(archivePick.source)}">Developer announcement</a></p>
         <p><a href="/patches/">Browse the patch archive →</a></p>
       </div>
 
@@ -995,7 +996,8 @@
       <div class="page">
         <h1>Locations</h1>
         <div class="breadcrumb">Home / Locations</div>
-        <h2>Tutorial and chapter events</h2>
+        <p>Start with the prompt on screen. Butch blocking the road is a tutorial choice on The Path. A stone door that looks different on a later visit belongs to the Sealed Crypt event in the Boneyard.</p>
+        <h2>Which choice are you facing?</h2>
         <div class="cards">
           ${D.locations.filter(l => l.example).map(l => `
             <a class="card" href="/locations/${esc(l.id)}/">
@@ -1004,6 +1006,12 @@
             </a>
           `).join('')}
         </div>
+        <h2>Butch is blocking the road</h2>
+        <p>Check the cat with higher Intelligence. That cat faces Butch, even if its partner is stronger. The Intelligence choice gives you a Small Catnip Baggy. The Strength choice leaves the cat with a Broken Paw. Once you beat Pebbles, you cannot return to The Path to try the other option.</p>
+        <h2>How far through the door are you?</h2>
+        <p>Count successful bashes. The door description on your next visit tells you where you are. A reference to a graverobber means two successes. A heavily damaged door that looks ready to break means four.</p>
+        <p>The fifth success unlocks the Meat Golem event and removes Sealed Crypt from the Boneyard. From the graverobber prompt you need three more successes. From the heavily damaged door you need one. A failed attempt does not count.</p>
+        <p>Desktop 1.1 references include <a href="https://mewgenics.wiki.gg/wiki/The_Path">The Path</a>, <a href="https://mewgenics.wiki.gg/wiki/Boneyard">Boneyard</a> and the <a href="https://mewgenics.wiki.gg/wiki/Sealed_Crypt_(Event)">Sealed Crypt prompt table</a>.</p>
         <h2>Looking for an area?</h2>
         <p>For enemy and route decisions, <a href="/biomes/">browse the biome guides</a> or go straight to <a href="/biomes/graveyard/">the Graveyard</a>.</p>
       </div>
@@ -1447,13 +1455,14 @@
         <h1>Patch Notes</h1>
         <div class="breadcrumb">Home / Patch Notes</div>
         <p><strong><a href="https://gamewikihub.com/news/#mewgenics">Mewgenics news &amp; updates &rarr;</a></strong></p>
-        <p>Check your branch before following a guide. These selected notes cover the launch and specific beta releases. A beta change may not apply to your main save.</p>
+        <p>Match the version on your title screen to a build below. These are selected Steam announcements dated in UTC. Back up a 1.1 save before opening it in the 1.2 beta.</p>
         <p>For worked examples on desktop 1.1, compare <a href="/classes/fighter/">Fighter mana costs</a> and <a href="/classes/druid/">Druid targeting</a> with your current tooltips.</p>
+        <p>Choosing between houses? <a href="https://gamewikihub.com/news/mewgenics-kitten-limit-bottle-cap/">Compare the same cat population in two houses</a>.</p>
         ${D.patches.map(p => `
           <div class="patch">
             <div class="patch-meta"><span class="ver">${esc(p.version)}</span><span>${esc(p.date)}</span></div>
             <ul>${p.changes.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
-            ${p.source ? `<p><a href="${esc(p.source)}">Developer announcement on Steam &rarr;</a></p>` : ''}
+            ${p.source ? `<p><a href="${esc(p.source)}">${p.version === 'Steam release' ? 'Steam store listing' : 'Developer announcement on Steam'} &rarr;</a></p>` : ''}
           </div>
         `).join('')}
       </div>

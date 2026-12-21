@@ -53,6 +53,14 @@
   }
 
   function renderRightNav(route, adHtml) {
+    if (['/combat', '/patches', '/locations'].includes(route)) {
+      return '<h3>Player guides</h3><ul>' +
+        '<li><a href="/guides/beginner-guide/">First adventure</a></li>' +
+        '<li><a href="/cats/tornado/">Turn order</a></li>' +
+        '<li><a href="/items/catnip/">Catnip and mana</a></li>' +
+        '<li><a href="/guides/genetics-guide/">Breeding log</a></li>' +
+        '</ul><h3>Corrections</h3><p class="qd"><a href="/contact/">Report a mistake</a> with your game version.</p>' + (adHtml || '');
+    }
     if (route === '/classes/druid' || route === '/classes/fighter') {
       return '<h3>Battle planning</h3><ul>' +
         '<li><a href="/classes/">Class directory</a></li>' +
@@ -113,7 +121,7 @@
         '</ul><h3>Corrections</h3><p class="qd"><a href="/contact/">Report a mistake</a> with the page and game version.</p>' +
         (adHtml || '');
     }
-    if (['/items', '/items/tide-charm', '/items/catnip', '/locations', '/locations/backyard'].includes(route)) {
+    if (['/items', '/items/tide-charm', '/items/catnip', '/locations/backyard'].includes(route)) {
       const links = [
         ['/locations/backyard', 'Butch on The Path'],
         ['/items/catnip', 'Catnip mana gains'],
@@ -184,6 +192,18 @@
         '</ul><h3>Corrections</h3><p class="qd"><a href="/contact/">Report a mistake</a> with the version you play.</p>',
         adHtml || ''
       ].join('');
+    }
+    if (['/breeding', '/genetics', '/getting-started'].includes(route)) {
+      const links = [
+        ['/getting-started', 'First trip home'],
+        ['/breeding', 'Room checks'],
+        ['/genetics', 'Compare parents'],
+        ['/guides/genetics-guide', 'Breeding log'],
+        ['/contact', 'Report a mistake']
+      ];
+      return '<h3>At home</h3><ul>' +
+        links.filter(([path]) => path !== route).map(([path, label]) => '<li><a href="' + path + '/">' + label + '</a></li>').join('') +
+        '</ul>' + (adHtml || '');
     }
     if (route === '/guides/genetics-guide' || route === '/guides/mutations-guide') {
       return [
