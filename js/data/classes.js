@@ -4,18 +4,78 @@
   {
     "id": "fighter",
     "name": "Fighter",
-    "role": "Frontline damage",
-    "difficulty": "Beginner",
-    "coreStats": [
-      "Strength",
-      "Health"
-    ],
-    "summary": "Reliable melee class for early runs. Fighters want survivability, knockback tools, and simple high-value attacks.",
-    "tips": [
-      "Use Fighters to learn positioning and enemy targeting.",
-      "Pair with Tank or Druid support when pushing unfamiliar routes.",
-      "Prioritize mutations that add damage without crippling health."
-    ]
+    "role": "Close-range physical damage",
+    "summary": "Compare the Fighter collar’s attack bonus with its slower mana regeneration, plan a second Big Punch and land Leap without bruising a teammate.",
+    "guide": {
+      "title": "Fighter collar, Big Punch costs and Leap positioning",
+      "lead": "Check the target’s health before spending mana. If your Fighter already stands beside it and a basic hit will finish the fight, save Big Punch. Each use makes the next cast from that slot more expensive for the rest of the encounter.",
+      "sections": [
+        {
+          "heading": "Which cat should wear the collar?",
+          "paragraphs": [
+            "Fighter is available at the start. The collar adds 2 Strength and 1 Speed and takes away 1 Intelligence. The default Melee Attack deals physical damage equal to Strength to a unit one tile above, below, left or right.",
+            "Take a cat with 5 Strength, 4 Speed and 4 Intelligence. The collar gives it 7 Strength, 5 Speed and 3 Intelligence. Against an unprotected adjacent target, a normal basic hit deals 7 damage. If it has 7 HP left, that hit is enough. At 8 HP, it survives with 1.",
+            "Each point of Intelligence contributes 1 mana to end-of-turn regeneration. If two cats reach the same Strength with the collar, consider the one with higher Intelligence for repeated spells. Check your actual abilities first. Big Punch and Leap are options in the Fighter pool."
+          ],
+          "sources": [
+            [
+              "Fighter",
+              "Fighter"
+            ],
+            [
+              "Class data",
+              "Mewgenics_Wiki:Gon/classes/classes"
+            ],
+            [
+              "Melee Attack",
+              "Melee_Attack"
+            ],
+            [
+              "Mana",
+              "Mana"
+            ]
+          ]
+        },
+        {
+          "heading": "Can you afford another Big Punch?",
+          "paragraphs": [
+            "Follow one copy of the spell through a single fight. Big Punch starts at 3 mana and adds 2 to its cost each time you cast it. The first three casts cost 3, 5 and 7 mana, for 15 in total. Big Punch+ adds only 1 per cast. Those same three casts cost 3, 4 and 5, for 12 in total.",
+            "Suppose you used Big Punch once earlier in the fight. You now have 10 mana and want to keep 6 for Leap. A second regular punch costs 5, leaving you 1 short of the jump. The upgraded punch costs 4 on its second use, leaving exactly 6. Look at the slot again if you have two copies. Each tracks its own cost."
+          ],
+          "sources": [
+            [
+              "Big Punch",
+              "Big_Punch"
+            ],
+            [
+              "Fighter spell data",
+              "Mewgenics_Wiki:Gon/abilities/fighter_abilities"
+            ]
+          ]
+        },
+        {
+          "heading": "Where should Leap land?",
+          "paragraphs": [
+            "Leap costs 6 mana. Choose an open tile within 4 spaces. The landing applies 1 Bruise to every unit in the four squares touching its sides. Each stack raises incoming physical damage by 1. Leap+ also deals damage, so check the whole cross for allies.",
+            "Picture one row with an ally on tile 1 and an enemy on tile 3. Tiles 2 and 4 are both legal landing spots. Landing on 2 bruises both units. Landing on 4 still catches the enemy but leaves your ally outside the cross. Look above and below tile 4 before you commit."
+          ],
+          "sources": [
+            [
+              "Leap",
+              "Leap"
+            ],
+            [
+              "Bruise status",
+              "Bruise_(Status)"
+            ],
+            [
+              "Leap spell data",
+              "Mewgenics_Wiki:Gon/abilities/fighter_abilities"
+            ]
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "tank",

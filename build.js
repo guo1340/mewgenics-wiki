@@ -275,7 +275,7 @@ function writeSitemap(allRoutes) {
     const depth = route.split('/').filter(Boolean).length;
     const loc = publicUrl(route);
     const priority = route === '/' ? '1.0' : depth === 1 ? '0.8' : '0.7';
-    return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${(['/classes', '/classes/druid', '/mutations'].includes(route) || (route.startsWith('/mutations/') && route !== '/mutations/rat-tail')) ? '2026-12-21' : revised.has(route) ? '2026-12-18' : updated.has(route) ? '2026-12-17' : '2026-06-03'}</lastmod>\n    <changefreq>${route === '/' ? 'daily' : 'weekly'}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
+    return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${(['/classes', '/classes/druid', '/classes/fighter', '/mutations', '/guides', '/guides/mutations-guide', '/locations', '/patches', '/breeding', '/genetics', '/combat', '/getting-started'].includes(route) || (route.startsWith('/mutations/') && route !== '/mutations/rat-tail')) ? '2026-12-21' : revised.has(route) ? '2026-12-18' : updated.has(route) ? '2026-12-17' : '2026-06-03'}</lastmod>\n    <changefreq>${route === '/' ? 'daily' : 'weekly'}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
   }).join('\n');
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`, 'utf8');
 }

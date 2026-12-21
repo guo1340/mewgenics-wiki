@@ -50,19 +50,37 @@
     {
       "id": "mutations-guide",
       "title": "Mewgenics Mutation Guide",
-      "category": "Cornerstone Guide",
-      "summary": "A decision-focused guide to useful mutations, risky mutations, beginner-safe body traits, and how to keep mutation projects from damaging your main bloodline.",
-      "priority": "Cornerstone",
-      "updated": "2026-06-02",
+      "category": "Breeding",
+      "summary": "Choose between Ram Horns and Deer Horns, check whether the attack is melee, and tell an inherited part from the outcome you hoped for.",
+      "priority": "Worked example",
+      "updated": "2026-12-21",
       "related": [
-        { "title": "Beginner Guide", "href": "/guides/beginner-guide" },
-        { "title": "Genetics Guide", "href": "/guides/genetics-guide" },
-        { "title": "Mutations", "href": "/mutations" },
-        { "title": "Team Building Guide", "href": "/guides/team-building" },
-        { "title": "Breeding", "href": "/breeding" },
-        { "title": "Combat", "href": "/combat" }
+        {
+          "title": "Beginner Guide",
+          "href": "/guides/beginner-guide"
+        },
+        {
+          "title": "Genetics Guide",
+          "href": "/guides/genetics-guide"
+        },
+        {
+          "title": "Mutations",
+          "href": "/mutations"
+        },
+        {
+          "title": "Team Building Guide",
+          "href": "/guides/team-building"
+        },
+        {
+          "title": "Breeding",
+          "href": "/breeding"
+        },
+        {
+          "title": "Combat",
+          "href": "/combat"
+        }
       ],
-      "body": "\n        <h2>Overview</h2><p>Mutations are some of the most exciting choices in Mewgenics because they visibly change what a cat can become. They can add power, utility, survivability, or strange build paths that normal stat growth cannot provide. The catch is that mutations are not automatically good. A mutation is only valuable if it supports the role you are building.</p><p>The safest beginner mindset is to treat every mutation as a commitment. Before you breed around it, ask which class uses it, which stat supports it, and whether the drawback is acceptable.</p>\n        <h2>Why It Matters</h2><p>Mutation decisions can reshape a bloodline. A good mutation on the right cat can define a team. A bad mutation in the wrong line can create awkward kittens that look interesting but perform worse than clean cats.</p><p>Because mutations can be inherited, the cost of a bad decision is not always immediate. You may not notice the problem until several litters later, when the house is full of cats carrying a trait you no longer want.</p>\n        <h2>Practical Uses</h2><p>Use mutations to sharpen a plan, not to replace one. Defensive body traits belong on cats that expect to take hits. Mobility traits belong on cats that need positioning. Damage traits belong on cats that already have the action economy or support to deliver that damage.</p><p>For early players, the best mutations are usually the ones that make existing plans more reliable: better survival for tanks, better reach for damage dealers, or utility that creates safer turns.</p><p>Think in three buckets. Safe mutations make a cat's existing job easier. Build-around mutations change the team plan and need support. Risk mutations have strong upsides but should stay isolated until you understand the downside. This simple sorting method prevents the most common beginner problem: treating every strange body part as something your main bloodline must inherit.</p><p>When testing a mutation, use controlled fights and compare it to a clean cat in the same role. If the mutation only looks good in easy encounters, it may not deserve a breeding project. If it saves turns, prevents injuries, or enables a strategy that clean cats cannot reproduce, then it is worth protecting.</p>\n        <h2>Strengths</h2><p>The strength of mutations is specialization. They let you create cats that feel distinct instead of interchangeable. A mutation can turn an average fighter into a role player or make a support cat useful in fights where raw stats would not be enough.</p><p>Mutations also create interesting long-term projects. Isolating a useful trait and breeding it into the right class line is one of the most satisfying progression loops in the game.</p>\n        <h2>Weaknesses</h2><p>The weakness is temptation. Beginners often keep a mutation because it looks rare, not because it solves a problem. Rare does not always mean useful. A flashy trait that hurts the cat's main job is a liability.</p><p>Mutation lines also make roster management harder. If you mix every mutation project into the main line, your breeding outcomes become noisy and harder to predict.</p><p>Some mutations also create hidden team costs. A cat that gains survivability may still slow the team if it cannot contribute damage or control. A cat that gains damage may become too fragile to field safely. Always judge the mutation by the role and the team, not by the tooltip alone.</p>\n        <h2>Community Opinions</h2><p>Community discussion around mutations tends to be opinion-heavy because value depends on build context. Some players love high-risk mutation projects. Others prefer clean stats and reliable class roles. Both camps have a point.</p><p>The common agreement is that mutations are strongest when they support an already coherent team. Random mutation stacking is fun, but it is not the same as strategy.</p>\n        <h2>Common Mistakes</h2><p>The most common mistake is treating mutations as universal upgrades. Another is breeding a mutation into every line because it worked once. A tank mutation may be mediocre on a backline damage cat. A mobility mutation may be wasted if the cat already has safe positioning tools.</p><p>Players also fail to isolate risky traits. Keep experiments separate until the mutation proves itself over multiple fights and breeding outcomes.</p><p>A third mistake is ignoring the rest of the cat. A great mutation on a cat with the wrong class fit, bad inherited problems, or weak action economy may be less useful than a clean cat with boring but dependable stats.</p>\n        <h2>Recommendations</h2><p>Create a mutation project line. Test the body trait there, then decide whether to merge it into a cleaner class line. This gives you room to experiment without contaminating your best breeders.</p><p>For beginners, choose mutations that improve consistency. Avoid traits that require complex setup until you understand combat flow and team composition well enough to exploit them.</p><p>Only promote a mutation into your main line after it passes two tests: it improves a clear combat role, and it does not make future breeding harder than the upside is worth. That sounds conservative, but it keeps your best cats usable while still leaving room for weird experiments.</p>\n        <h2>Related Articles</h2><p>Use the <a href=\"/mutations\">Mutations</a> index for specific traits, then read <a href=\"/guides/genetics-guide\">Genetics Guide</a>, <a href=\"/breeding\">Breeding</a>, <a href=\"/guides/team-building\">Team Building Guide</a>, <a href=\"/combat\">Combat</a>, and <a href=\"/guides/beginner-guide\">Beginner Guide</a>.</p>\n      "
+      "body": "<h2>Which horns fit this cat?</h2>\n<p>Check the basic attack before choosing a parent. Ram Horns add one point of knockback to a melee basic attack. Deer Horns grant Thorns 1 and let a melee basic attack inflict Bleed. A ranged basic misses both of those attack bonuses. The Thorns on Deer Horns are a separate effect.</p>\n<p>Suppose your first cat attacks before a melee teammate. The teammate can reach the enemy in its current square but cannot reach the next square back. If the target can be pushed into that square, Ram Horns could cost you the follow-up. Choose Deer Horns for that plan. If you want to move the target out of the way instead, check the space behind it and consider Ram Horns.</p>\n<h2>Can the kitten get both?</h2>\n<p>Look at the part group. Ram Horns and Deer Horns are both ear mutations. During ordinary inheritance the game copies one side of the ears to the other. Pairing those parents does not give you a dependable way to put a different horn effect on each side.</p>\n<p>For a second bonus, try a different group. Rat Tail adds one Dexterity. You can check for it independently of which horns you see. Record the ears and the tail separately so a kitten with the right ears and an ordinary tail still counts as an ear match.</p>\n<h2>What does a 50% chance mean here?</h2>\n<p>Consider only the tail at the parent selection step. One parent has Rat Tail, the other has an ordinary tail, and Stimulation is zero. The Stimulation adjustment is zero, so the initial choice is even. The game can reroll a part later. Birth defects can also replace parts. That initial 50% is not a promise about the kitten you bring home.</p>\n<p>If three of eight kittens show Rat Tail, the observed share is 3 ÷ 8 = 37.5%. Keep that result with the parent pair and room settings. This invented sample cannot tell you which individual rolls happened.</p>\n<h2>References</h2>\n<p>Desktop 1.1. Check your tooltips if you play on a beta branch. The <a href=\"https://mewgenics.wiki.gg/wiki/Mutations\">mutation table</a> lists the ear and tail effects. The <a href=\"https://mewgenics.wiki.gg/wiki/Breeding\">breeding sequence</a> explains selection, rerolls and symmetry.</p>"
     },
     {
       "id": "team-building",

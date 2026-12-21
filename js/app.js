@@ -352,6 +352,12 @@
         <h1>${esc(p.title)}</h1>
         <div class="breadcrumb">Home / ${esc(p.title)}</div>
         ${p.body}
+        ${({
+          'getting-started': '<h2>Plan your first adventure</h2><p><a href="/guides/beginner-guide/">Compare the tutorial cats</a> and <a href="/biomes/alley/">prepare for the Alley</a>.</p>',
+          combat: '<h2>Try a turn</h2><p><a href="/classes/fighter/">Budget mana for a Fighter</a> or <a href="/classes/druid/">check which targets a Druid can reach</a>.</p>',
+          breeding: '<h2>Track a pairing</h2><p><a href="/guides/genetics-guide/">Record the parents and kittens</a>, then <a href="/guides/mutations-guide/">compare inherited parts</a>.</p>',
+          genetics: '<h2>Compare siblings</h2><p>Use the <a href="/guides/genetics-guide/">breeding log</a> for starting stats and the <a href="/mutations/">mutation list</a> for individual effects.</p>'
+        })[slug] || ''}
       </div>
       ${adSlot('in-article')}
     `;
@@ -998,17 +1004,8 @@
             </a>
           `).join('')}
         </div>
-        <h2>Older descriptions awaiting review</h2>
-        <p class="callout warn">The location names, routes and difficulty labels below are unverified. Check the map in your game.</p>
-        <div class="cards">
-          ${D.locations.filter(l => !l.example).map(l => `
-            <a class="card" href="/locations/${esc(l.id)}/">
-              ${l.correction ? '' : media(l.image, l.name)}
-              <h4>${esc(l.name)} ${tag(l.tier, l.tier === 'high' ? 'epic' : (l.tier === 'mid' ? 'rare' : (l.tier === 'low' ? 'uncommon' : 'common')))}</h4>
-              <p>${esc(l.description.slice(0, 100))}${l.correction ? '' : '…'}</p>
-            </a>
-          `).join('')}
-        </div>
+        <h2>Looking for an area?</h2>
+        <p>For enemy and route decisions, <a href="/biomes/">browse the biome guides</a> or go straight to <a href="/biomes/graveyard/">the Graveyard</a>.</p>
       </div>
       ${adSlot('in-article')}
     `;
@@ -1451,6 +1448,7 @@
         <div class="breadcrumb">Home / Patch Notes</div>
         <p><strong><a href="https://gamewikihub.com/news/#mewgenics">Mewgenics news &amp; updates &rarr;</a></strong></p>
         <p>Check your branch before following a guide. These selected notes cover the launch and specific beta releases. A beta change may not apply to your main save.</p>
+        <p>For worked examples on desktop 1.1, compare <a href="/classes/fighter/">Fighter mana costs</a> and <a href="/classes/druid/">Druid targeting</a> with your current tooltips.</p>
         ${D.patches.map(p => `
           <div class="patch">
             <div class="patch-meta"><span class="ver">${esc(p.version)}</span><span>${esc(p.date)}</span></div>

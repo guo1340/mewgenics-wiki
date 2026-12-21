@@ -53,7 +53,7 @@
   }
 
   function renderRightNav(route, adHtml) {
-    if (route === '/classes/druid') {
+    if (route === '/classes/druid' || route === '/classes/fighter') {
       return '<h3>Battle planning</h3><ul>' +
         '<li><a href="/classes/">Class directory</a></li>' +
         '<li><a href="/cats/">Cat stats and mana</a></li>' +
@@ -185,7 +185,7 @@
         adHtml || ''
       ].join('');
     }
-    if (route === '/guides/genetics-guide') {
+    if (route === '/guides/genetics-guide' || route === '/guides/mutations-guide') {
       return [
         '<h3>Breeding log</h3><ul>',
         '<li><a href="/guides/">Guides</a></li>',
