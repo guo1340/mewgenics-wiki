@@ -61,7 +61,15 @@
         '<li><a href="/guides/genetics-guide/">Breeding log</a></li>' +
         '</ul><h3>Corrections</h3><p class="qd"><a href="/contact/">Report a mistake</a> with your game version.</p>' + (adHtml || '');
     }
-    if (route === '/classes/druid' || route === '/classes/fighter') {
+    if (route === '/classes') {
+      return '<h3>Team planning</h3><ul>' +
+        '<li><a href="/cats/">Cat stats and mana</a></li>' +
+        '<li><a href="/cats/tornado/">Turn order example</a></li>' +
+        '<li><a href="/combat/">Combat guide</a></li>' +
+        '</ul><h3>Corrections</h3><p class="qd"><a href="/contact/">Report a mistake</a> with your game version.</p>' +
+        (adHtml || '');
+    }
+    if (['/classes/druid', '/classes/fighter', '/classes/tank'].includes(route)) {
       return '<h3>Battle planning</h3><ul>' +
         '<li><a href="/classes/">Class directory</a></li>' +
         '<li><a href="/cats/">Cat stats and mana</a></li>' +

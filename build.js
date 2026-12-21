@@ -132,7 +132,7 @@ function routeInfo(route) {
     '/items': ['Items - Mewgenics Wiki', 'Compare Spiked Collar contact damage, Radar Dish targeting, Water Feeder timing and Catnip mana gains. Filter equipment by name, slot or rarity. Unverified names have no stats here.'],
     '/enemies': ['Enemies - Mewgenics Wiki', 'Plan for a dash, counterattack, explosion or teleport with five battle examples. Check creature size and identify unconfirmed names.'],
     '/locations': ['Mewgenics Locations | The Path and Sealed Crypt', 'Choose how to get past Butch on The Path and work out how many successful bashes remain from the Sealed Crypt door description.'],
-    '/classes': ['Classes - Mewgenics Wiki', 'Class roles, strengths, weaknesses, and build notes.'],
+    '/classes': ['Mewgenics classes | Compare six collars and basic attacks', 'Compare four starting collars with Thief and Druid. See each stat change, plan a first attack and check how a Tank and Druid swap affects maximum HP.'],
     '/mutations': ['Mutations - Mewgenics Wiki', 'Compare mutation slots, stat changes and conditional effects, including Extra Paw, horn types and rerolls.'],
     '/biomes': ['Biomes - Mewgenics Wiki', 'Find the route through Sewers or Junkyard. Check which Act 1 chapter you still need to complete to unlock the Desert.'],
     '/status': ['Status effects and timing - Mewgenics Wiki', 'Compare Burn, Poison and Bleed at 3 HP. Look up trigger timing, stack changes, movement restrictions and defensive effects.'],
@@ -275,7 +275,7 @@ function writeSitemap(allRoutes) {
     const depth = route.split('/').filter(Boolean).length;
     const loc = publicUrl(route);
     const priority = route === '/' ? '1.0' : depth === 1 ? '0.8' : '0.7';
-    return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${(['/classes', '/classes/druid', '/classes/fighter', '/mutations', '/guides', '/guides/mutations-guide', '/locations', '/patches', '/breeding', '/genetics', '/combat', '/getting-started'].includes(route) || (route.startsWith('/mutations/') && route !== '/mutations/rat-tail')) ? '2026-12-21' : revised.has(route) ? '2026-12-18' : updated.has(route) ? '2026-12-17' : '2026-06-03'}</lastmod>\n    <changefreq>${route === '/' ? 'daily' : 'weekly'}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
+    return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${(['/classes', '/classes/tank', '/classes/druid', '/classes/fighter', '/mutations', '/guides', '/guides/mutations-guide', '/locations', '/patches', '/breeding', '/genetics', '/combat', '/getting-started'].includes(route) || (route.startsWith('/mutations/') && route !== '/mutations/rat-tail')) ? '2026-12-21' : revised.has(route) ? '2026-12-18' : updated.has(route) ? '2026-12-17' : '2026-06-03'}</lastmod>\n    <changefreq>${route === '/' ? 'daily' : 'weekly'}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
   }).join('\n');
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`, 'utf8');
 }

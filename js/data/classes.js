@@ -81,17 +81,38 @@
     "id": "tank",
     "name": "Tank",
     "role": "Frontline control",
-    "difficulty": "Beginner",
-    "coreStats": [
-      "Health",
-      "Defense"
-    ],
-    "summary": "Slow, durable class that protects fragile cats and forces enemies into bad positions.",
-    "tips": [
-      "Body-block chokepoints and use shove/taunt effects to control lanes.",
-      "High HP matters because injuries can create long-term bloodline problems.",
-      "Tank bloodlines benefit from defensive mutations and low-risk disorders."
-    ]
+    "summary": "Plan the Tank’s dash and the target’s landing tile. See how Constitution changes HP and when to avoid pushing an enemy into a teammate.",
+    "guide": {
+      "title": "Tank collar and Push Attack positioning",
+      "lead": "Look one tile behind the enemy before you commit to Push Attack. An empty space lets you separate the target from a teammate. A teammate standing in that space could take collision damage.",
+      "sections": [
+        {
+          "heading": "Who should wear the collar?",
+          "paragraphs": [
+            "Tank is available from the start. The collar adds 4 Constitution and subtracts 1 Dexterity and 1 Intelligence. It leaves Speed unchanged. Check the cat’s own Speed when you need it to move early.",
+            "For a cat with 3 Constitution, maximum HP starts at 3 × 4 = 12. Tank raises Constitution to 7, giving 7 × 4 = 28 max HP. Check Intelligence before taking that deal. A cat starting at 1 Intelligence falls to 0 and loses its normal end-of-turn mana regeneration."
+          ],
+          "sources": [["Tank", "Tank"], ["Collar data", "Mewgenics_Wiki:Gon/classes/classes"], ["HP, Speed and mana", "Stats"]]
+        },
+        {
+          "heading": "Count the dash and the shove separately",
+          "paragraphs": [
+            "Picture four tiles in a straight line. Put the Tank on tile 1 and a movable enemy on tile 3. Leave tiles 2 and 4 empty.",
+            "Aim down the line. The Tank dashes to tile 2, strikes the enemy on tile 3 for physical damage based on Strength and applies 1 Knockback. If the enemy survives, it slides to tile 4. The Tank stays on tile 2.",
+            "If your goal was to stand on tile 3, this attack leaves you one tile short. Check your attack preview again after changing equipment. Extra Range extends the dash, while extra Reach changes how far you can hit after the dash."
+          ],
+          "sources": [["Push Attack", "Push_Attack"], ["Basic attack data", "Mewgenics_Wiki:Gon/abilities/basic_attacks"]]
+        },
+        {
+          "heading": "What changes if tile 4 is occupied?",
+          "paragraphs": [
+            "Put an ally on tile 4 instead. When the enemy collides with that ally, both take knockback damage. The default collision damage is 1 each, separate from the melee hit.",
+            "If the ally only has 1 HP left, approach from another side or wait until the landing tile clears. If a second enemy occupies that tile, the same collision can help you damage both enemies."
+          ],
+          "sources": [["Knockback and collisions", "Knockback"], ["Tank basic action", "Tank"]]
+        }
+      ]
+    }
   },
   {
     "id": "hunter",

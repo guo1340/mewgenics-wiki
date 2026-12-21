@@ -1115,23 +1115,47 @@
      CLASSES / MUTATIONS / BIOMES
      ============================================================ */
   function renderClassesList() {
+    const collars = [
+      ['fighter', 'Starting collar', '+2 Strength, +1 Speed, −1 Intelligence', 'Melee Attack needs an adjacent target. Check that you can reach an open tile beside the enemy.'],
+      ['tank', 'Starting collar', '+4 Constitution, −1 Dexterity, −1 Intelligence', 'Push Attack dashes one tile before the hit. Look behind your target so the shove will miss your allies.'],
+      ['hunter', 'Starting collar', '+3 Dexterity, +2 Luck, −1 Constitution, −2 Speed', 'Lobbed Shot arcs over obstacles and units. Try it when a teammate blocks a direct shot.'],
+      ['mage', 'Starting collar', '+2 Intelligence, +2 Charisma, −1 Strength, −1 Constitution', 'Magic Dart counts as both physical and magical. Check Dexterity when comparing cats for this shot.'],
+      ['thief', 'Beat the Sewers, then talk to Butch', '+4 Speed, +1 Luck, −1 Strength, −1 Constitution', 'Nail Throw travels in a straight line. With Shank, standing directly behind an adjacent enemy switches it to two melee hits.'],
+      ['druid', 'Beat the Crater, then talk to Butch', '+3 Charisma, +1 Luck, −2 Constitution', 'Sing can heal and briefly boost basic attack damage for enemies as well as allies. Check everyone in the area before singing.']
+    ];
     main.innerHTML = `
       ${adSlot('banner')}
-      <div class="page">
+      <article class="page">
+        <div class="breadcrumb"><a href="/">Home</a> / Classes</div>
         <h1>Classes</h1>
-        <div class="breadcrumb">Home / Classes</div>
-        <p>Class role guide for building teams and long-term bloodlines. Mewgenics has many class/skill combinations; these pages focus on practical planning.</p>
+        <p>Choosing a collar changes a cat’s stats, basic action and ability choices as it levels up. Compare the four starting collars here, plus two later unlocks. You can also start without a collar.</p>
+        <p>These examples use desktop 1.1 with no other modifiers. If you play the beta, compare your tooltips with the <a href="https://mewgenics.wiki.gg/wiki/Version_History">version history</a>.</p>
+        <h2>Which cat should take Tank?</h2>
+        <p>Suppose you have a 3 Constitution cat and a 5 Constitution cat. You want one Tank and one Druid, both with at least 10 max HP. For these positive Constitution values, multiply by 4 to get max HP.</p>
+        <ul>
+          <li><strong>Tank on the 3.</strong> Tank gets (3 + 4) × 4 = 28 HP. Druid gets (5 − 2) × 4 = 12 HP. Both clear 10.</li>
+          <li><strong>Tank on the 5.</strong> Tank gets (5 + 4) × 4 = 36 HP. Druid gets (3 − 2) × 4 = 4 HP.</li>
+        </ul>
+        <p>Both pairs have 40 max HP in total. Give Tank to the cat with lower Constitution to keep the Druid above your target.</p>
+        <h2>Six collar guides</h2>
+        <p>Open a guide below, or see the <a href="https://mewgenics.wiki.gg/wiki/Classes">broader class list</a> for other unlocks. For example, beat the Alley and talk to Butch for Cleric.</p>
         <div class="cards">
-          ${(D.classes || []).map(c => `
-            <a class="card" href="/classes/${esc(c.id)}/">
-              ${media(c.image, c.name)}
-              <h4>${esc(c.name)}${c.difficulty ? ' ' + tag(c.difficulty) : ''}</h4>
-              <p><strong>${esc(c.role)}</strong></p>
-              <p>${esc(c.summary)}</p>
-            </a>
-          `).join('')}
+          ${collars.map(([id, unlock, stats, tip]) => {
+            const c = lookupClass(id);
+            return `
+              <a class="card" href="/classes/${esc(c.id)}/">
+                ${media(c.image, '')}
+                <h3>${esc(c.name)}</h3>
+                <p><strong>${esc(unlock)}</strong></p>
+                <p>${esc(stats)}</p>
+                <p>${esc(tip)}</p>
+              </a>
+            `;
+          }).join('')}
         </div>
-      </div>
+        <h2>Check the numbers</h2>
+        <p>Compare the <a href="https://mewgenics.wiki.gg/wiki/Stats">HP formula</a> with the game data for <a href="https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/classes/classes">standard collars</a> and <a href="https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/classes/advanced_classes">advanced collars</a>. For targeting, see <a href="https://mewgenics.wiki.gg/wiki/Mewgenics_Wiki:Gon/abilities/basic_attacks">basic attacks</a> and <a href="https://mewgenics.wiki.gg/wiki/Sing">Sing</a>.</p>
+      </article>
       ${adSlot('in-article')}
     `;
   }
