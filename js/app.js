@@ -1516,29 +1516,28 @@
         title: 'About GameWikiHub Mewgenics Wiki',
         crumb: 'About',
         body: `
-          <p><strong>GameWikiHub Mewgenics Wiki</strong> is an unofficial fan-made guide for players who want quick access to Mewgenics mechanics, cat data, genes, abilities, items, enemies, locations, patch notes, and strategies.</p>
-          <p>This site is built and maintained as a static community resource. It is not affiliated with, endorsed by, or sponsored by the creators, publishers, or rights holders of Mewgenics.</p>
-          <h3>Purpose</h3>
-          <p>The goal of this wiki is to organize gameplay information in a clean, fast, and searchable format so players can learn mechanics, compare entries, and plan builds more easily.</p>
-          <h3>Content accuracy</h3>
-          <p>Game information can change across updates. Patch changes, balance updates, and community discoveries may make older pages incomplete. Use the Contact page to report corrections or suggest improvements.</p>
-          <h3>Advertising</h3>
-          <p>This site may display advertising to help cover hosting, domain, maintenance, and content-production costs. Ads should be placed in a way that does not block core wiki content.</p>
+          <p>GameWikiHub is a personal project. This unofficial Mewgenics guide helps you <a href="/items/">look up an item</a>, <a href="/classes/">compare classes</a> or <a href="/guides/genetics-guide/">record a litter</a> in your browser.</p>
+          <h2>How to read a correction</h2>
+          <p>A page can stay online after we withdraw a claim so that old bookmarks lead to the correction. For example, we removed the stats and drop location from <a href="/items/ember-charm/">Ember Charm</a> because we could not verify that exact name. Check the name at the top of your tooltip before you follow a farming route.</p>
+          <h2>Help us check a mismatch</h2>
+          <p>Use the <a href="/contact/">contact page</a> to send the page link, the wording you saw in the game and your game version. For an item, include the tooltip language and any active mods. Crop personal details out of screenshots.</p>
+          <h2>How the site runs</h2>
+          <p>GameWikiHub uses AI to help draft text and check sources. Errors can survive those checks. The site may display advertising to help fund the project. Read our <a href="/privacy-policy/">privacy policy</a> for information about ads and browser storage.</p>
         `
       },
       'privacy-policy': {
         title: 'Privacy Policy',
         crumb: 'Privacy Policy',
         body: `
-          <p><strong>Effective date:</strong> December 18, 2026</p>
+          <p><strong>Effective date:</strong> December 18, 2026. Contact and analytics details updated December 28, 2026.</p>
           <p>This Privacy Policy explains how GameWikiHub Mewgenics Wiki handles basic information when you visit this website.</p>
           <h3>Information we collect</h3>
-          <p>Reading guides requires no account. If you email us, we receive your address and the information you include so we can respond. Please leave out sensitive details.</p>
+          <p>Reading guides requires no account. If you email us, we receive your address and the information you include so we can respond. The contact address forwards messages to a private QQ Mail inbox. Only the site operator currently has access. Messages may remain indefinitely because there is no scheduled deletion by the operator. The provider’s own retention practices also apply. Please leave out sensitive details.</p>
           <p>Basic technical information may be processed automatically by hosting, security, analytics, and advertising providers. This can include IP address, browser type, device type, pages visited, referring pages, approximate location, and timestamps.</p>
           <h3>Cookies and local storage</h3>
           <p>The site may use browser storage such as <code>localStorage</code> to remember interface preferences, such as table filters. Clearing site data can erase your locally saved breeding log. Third-party services such as analytics or advertising providers may use cookies or similar technologies according to their own policies.</p>
           <h3>Analytics</h3>
-          <p>We may use analytics tools to understand site traffic, popular pages, search behavior, and technical issues.</p>
+          <p>GameWikiHub uses Cloudflare’s default services and Google AdSense. We have no separate visitor tracking tool. The search box filters a list of wiki pages in your browser. Opening a result requests that page.</p>
           <h3>Advertising</h3>
           <p>Pages on this network load Google AdSense code. Google and other vendors use advertising cookies where permitted. These let Google and its partners show ads based on previous visits to this site or other websites. They may also process IP addresses and device identifiers to measure ads and detect fraud.</p><p>You can turn off personalized ads in <a href="https://www.google.com/settings/ads">Google Ads Settings</a>. This does not turn off all ads. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses site data</a> and <a href="https://optout.aboutads.info/">choices for participating third parties</a>.</p><p>See the <a href="https://gamewikihub.com/privacy-policy">GameWikiHub privacy policy</a> for network-wide data practices and privacy choices.</p><p>You can block cookies or clear site data in your browser. Clearing data may remove saved preferences and consent choices for that site.</p>
           <h3>Third-party links</h3>

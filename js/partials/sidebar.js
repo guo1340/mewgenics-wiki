@@ -53,6 +53,12 @@
   }
 
   function renderRightNav(route, adHtml) {
+    if (route === '/about' || route === '/privacy-policy') {
+      return '<h3>Site information</h3><ul>' +
+        '<li><a href="/contact/">Corrections and privacy questions</a></li>' +
+        (route === '/about' ? '<li><a href="/privacy-policy/">Privacy policy</a></li>' : '<li><a href="/about/">About this wiki</a></li>') +
+        '</ul><h3>Breeding log</h3><p class="qd">Before clearing site data, open the <a href="/guides/genetics-guide/">breeding log</a> and choose Download JSON to keep a copy. The log has no import option.</p>';
+    }
     if (route === '/genes' || route === '/guides') {
       return '<h3>At the house</h3><ul>' +
         '<li><a href="/genetics/">Compare siblings</a></li>' +
