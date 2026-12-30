@@ -118,49 +118,237 @@
     "id": "hunter",
     "name": "Hunter",
     "role": "Ranged physical damage",
-    "difficulty": "Intermediate",
-    "coreStats": [
-      "Dexterity",
-      "Speed"
-    ],
-    "summary": "Ranged class that rewards line-of-sight planning, high ground, and safe target priority.",
-    "tips": [
-      "Remove ranged enemies first before they stack status effects.",
-      "Long-tail and range-oriented traits are valuable.",
-      "Hunters are good carriers for utility passives because they can stay safe."
-    ]
+    "summary": "Check the Hunter’s blind spot before moving an ally. Compare Lobbed Shot and Twin Shot, then pick a firing tile that keeps both enemies in range.",
+    "guide": {
+      "title": "Hunter range, Lobbed Shot and Twin Shot",
+      "lead": "If the Hunter cannot shoot over a teammate, count the tiles to the target first. Lobbed Shot can clear allies and obstacles. An enemy just two tiles away is too close, even on an empty board.",
+      "sections": [
+        {
+          "heading": "Where can you hit both enemies?",
+          "paragraphs": [
+            "The default Lobbed Shot reaches from 3 to 5 tiles. Count from the square beside your Hunter. Check the nearest enemy as well as the farthest before choosing where to stand.",
+            "Picture a single row with your Hunter on tile 2, a teammate on tile 3 and enemies on tiles 4 and 6. The enemies are 2 and 4 tiles away. Only the farther enemy is in range.",
+            "If tile 1 is open and you can move there, take one step back. The distances become 3 and 5. Now you can choose either target and your teammate can stay put. A third enemy on tile 7 would be too far from this new position."
+          ],
+          "sources": [
+            [
+              "Lobbed Shot",
+              "Lobbed_Shot"
+            ],
+            [
+              "Basic attack data",
+              "Mewgenics_Wiki:Gon/abilities/basic_attacks"
+            ]
+          ]
+        },
+        {
+          "heading": "Is Twin Shot worth 9 mana here?",
+          "paragraphs": [
+            "Twin Shot has the same blind spot. Spending mana on it will not solve a spacing problem. If you have the spell, compare the target’s remaining health with the damage of one projectile.",
+            "Suppose each hit deals 4 damage after all adjustments, with no misses, criticals or extra effects. At 4 HP a single Lobbed Shot is enough. At 8 HP, Twin Shot’s two hits can finish the target. At 9 HP, those hits leave 1 HP. Twin Shot+ fires three times for the same 9 mana, giving 12 damage in this example."
+          ],
+          "sources": [
+            [
+              "Hunter",
+              "Hunter"
+            ],
+            [
+              "Twin Shot",
+              "Twin_Shot"
+            ],
+            [
+              "Spell data",
+              "Mewgenics_Wiki:Gon/abilities/hunter_abilities"
+            ]
+          ]
+        },
+        {
+          "heading": "Which cat can keep its distance?",
+          "paragraphs": [
+            "Hunter is a starting collar. It adds 3 Dexterity and 2 Luck, but costs 1 Constitution and 2 Speed. Dexterity affects both of the shots above. Check Speed before choosing between two cats with similar Dexterity.",
+            "A cat starting at 5 Speed drops to 3. Another starting at 3 drops to 1. I would take the first for a fight where I expect to reposition often."
+          ],
+          "sources": [
+            [
+              "Hunter stats",
+              "Hunter"
+            ],
+            [
+              "Collar data",
+              "Mewgenics_Wiki:Gon/classes/classes"
+            ],
+            [
+              "Speed and movement",
+              "Stats"
+            ]
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "mage",
     "name": "Mage",
-    "role": "Elemental burst and utility",
-    "difficulty": "Intermediate",
-    "coreStats": [
-      "Intelligence",
-      "Mana"
-    ],
-    "summary": "Spell-focused class with huge upside when paired with inherited skills, mana support, and status combos.",
-    "tips": [
-      "Wet into lightning/ice-style interactions and fire into clustered enemies are common tactical patterns.",
-      "Protect Mages from early injuries; they often snowball later.",
-      "Forbidden or reroll-style spell mutations can define a bloodline."
-    ]
+    "role": "Ranged magic and spellcasting",
+    "summary": "Choose a Mage for a first-turn spell or a stronger mana refill. See when Magic Dart uses Dexterity and how Paw Missile changes your basic attack.",
+    "guide": {
+      "title": "Mage mana, Magic Dart and Paw Missile",
+      "lead": "If your Mage is one mana short on the opening turn, compare Charisma first. Intelligence helps refill mana at the end of the turn. That refill arrives too late to pay for an opening spell.",
+      "sections": [
+        {
+          "heading": "Which cat can cast immediately?",
+          "paragraphs": [
+            "Mage is a starting collar. It adds 2 Charisma and 2 Intelligence while taking 1 Strength and 1 Constitution. Each point of Charisma gives 1 starting mana and 3 maximum mana. Each point of Intelligence restores 1 mana at the end of the cat’s turn, up to the cap.",
+            "Suppose you have the active spell Magic Missile, which costs 5 mana. Compare two cats before equipping the collar.",
+            "Cat A has 3 Charisma and 2 Intelligence. As a Mage it starts with 5 mana, can hold 15 and regenerates 4. Casting immediately spends all 5. After the refill it has 4, one short of another cast.",
+            "Cat B has 2 Charisma and 4 Intelligence. It starts with 4 mana, can hold 12 and regenerates 6. It cannot open with the spell. If it spends no mana, it reaches 10 by the end of its turn. Pick A for the opening shot or B if you can wait."
+          ],
+          "sources": [
+            [
+              "Mage",
+              "Mage"
+            ],
+            [
+              "Collar data",
+              "Mewgenics_Wiki:Gon/classes/classes"
+            ],
+            [
+              "Mana",
+              "Mana"
+            ],
+            [
+              "Magic Missile",
+              "Magic_Missile"
+            ],
+            [
+              "Spell data",
+              "Mewgenics_Wiki:Gon/abilities/mage_abilities"
+            ]
+          ]
+        },
+        {
+          "heading": "Why is Magic Dart unavailable?",
+          "paragraphs": [
+            "Check the basic attack slot. The default Magic Dart needs line of sight and a target 1 to 5 tiles away. A clear shot at distance 5 is in range. At distance 6, moving one tile closer in the same row can bring it into range if the line stays clear.",
+            "Magic Dart scales with Dexterity and counts as both physical and magical. A target’s Bruise can help this attack, as can Magic Damage Up on your Mage."
+          ],
+          "sources": [
+            [
+              "Magic Dart",
+              "Magic_Dart"
+            ],
+            [
+              "Mage basic action",
+              "Mage"
+            ],
+            [
+              "Basic attack data",
+              "Mewgenics_Wiki:Gon/abilities/basic_attacks"
+            ]
+          ]
+        },
+        {
+          "heading": "When Intelligence changes your basic attack",
+          "paragraphs": [
+            "The Paw Missile passive replaces Magic Dart with a basic version of Magic Missile. It scales with Intelligence, ignores obstacles and cannot miss. Before spending mana on the active spell, check whether this basic attack can already reach the enemy.",
+            "The upgraded passive also sends out four Sparkles when you use the basic attack. They target random enemies, so avoid counting on all four to finish the same opponent."
+          ],
+          "sources": [
+            [
+              "Paw Missile",
+              "Paw_Missile"
+            ],
+            [
+              "Magic Missile variants",
+              "Magic_Missile"
+            ],
+            [
+              "Mage attacks",
+              "Mage"
+            ],
+            [
+              "Passive data",
+              "Mewgenics_Wiki:Gon/passives/mage_passives"
+            ]
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "thief",
     "name": "Thief",
-    "role": "Mobility and loot pressure",
-    "difficulty": "Advanced",
-    "coreStats": [
-      "Speed",
-      "Luck"
-    ],
-    "summary": "Fast utility class that benefits from first-turn tempo, crits, and item economy.",
-    "tips": [
-      "Speed lets Thieves finish fragile threats before they act.",
-      "Do not overinvest in damage at the cost of survival.",
-      "Great candidate for first-turn or extra-action mutations."
-    ]
+    "role": "Positioning and rear attacks",
+    "summary": "Unlock Thief after the Sewers, line up Nail Throw and use Shadow to set up a Shank attack without wasting the upgraded critical bonus.",
+    "guide": {
+      "title": "Thief unlock, Nail Throw and Shank positioning",
+      "lead": "Beat the Sewers for the first time, then speak to Butch for the Thief collar. Once you have it, check your passives before running behind an enemy. The two-hit melee attack comes from Shank.",
+      "sections": [
+        {
+          "heading": "Find a line for Nail Throw",
+          "paragraphs": [
+            "Nail Throw is the default basic attack. It fires in a straight line with a range of 1 to 3 tiles. Look for a clear row or column before you spend movement.",
+            "Put your Thief on tile 1 and the enemy on tile 5 of an empty row. The gap is 4 tiles. Moving to tile 2 brings it down to 3, just inside range. If the square behind the enemy is dangerous, consider taking that shot from tile 2."
+          ],
+          "sources": [
+            [
+              "Nail Throw",
+              "Nail_Throw"
+            ],
+            [
+              "Basic attack data",
+              "Mewgenics_Wiki:Gon/abilities/basic_attacks"
+            ]
+          ]
+        },
+        {
+          "heading": "When is it worth getting behind the target?",
+          "paragraphs": [
+            "With Shank, standing directly behind an adjacent enemy changes your basic attack into two melee hits. Shank+ gives three hits. Check which way the enemy faces and whether you have room to stand there.",
+            "Suppose the enemy is on tile 4 facing right. Tile 3 is behind it. Tile 5 is adjacent but in front, and tile 2 is behind but too far away. Only tile 3 meets both requirements for this enemy with normal reach.",
+            "If you have Shadow and 4 mana, preview the teleport to that rear square. Shadow+ gives your next action an extra 100 percentage points of critical chance. Moving or using a non-damaging ability after the teleport consumes that bonus. Line up the landing first so you can attack immediately."
+          ],
+          "sources": [
+            [
+              "Shank passive",
+              "Shank_(Passive)"
+            ],
+            [
+              "Passive data",
+              "Mewgenics_Wiki:Gon/passives/thief_passives"
+            ],
+            [
+              "Shadow",
+              "Shadow"
+            ],
+            [
+              "Spell data",
+              "Mewgenics_Wiki:Gon/abilities/thief_abilities"
+            ]
+          ]
+        },
+        {
+          "heading": "Compare cats before equipping the collar",
+          "paragraphs": [
+            "Thief adds 4 Speed and 1 Luck but subtracts 1 Strength and 1 Constitution. For a cat with 3 Speed and 2 Constitution, that leaves 7 Speed and just 1 Constitution. Check what will be able to hit you after the attack before choosing a rear square over a ranged shot."
+          ],
+          "sources": [
+            [
+              "Butch and the Sewers",
+              "Butch"
+            ],
+            [
+              "Thief",
+              "Thief"
+            ],
+            [
+              "Collar data",
+              "Mewgenics_Wiki:Gon/classes/classes"
+            ]
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "druid",

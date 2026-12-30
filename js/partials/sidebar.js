@@ -82,7 +82,7 @@
         '</ul><h3>Corrections</h3><p class="qd"><a href="/contact/">Report a mistake</a> with your game version.</p>' +
         (adHtml || '');
     }
-    if (['/classes/druid', '/classes/fighter', '/classes/tank'].includes(route)) {
+    if (['/classes/druid', '/classes/fighter', '/classes/tank', '/classes/hunter', '/classes/mage', '/classes/thief'].includes(route)) {
       return '<h3>Battle planning</h3><ul>' +
         '<li><a href="/classes/">Class directory</a></li>' +
         '<li><a href="/cats/">Cat stats and mana</a></li>' +
