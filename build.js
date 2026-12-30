@@ -137,7 +137,7 @@ function routeInfo(route) {
     '/biomes': ['Biomes - Mewgenics Wiki', 'Find the route through Sewers or Junkyard. Check which Act 1 chapter you still need to complete to unlock the Desert.'],
     '/status': ['Status effects and timing - Mewgenics Wiki', 'Compare Burn, Poison and Bleed at 3 HP. Look up trigger timing, stack changes, movement restrictions and defensive effects.'],
     '/genes': ['Mewgenics gene index | Check kitten stats and parts', 'Compare starting Speed with both parents. Check room Stimulation, inherited parts and what to do when a kitten’s stats differ.'],
-    '/strategies': ['Strategies - Mewgenics Wiki', 'Plan a push and heal, share Marked across two attacks, stack Burn with Gust or line up a teleport. Each battle example explains the turn order.'],
+    '/strategies': ['Mewgenics Battle Strategies | Burn, Marked and Turn Order', 'Will Burn finish an enemy before it acts? Compare two HP totals, then choose a battle example for Gust, Shadow, Push Attack or Marked.'],
     '/guides': ['Mewgenics Strategy Guides - Mewgenics Wiki', 'Choose a first adventure, plan a team, budget Food for two nights or compare inherited stats and mutations in Mewgenics.'],
     '/patches': ['Mewgenics Patch Notes | Steam release and Butch Jobs beta', 'Check your Mewgenics version before changing branches. Compare kitten limits, Bottle Cap priority, shop odds and save compatibility in the Butch Jobs beta.'],
     '/about': ['About - Mewgenics Wiki', 'About this unofficial GameWikiHub Mewgenics wiki.'],
@@ -275,7 +275,7 @@ function writeSitemap(allRoutes) {
     const depth = route.split('/').filter(Boolean).length;
     const loc = publicUrl(route);
     const priority = route === '/' ? '1.0' : depth === 1 ? '0.8' : '0.7';
-    return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${['/classes/hunter', '/classes/mage', '/classes/thief'].includes(route) ? '2026-12-30' : ['/about', '/privacy-policy'].includes(route) ? '2026-12-28' : (['/genes', '/classes', '/classes/tank', '/classes/druid', '/classes/fighter', '/mutations', '/guides', '/guides/mutations-guide', '/locations', '/patches', '/breeding', '/genetics', '/combat', '/getting-started'].includes(route) || (route.startsWith('/mutations/') && route !== '/mutations/rat-tail')) ? '2026-12-21' : revised.has(route) ? '2026-12-18' : updated.has(route) ? '2026-12-17' : '2026-06-03'}</lastmod>\n    <changefreq>${route === '/' ? 'daily' : 'weekly'}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
+    return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${['/classes/hunter', '/classes/mage', '/classes/thief', '/strategies', '/guides/team-building'].includes(route) ? '2026-12-30' : ['/about', '/privacy-policy'].includes(route) ? '2026-12-28' : (['/genes', '/classes', '/classes/tank', '/classes/druid', '/classes/fighter', '/mutations', '/guides', '/guides/mutations-guide', '/locations', '/patches', '/breeding', '/genetics', '/combat', '/getting-started'].includes(route) || (route.startsWith('/mutations/') && route !== '/mutations/rat-tail')) ? '2026-12-21' : revised.has(route) ? '2026-12-18' : updated.has(route) ? '2026-12-17' : '2026-06-03'}</lastmod>\n    <changefreq>${route === '/' ? 'daily' : 'weekly'}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
   }).join('\n');
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`, 'utf8');
 }

@@ -1450,22 +1450,39 @@
   }
 
   function renderStrategiesList() {
+    const questions = {
+      'burn-stack': 'Will the next Burn hit finish the enemy? Check its HP before spending mana on Gust.',
+      'shadow-flank': 'Need to move again after teleporting? See which action spends the bonus from Shadow+.',
+      'rooted-tank': 'Trace the Tank’s dash and check whether it will still be next to the Cleric.',
+      'mark-and-execute': 'Find the last physical hit you can land before the enemy loses its mark.'
+    };
     main.innerHTML = `
       ${adSlot('banner')}
-      <div class="page">
-        <h1>Strategies &amp; Builds</h1>
-        <div class="breadcrumb">Home / Strategies</div>
-        <p>Choose a situation below, then compare the positions, stats and turn order with your battle. <a href="/contact/">Report a correction</a> with your game version.</p>
+      <article class="page guide-page">
+        <div class="breadcrumb"><a href="/">Home</a> / Strategies</div>
+        <h1>Mewgenics battle strategies</h1>
+        <p class="lede">Check who acts next. A burning enemy might survive long enough to take a turn, and that turn can cost your next attacker a critical hit.</p>
+        <h2>Can you leave this enemy alone?</h2>
+        <p>Suppose an enemy has <strong>3 HP, Burn 2 and Marked 1</strong>. One friendly cat can attack before it acts. Your next cat acts after it. Assume normal damage, no other effects and no extra turns.</p>
+        <ul>
+          <li><strong>Before its turn</strong>, a physical attack gets a 100% critical chance from Marked. If the hit takes even 1 HP off the target, Burn can finish the job.</li>
+          <li><strong>At the start of its turn</strong>, Burn deals 2 damage and drops to one stack. If you skipped that attack, the enemy has 1 HP left and can act.</li>
+          <li><strong>At the end of its turn</strong>, the enemy loses its last stack of Marked. Your second cat can still attack, but the mark no longer guarantees a critical hit.</li>
+        </ul>
+        <p>Change just the starting HP to 2 and you can aim elsewhere. Burn alone covers both points before the enemy acts. Recheck the turn order if a speed effect changes it.</p>
+        <p>Desktop 1.1 rules · <a href="https://mewgenics.wiki.gg/wiki/Burn_(Status)">Burn damage</a> · <a href="https://mewgenics.wiki.gg/wiki/Marked_(Status)">Marked expiry</a> · <a href="https://mewgenics.wiki.gg/wiki/Battle">Turn order</a> · <a href="https://mewgenics.wiki.gg/wiki/Version_History">Check your build</a></p>
+        <h2>Choose your next move</h2>
         <div class="cards">
           ${D.strategies.map(s => `
             <a class="card" href="/strategies/${esc(s.id)}/">
-              <h4>${esc(s.title)}</h4>
-              <p>${esc(s.summary)}</p>
-              <div style="margin-top:8px;">${(s.tags || []).map(t => tag(t)).join(' ')}</div>
+              <h3>${esc(s.title)}</h3>
+              <p>${esc(questions[s.id] || s.summary)}</p>
             </a>
           `).join('')}
         </div>
-      </div>
+        <p>Still choosing collars? Compare the <a href="/guides/team-building/">Hunter and Mage openings</a> before you set out.</p>
+        <p>These examples use standard abilities unless an upgrade is named. If you play a beta, check the in-game descriptions. <a href="/contact/">Report a correction</a> with your game version.</p>
+      </article>
       ${adSlot('in-article')}
     `;
   }

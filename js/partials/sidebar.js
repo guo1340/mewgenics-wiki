@@ -74,7 +74,7 @@
         '<li><a href="/guides/genetics-guide/">Breeding log</a></li>' +
         '</ul><h3>Corrections</h3><p class="qd"><a href="/contact/">Report a mistake</a> with your game version.</p>' + (adHtml || '');
     }
-    if (route === '/classes') {
+    if (route === '/classes' || route === '/guides/team-building') {
       return '<h3>Team planning</h3><ul>' +
         '<li><a href="/cats/">Cat stats and mana</a></li>' +
         '<li><a href="/cats/tornado/">Turn order example</a></li>' +

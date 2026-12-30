@@ -4,18 +4,18 @@
     <meta charset="UTF-8" />
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Strategies - Mewgenics Wiki</title>
-    <meta name="description" content="Plan a push and heal, share Marked across two attacks, stack Burn with Gust or line up a teleport. Each battle example explains the turn order." />
+    <title>Mewgenics Battle Strategies | Burn, Marked and Turn Order</title>
+    <meta name="description" content="Will Burn finish an enemy before it acts? Compare two HP totals, then choose a battle example for Gust, Shadow, Push Attack or Marked." />
     <link rel="canonical" href="https://mewgenics.gamewikihub.com/strategies/" />
     <meta property="og:site_name" content="Mewgenics Wiki" />
-    <meta property="og:title" content="Strategies - Mewgenics Wiki" />
-    <meta property="og:description" content="Plan a push and heal, share Marked across two attacks, stack Burn with Gust or line up a teleport. Each battle example explains the turn order." />
+    <meta property="og:title" content="Mewgenics Battle Strategies | Burn, Marked and Turn Order" />
+    <meta property="og:description" content="Will Burn finish an enemy before it acts? Compare two HP totals, then choose a battle example for Gust, Shadow, Push Attack or Marked." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://mewgenics.gamewikihub.com/strategies/" />
     <meta property="og:image" content="https://mewgenics.gamewikihub.com/assets/images/game/screenshots/library-hero.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Strategies - Mewgenics Wiki" />
-    <meta name="twitter:description" content="Plan a push and heal, share Marked across two attacks, stack Burn with Gust or line up a teleport. Each battle example explains the turn order." />
+    <meta name="twitter:title" content="Mewgenics Battle Strategies | Burn, Marked and Turn Order" />
+    <meta name="twitter:description" content="Will Burn finish an enemy before it acts? Compare two HP totals, then choose a battle example for Gust, Shadow, Push Attack or Marked." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -57,38 +57,46 @@
           data-full-width-responsive="true"></ins>
       </div>
 
-      <div class="page">
-        <h1>Strategies &amp; Builds</h1>
-        <div class="breadcrumb">Home / Strategies</div>
-        <p>Choose a situation below, then compare the positions, stats and turn order with your battle. <a href="/contact/">Report a correction</a> with your game version.</p>
+      <article class="page guide-page">
+        <div class="breadcrumb"><a href="/">Home</a> / Strategies</div>
+        <h1>Mewgenics battle strategies</h1>
+        <p class="lede">Check who acts next. A burning enemy might survive long enough to take a turn, and that turn can cost your next attacker a critical hit.</p>
+        <h2>Can you leave this enemy alone?</h2>
+        <p>Suppose an enemy has <strong>3 HP, Burn 2 and Marked 1</strong>. One friendly cat can attack before it acts. Your next cat acts after it. Assume normal damage, no other effects and no extra turns.</p>
+        <ul>
+          <li><strong>Before its turn</strong>, a physical attack gets a 100% critical chance from Marked. If the hit takes even 1 HP off the target, Burn can finish the job.</li>
+          <li><strong>At the start of its turn</strong>, Burn deals 2 damage and drops to one stack. If you skipped that attack, the enemy has 1 HP left and can act.</li>
+          <li><strong>At the end of its turn</strong>, the enemy loses its last stack of Marked. Your second cat can still attack, but the mark no longer guarantees a critical hit.</li>
+        </ul>
+        <p>Change just the starting HP to 2 and you can aim elsewhere. Burn alone covers both points before the enemy acts. Recheck the turn order if a speed effect changes it.</p>
+        <p>Desktop 1.1 rules · <a href="https://mewgenics.wiki.gg/wiki/Burn_(Status)">Burn damage</a> · <a href="https://mewgenics.wiki.gg/wiki/Marked_(Status)">Marked expiry</a> · <a href="https://mewgenics.wiki.gg/wiki/Battle">Turn order</a> · <a href="https://mewgenics.wiki.gg/wiki/Version_History">Check your build</a></p>
+        <h2>Choose your next move</h2>
         <div class="cards">
 
             <a class="card" href="/strategies/burn-stack/">
-              <h4>Burn Stack · Fire Blast and Gust</h4>
-              <p>Decide whether Gust is worth 3 mana by checking how much HP will remain when Burn next triggers.</p>
-              <div style="margin-top:8px;"><span class="tag ">Mage</span> <span class="tag ">timing</span></div>
+              <h3>Burn Stack · Fire Blast and Gust</h3>
+              <p>Will the next Burn hit finish the enemy? Check its HP before spending mana on Gust.</p>
             </a>
 
             <a class="card" href="/strategies/shadow-flank/">
-              <h4>Shadow Flank</h4>
-              <p>Use the Thief’s Shadow spell to set up a hit without spending its upgraded effect on the approach.</p>
-              <div style="margin-top:8px;"><span class="tag ">Thief</span> <span class="tag ">positioning</span></div>
+              <h3>Shadow Flank</h3>
+              <p>Need to move again after teleporting? See which action spends the bonus from Shadow+.</p>
             </a>
 
             <a class="card" href="/strategies/rooted-tank/">
-              <h4>Should the Cleric heal before Push Attack?</h4>
-              <p>Plan a Tank’s Push Attack around the Cleric’s reach. One step forward can put the Tank out of healing range.</p>
-              <div style="margin-top:8px;"><span class="tag ">Tank</span> <span class="tag ">Cleric</span> <span class="tag ">positioning</span></div>
+              <h3>Should the Cleric heal before Push Attack?</h3>
+              <p>Trace the Tank’s dash and check whether it will still be next to the Cleric.</p>
             </a>
 
             <a class="card" href="/strategies/mark-and-execute/">
-              <h4>Can two cats use one stack of Marked?</h4>
-              <p>See when a Hunter and Fighter can share one stack of Marked. Compare the same attacks if the enemy acts between them.</p>
-              <div style="margin-top:8px;"><span class="tag ">Hunter</span> <span class="tag ">Fighter</span> <span class="tag ">turn order</span></div>
+              <h3>Can two cats use one stack of Marked?</h3>
+              <p>Find the last physical hit you can land before the enemy loses its mark.</p>
             </a>
 
         </div>
-      </div>
+        <p>Still choosing collars? Compare the <a href="/guides/team-building/">Hunter and Mage openings</a> before you set out.</p>
+        <p>These examples use standard abilities unless an upgrade is named. If you play a beta, check the in-game descriptions. <a href="/contact/">Report a correction</a> with your game version.</p>
+      </article>
 
       <div class="ad-slot ad-in-article" role="complementary" aria-label="Advertisements">
         <span class="ad-label">Advertisements</span>
