@@ -227,18 +227,62 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  // Wait for the existing asynchronous loader. Never start it on protected pages.
   function loadAds() {
     if (['/', '/cats', '/abilities', '/enemies'].includes(parseRoute())) return;
-    if (!window.adsbygoogle) return;
+    const slots = Array.from(document.querySelectorAll('.ad-slot > ins.adsbygoogle:not([data-adsbygoogle-status]):not([data-ad-requested])'));
+    if (!slots.length) return;
+    const script = document.querySelector('script[src^="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]');
+    if (!script) return;
 
-    document.querySelectorAll('.adsbygoogle:not([data-adsbygoogle-status])')
-      .forEach(() => {
-        try {
-          (window.adsbygoogle = window.adsbygoogle || []).push({});
-        } catch (e) {
-          console.warn('AdSense push failed:', e);
+    function start() {
+      if (!window.adsbygoogle) return;
+      // A push uses the first unfilled unit in DOM order. Park units in
+      // collapsed sidebars until their original containers have room.
+      const pending = new Map();
+      for (const slot of slots) {
+        if (!slot.isConnected || slot.hasAttribute('data-adsbygoogle-status') || slot.hasAttribute('data-ad-requested')) continue;
+        pending.set(slot.parentElement, slot);
+        slot.remove();
+      }
+      const observer = window.ResizeObserver && new ResizeObserver(requestVisible);
+      // The loading overlay uses visibility, so its removal need not resize a slot.
+      const reveal = new MutationObserver(() => {
+        if (!document.body.classList.contains('site-loading')) {
+          reveal.disconnect();
+          requestVisible();
         }
       });
+      if (document.body.classList.contains('site-loading')) {
+        reveal.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+      }
+      function requestVisible() {
+        for (const [box, slot] of pending) {
+          if (!box.isConnected) {
+            pending.delete(box);
+            if (observer) observer.unobserve(box);
+            continue;
+          }
+          if (!box.clientWidth || getComputedStyle(box).visibility === 'hidden') continue;
+          box.appendChild(slot);
+          if (!slot.offsetWidth) {
+            slot.remove();
+            continue;
+          }
+          pending.delete(box);
+          if (observer) observer.unobserve(box);
+          slot.setAttribute('data-ad-requested', 'true');
+          try { window.adsbygoogle.push({}); }
+          catch (error) { console.warn('Ad request failed', error); }
+        }
+        if (!pending.size) window.removeEventListener('resize', requestVisible);
+      }
+      requestVisible();
+      if (observer) pending.forEach((slot, box) => observer.observe(box));
+      else if (pending.size) window.addEventListener('resize', requestVisible);
+    }
+    if (window.adsbygoogle) start();
+    else script.addEventListener('load', start, { once: true });
   }
 
   function navigate() {
@@ -280,7 +324,7 @@
     else if (route.startsWith('/strategies/')) renderStrategyDetail(route.slice(12));
     else render404(route);
 
-    setTimeout(loadAds, 100);
+    loadAds();
     releaseContentBuffer();
   }
 
@@ -1803,7 +1847,7 @@
     else if (route === '/abilities') renderAbilitiesList();
     else if (route === '/items') renderItemsList();
 
-    setTimeout(loadAds, 100);
+    loadAds();
     releaseContentBuffer();
   }
 
