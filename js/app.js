@@ -167,7 +167,9 @@
 
   /* Ad slots */
   function adSlot(format) {
-    if (['/', '/cats'].includes(parseRoute())) return '';
+    // Keep the home feature break and the separate end-of-article slot.
+    if (format === 'banner' && parseRoute() !== '/') return '';
+    if (['/', '/cats', '/abilities', '/enemies'].includes(parseRoute())) return '';
     if (parseRoute() === '/mutations' || (parseRoute().startsWith('/mutations/') && parseRoute() !== '/mutations/rat-tail')) return '';
     if (parseRoute() === '/abilities/bless' || (parseRoute().startsWith('/abilities/') && !lookupAbility(parseRoute().slice(11))?.sources?.length)) return '';
     if (D.correctionRoutes.has(parseRoute())) return '';
@@ -226,7 +228,7 @@
   }
 
   function loadAds() {
-    if (['/', '/cats'].includes(parseRoute())) return;
+    if (['/', '/cats', '/abilities', '/enemies'].includes(parseRoute())) return;
     if (!window.adsbygoogle) return;
 
     document.querySelectorAll('.adsbygoogle:not([data-adsbygoogle-status])')
@@ -655,26 +657,48 @@
      ============================================================ */
   function renderAbilitiesList() {
     const stateKey = 'abilities-filters';
-    const state = loadState(stateKey, { type: 'all', search: '', sort: 'name', dir: 'asc' });
+    const state = loadState(stateKey, { type: 'reviewed', search: '', sort: 'name', dir: 'asc' });
     const types = ['all', 'reviewed', 'unverified'];
     const reviewed = a => Boolean(a.lastUpdated && a.sources?.length);
     state.sort = 'name';
-    if (!types.includes(state.type)) state.type = 'all';
+    if (!types.includes(state.type)) state.type = 'reviewed';
 
     main.innerHTML = `
       ${adSlot('banner')}
       <div class="page">
         <h1>Abilities</h1>
         <div class="breadcrumb">Home / Abilities</div>
-        <p>Compare <a href="/abilities/gust/">Gust pushes</a> and <a href="/abilities/tail-whip/">Tail Whip lines</a>, count <a href="/abilities/fireball/">Fire Blast damage</a> or plan a <a href="/abilities/shadow-step/">Shadowstep escape</a>. This partial list keeps unverified names separate from reviewed guides.</p>
+        <p>To move a group, aim <a href="/abilities/gust/">Gust</a> beside the units you want to push. For an area hit, count the initial damage and the later Burn from <a href="/abilities/fireball/">Fire Blast</a> separately. If you need to cross an obstacle yourself, check whether your Thief has <a href="/abilities/shadow-step/">Shadowstep</a>.</p>
+        <section class="decision" aria-labelledby="whipTest">
+          <p class="turn-label">Fighter · 6 mana</p>
+          <h2 id="whipTest">Who gets hit by Tail Whip?</h2>
+          <p>Your Fighter (F) faces right. Each letter A through D marks one enemy. Dots mark empty tiles. Pick your targets for the base attack, then try the upgrade with everyone in the same place.</p>
+          <table>
+            <caption>Two rows of the same battlefield</caption>
+            <tbody>
+              <tr><td>·</td><td>·</td><td>·</td><td><strong>D</strong></td><td>·</td><td>·</td></tr>
+              <tr><td><strong>A</strong></td><td>·</td><th scope="row">F</th><td><strong>B</strong></td><td>·</td><td><strong>C</strong></td></tr>
+            </tbody>
+          </table>
+          <details>
+            <summary>Check your targets and damage</summary>
+            <p><strong>Base hits A and B.</strong> Count two tiles behind F to A and one ahead to B. At 5 base physical damage apiece, that adds up to 10 across both targets before modifiers.</p>
+            <p><strong>The upgrade adds C.</strong> C is three tiles ahead, within the upgraded reach of four. Three hits add up to 15 base damage. D stands just above B and misses the line either way.</p>
+          </details>
+          <p class="turn-note">If D is the priority, look for a position on D’s row before spending mana. Check the <a href="/abilities/tail-whip/">Tail Whip guide</a> or the <a href="https://mewgenics.wiki.gg/wiki/Tail_Whip">range diagrams</a>.</p>
+        </section>
+        <h2>Ability lookup</h2>
+        <p>This selection includes enemy actions such as <a href="/abilities/bless/">Bless</a>. Unverified names point to correction records. Leave those out of your build until you can match the name and effect in game.</p>
 
+        <div id="abilityControls" hidden>
         <div class="toolbar" id="abilTb">
           <div class="filter-group">
             <span class="filter-label">Status</span>
             ${types.map(t => `<button data-f="type" data-v="${esc(t)}">${esc(titleCase(t))}</button>`).join('')}
           </div>
           <input type="text" class="filter-search" aria-label="Filter abilities by name" placeholder="Filter by name…" data-f="search" value="${esc(state.search)}">
-          <span class="result-count" id="abilCount"></span>
+          <span class="result-count" id="abilCount" aria-live="polite"></span>
+        </div>
         </div>
 
         <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Ability details">
@@ -686,6 +710,10 @@
           <tbody id="abilBody"></tbody>
         </table>
         </div>
+        <details id="abilityArchive">
+          <summary>Unverified names from earlier versions of this guide</summary>
+          <ul>${D.abilities.filter(a => !reviewed(a)).map(a => `<li><a href="/abilities/${esc(a.id)}/">${esc(a.name)}</a></li>`).join('')}</ul>
+        </details>
       </div>
       ${adSlot('in-article')}
     `;
@@ -717,7 +745,11 @@
         `).join('');
 
       $('#abilCount').textContent = `${rows.length} of ${D.abilities.length}`;
-      document.querySelectorAll('#abilTb [data-f="type"]').forEach(b => b.classList.toggle('active', b.dataset.v === state.type));
+      document.querySelectorAll('#abilTb [data-f="type"]').forEach(b => {
+        b.classList.toggle('active', b.dataset.v === state.type);
+        b.setAttribute('aria-pressed', String(b.dataset.v === state.type));
+      });
+      $('#abilityArchive').hidden = state.type !== 'reviewed' || Boolean(state.search);
       document.querySelectorAll('th.sortable').forEach(th => {
         th.classList.toggle('sorted', th.dataset.sort === state.sort);
         const arr = th.querySelector('.sort-arrow');
@@ -725,6 +757,7 @@
       });
     }
 
+    $('#abilityControls').hidden = false;
     document.querySelectorAll('#abilTb [data-f="type"]').forEach(b => b.onclick = () => { state.type = b.dataset.v; applyAndRender(); });
     const si = $('#abilTb input.filter-search');
     si.oninput = () => { state.search = si.value; applyAndRender(); };
@@ -955,9 +988,27 @@
       <div class="page">
         <h1>Bestiary</h1>
         <div class="breadcrumb">Home / Enemies</div>
-        <h2>Check your next move</h2>
-        <p>Read the enemy name and check the space it occupies. A large enemy covering two by two or three by three tiles blocks Trample. For a smaller target, check for knockback immunity before planning a path through it.</p>
-        <p>When the same enemy looks different, check for a Champion or Elite variant before relying on its usual stats. See <a href="https://mewgenics.wiki.gg/wiki/Enemies">enemy sizes and variants</a> and <a href="https://mewgenics.wiki.gg/wiki/Trample">Trample restrictions</a>.</p>
+        <p>Check the name, the tiles the enemy occupies and any special traits. A familiar enemy with a different appearance may be a Champion with higher stats or an Elite with extra buffs.</p>
+        <section class="decision" aria-labelledby="pathTest">
+          <p class="turn-label">Movement · Trample</p>
+          <h2 id="pathTest">Which lane is worth checking?</h2>
+          <p>You need to cross from left to right. The four A tiles belong to a single large enemy. B is a one-tile unit immune to knockback. C is a one-tile unit without that immunity. Dots mark empty space.</p>
+          <table>
+            <caption>Pick a row to try with Trample</caption>
+            <tbody>
+              <tr><th scope="row">1</th><td>·</td><td>A</td><td>A</td><td>·</td></tr>
+              <tr><th scope="row">2</th><td>·</td><td>A</td><td>A</td><td>·</td></tr>
+              <tr><th scope="row">3</th><td>·</td><td>B</td><td>·</td><td>·</td></tr>
+              <tr><th scope="row">4</th><td>·</td><td>C</td><td>·</td><td>·</td></tr>
+            </tbody>
+          </table>
+          <details>
+            <summary>Check each crossing</summary>
+            <p><strong>Start with row 4.</strong> C passes both checks. Preview the move to confirm you can reach the far side. Trample can damage and displace C, so check where you want that unit to end up.</p>
+            <p>B blocks row 3 despite fitting on one tile. A blocks both upper rows. Even clipping one corner of its 2 × 2 footprint would require crossing a large unit. A 3 × 3 enemy has the same restriction.</p>
+          </details>
+          <p class="turn-note">Compare <a href="https://mewgenics.wiki.gg/wiki/Enemies">enemy sizes and variants</a> with the <a href="https://mewgenics.wiki.gg/wiki/Trample">Trample rules</a>.</p>
+        </section>
         <h2>Battle examples</h2>
         <div class="cards">
           ${D.enemies.filter(e => e.example).map(e => `
@@ -966,13 +1017,15 @@
               <p>${esc(e.example.topic)}</p>
             </a>`).join('')}
         </div>
-        <h2>Unverified names</h2>
+        <details>
+        <summary>Corrections for unverified enemy names</summary>
         <p>We could not confirm these names in the enemy list. Check your game before using an older profile. Each link explains what changed.</p>
         <ul>
           <li><a href="/enemies/tree-husk/">Tree Husk</a> · Check the Husk and Edema cycle</li>
           <li><a href="/enemies/moss-pup/">Moss Pup</a> · Check the unit type and footprint</li>
           <li><a href="/enemies/sand-wyrm/">Sand Wyrm</a> · Compare Death Worm and Bone Worm</li>
         </ul>
+        </details>
       </div>
       ${adSlot('in-article')}
     `;

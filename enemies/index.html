@@ -4,18 +4,18 @@
     <meta charset="UTF-8" />
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Enemies - Mewgenics Wiki</title>
-    <meta name="description" content="Plan for a dash, counterattack, explosion or teleport with five battle examples. Check creature size and identify unconfirmed names." />
+    <title>Mewgenics Enemies and Trample Routes</title>
+    <meta name="description" content="Choose a Trample route around large enemies and knockback immunity. Compare examples for Lil’ Rat, Raven, Boomer, Shade Cat and Dybbuk." />
     <link rel="canonical" href="https://mewgenics.gamewikihub.com/enemies/" />
     <meta property="og:site_name" content="Mewgenics Wiki" />
-    <meta property="og:title" content="Enemies - Mewgenics Wiki" />
-    <meta property="og:description" content="Plan for a dash, counterattack, explosion or teleport with five battle examples. Check creature size and identify unconfirmed names." />
+    <meta property="og:title" content="Mewgenics Enemies and Trample Routes" />
+    <meta property="og:description" content="Choose a Trample route around large enemies and knockback immunity. Compare examples for Lil’ Rat, Raven, Boomer, Shade Cat and Dybbuk." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://mewgenics.gamewikihub.com/enemies/" />
     <meta property="og:image" content="https://mewgenics.gamewikihub.com/assets/images/game/screenshots/library-hero.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Enemies - Mewgenics Wiki" />
-    <meta name="twitter:description" content="Plan for a dash, counterattack, explosion or teleport with five battle examples. Check creature size and identify unconfirmed names." />
+    <meta name="twitter:title" content="Mewgenics Enemies and Trample Routes" />
+    <meta name="twitter:description" content="Choose a Trample route around large enemies and knockback immunity. Compare examples for Lil’ Rat, Raven, Boomer, Shade Cat and Dybbuk." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -34,11 +34,7 @@
       </style>
     </noscript>
 
-    <script
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1319817671788428"
-      crossorigin="anonymous"
-    ></script>
+    <link rel="stylesheet" href="/css/decisions.css" />
   </head>
   <body class="site-loading">
     <header class="site" id="siteHeader"><a class="logo" href="/"><span class="logo-mark" aria-hidden="true">M</span><span>MEWGENICS<small>WIKI - unofficial</small></span></a><div class="search"><input type="text" id="searchInput" placeholder="Search cats, genes, items, abilities..." autocomplete="off" /><div class="search-results" id="searchResults"></div></div><nav class="top" aria-label="Primary navigation"><a href="/cats/">Cats</a><a href="/classes/">Classes</a><a href="/mutations/">Mutations</a><a href="/abilities/">Abilities</a><a href="/items/">Items</a><a href="/enemies/">Enemies</a><a href="/combat/">Combat</a><a href="/biomes/">Biomes</a><a href="https://gamewikihub.com/" class="network-link" target="_blank" rel="noopener noreferrer">GameWikiHub</a><a href="/about/">About</a></nav><button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">Menu</button></header>
@@ -47,22 +43,30 @@
       <aside class="left" id="leftNav"><h3>Game Basics</h3><ul><li><a href="/" data-r="/">Overview</a></li><li><a href="/getting-started/" data-r="/getting-started">Getting Started</a></li><li><a href="/guides/" data-r="/guides">Guides</a></li><li><a href="/guides/beginner-guide/" data-r="/guides/beginner-guide">Beginner Guide</a></li></ul><h3>Mechanics</h3><ul><li><a href="/cats/" data-r="/cats">Cats</a></li><li><a href="/genetics/" data-r="/genetics">Genetics</a></li><li><a href="/breeding/" data-r="/breeding">Breeding</a></li><li><a href="/combat/" data-r="/combat">Combat</a></li><li><a href="/classes/" data-r="/classes">Classes</a></li><li><a href="/abilities/" data-r="/abilities">Abilities</a></li></ul><h3>Database</h3><ul><li><a href="/items/" data-r="/items">Items</a></li><li><a href="/enemies/" data-r="/enemies" class="active">Enemies</a></li><li><a href="/locations/" data-r="/locations">Locations</a></li><li><a href="/biomes/" data-r="/biomes">Biomes</a></li><li><a href="/status/" data-r="/status">Status Effects</a></li><li><a href="/mutations/" data-r="/mutations">Mutations</a></li><li><a href="/genes/" data-r="/genes">Gene Index</a></li></ul><h3>Community</h3><ul><li><a href="/strategies/" data-r="/strategies">Strategies</a></li><li><a href="/patches/" data-r="/patches">Patch Notes</a></li></ul></aside>
       <main id="main">
 
-      <div class="ad-slot ad-banner" role="complementary" aria-label="Advertisements">
-        <span class="ad-label">Advertisements</span>
-        <ins class="adsbygoogle"
-          style="display:block;width:100%;height:90px;"
-          data-ad-client="ca-pub-1319817671788428"
-          data-ad-slot="6141169453"
-
-          data-full-width-responsive="true"></ins>
-      </div>
-
       <div class="page">
         <h1>Bestiary</h1>
         <div class="breadcrumb">Home / Enemies</div>
-        <h2>Check your next move</h2>
-        <p>Read the enemy name and check the space it occupies. A large enemy covering two by two or three by three tiles blocks Trample. For a smaller target, check for knockback immunity before planning a path through it.</p>
-        <p>When the same enemy looks different, check for a Champion or Elite variant before relying on its usual stats. See <a href="https://mewgenics.wiki.gg/wiki/Enemies">enemy sizes and variants</a> and <a href="https://mewgenics.wiki.gg/wiki/Trample">Trample restrictions</a>.</p>
+        <p>Check the name, the tiles the enemy occupies and any special traits. A familiar enemy with a different appearance may be a Champion with higher stats or an Elite with extra buffs.</p>
+        <section class="decision" aria-labelledby="pathTest">
+          <p class="turn-label">Movement · Trample</p>
+          <h2 id="pathTest">Which lane is worth checking?</h2>
+          <p>You need to cross from left to right. The four A tiles belong to a single large enemy. B is a one-tile unit immune to knockback. C is a one-tile unit without that immunity. Dots mark empty space.</p>
+          <table>
+            <caption>Pick a row to try with Trample</caption>
+            <tbody>
+              <tr><th scope="row">1</th><td>·</td><td>A</td><td>A</td><td>·</td></tr>
+              <tr><th scope="row">2</th><td>·</td><td>A</td><td>A</td><td>·</td></tr>
+              <tr><th scope="row">3</th><td>·</td><td>B</td><td>·</td><td>·</td></tr>
+              <tr><th scope="row">4</th><td>·</td><td>C</td><td>·</td><td>·</td></tr>
+            </tbody>
+          </table>
+          <details>
+            <summary>Check each crossing</summary>
+            <p><strong>Start with row 4.</strong> C passes both checks. Preview the move to confirm you can reach the far side. Trample can damage and displace C, so check where you want that unit to end up.</p>
+            <p>B blocks row 3 despite fitting on one tile. A blocks both upper rows. Even clipping one corner of its 2 × 2 footprint would require crossing a large unit. A 3 × 3 enemy has the same restriction.</p>
+          </details>
+          <p class="turn-note">Compare <a href="https://mewgenics.wiki.gg/wiki/Enemies">enemy sizes and variants</a> with the <a href="https://mewgenics.wiki.gg/wiki/Trample">Trample rules</a>.</p>
+        </section>
         <h2>Battle examples</h2>
         <div class="cards">
 
@@ -87,37 +91,19 @@
               <p>Where will the next hit land?</p>
             </a>
         </div>
-        <h2>Unverified names</h2>
+        <details>
+        <summary>Corrections for unverified enemy names</summary>
         <p>We could not confirm these names in the enemy list. Check your game before using an older profile. Each link explains what changed.</p>
         <ul>
           <li><a href="/enemies/tree-husk/">Tree Husk</a> · Check the Husk and Edema cycle</li>
           <li><a href="/enemies/moss-pup/">Moss Pup</a> · Check the unit type and footprint</li>
           <li><a href="/enemies/sand-wyrm/">Sand Wyrm</a> · Compare Death Worm and Bone Worm</li>
         </ul>
-      </div>
-
-      <div class="ad-slot ad-in-article" role="complementary" aria-label="Advertisements">
-        <span class="ad-label">Advertisements</span>
-        <ins class="adsbygoogle"
-          style="display:block;"
-          data-ad-client="ca-pub-1319817671788428"
-          data-ad-slot="6141169453"
-          data-ad-format="auto"
-          data-full-width-responsive="true"></ins>
+        </details>
       </div>
 
     </main>
-      <aside class="right" id="rightNav"><h3>Battle decisions</h3><ul><li><a href="/guides/beginner-guide/">First adventure</a></li><li><a href="/cats/sprinkles/">Water Bottle refills</a></li><li><a href="/enemies/fire-imp/">Boomer explosions</a></li><li><a href="/status/">Status timing</a></li><li><a href="/cats/tornado/">Turn order</a></li></ul><h3>Corrections</h3><p class="qd"><a href="/contact/">Report a mistake</a> with your game version.</p>
-      <div class="ad-slot ad-rectangle" role="complementary" aria-label="Advertisements">
-        <span class="ad-label">Advertisements</span>
-        <ins class="adsbygoogle"
-          style="display:block;"
-          data-ad-client="ca-pub-1319817671788428"
-          data-ad-slot="6141169453"
-          data-ad-format="auto"
-          data-full-width-responsive="true"></ins>
-      </div>
-    </aside>
+      <aside class="right" id="rightNav"><h3>Battle decisions</h3><ul><li><a href="/guides/beginner-guide/">First adventure</a></li><li><a href="/cats/sprinkles/">Water Bottle refills</a></li><li><a href="/enemies/fire-imp/">Boomer explosions</a></li><li><a href="/status/">Status timing</a></li><li><a href="/cats/tornado/">Turn order</a></li></ul><h3>Corrections</h3><p class="qd"><a href="/contact/">Report a mistake</a> with your game version.</p></aside>
     </div>
 
     <footer class="site" id="siteFooter"><nav class="footer-links" aria-label="Site information"><a href="/about/">About</a><a href="/privacy-policy/">Privacy Policy</a><a href="/contact/">Contact</a><a href="https://www.mewgenics.info/" target="_blank" rel="noopener noreferrer">Fan Site</a><a href="https://mewgenics.wiki.gg/" target="_blank" rel="noopener noreferrer">Community Wiki</a><a href="https://store.steampowered.com/app/686060/Mewgenics/" target="_blank" rel="noopener noreferrer">Steam</a></nav><p>Unofficial fan wiki - Mewgenics is (c) its respective developers - GameWikiHub - &copy; 2026. All rights reserved.</p></footer>

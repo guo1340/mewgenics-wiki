@@ -128,9 +128,9 @@ function routeInfo(route) {
     '/breeding': ["Mewgenics Breeding | Why a Room Produces No Kittens", "Check the Idol of Chastity, room crowding and the pool of eligible parents before changing furniture in Mewgenics."],
     '/combat': ['Mewgenics Combat | Turn order and mana timing', 'Compare two Speed values, plan around tied initiative and check if spending mana now leaves enough to cast on your next turn.'],
     '/cats': ['Mewgenics Cats - Kitten Stats and Battle Examples', 'Compare kitten Strength with both parents using a worked breeding log. Find examples for mana, attack timing, healing and status effects in battle.'],
-    '/abilities': ['Abilities - Mewgenics Wiki', 'Compare Fire Blast damage, Tail Whip reach, Gust targeting and Shadowstep movement. Filter reviewed guides and unverified names.'],
+    '/abilities': ['Mewgenics Abilities and Tail Whip Practice', 'Pick targets on a Tail Whip grid, check base and upgraded damage, and compare Gust, Fire Blast, Shadowstep and enemy actions.'],
     '/items': ['Items - Mewgenics Wiki', 'Compare Spiked Collar contact damage, Radar Dish targeting, Water Feeder timing and Catnip mana gains. Filter equipment by name, slot or rarity. Unverified names have no stats here.'],
-    '/enemies': ['Enemies - Mewgenics Wiki', 'Plan for a dash, counterattack, explosion or teleport with five battle examples. Check creature size and identify unconfirmed names.'],
+    '/enemies': ['Mewgenics Enemies and Trample Routes', 'Choose a Trample route around large enemies and knockback immunity. Compare examples for Lil’ Rat, Raven, Boomer, Shade Cat and Dybbuk.'],
     '/locations': ['Mewgenics Locations | The Path and Sealed Crypt', 'Choose how to get past Butch on The Path and work out how many successful bashes remain from the Sealed Crypt door description.'],
     '/classes': ['Mewgenics classes | Compare six collars and basic attacks', 'Compare four starting collars with Thief and Druid. See each stat change, plan a first attack and check how a Tank and Druid swap affects maximum HP.'],
     '/mutations': ['Mutations - Mewgenics Wiki', 'Compare mutation slots, stat changes and conditional effects, including Extra Paw, horn types and rerolls.'],
@@ -224,7 +224,7 @@ function buildPage(template, route) {
       crossorigin="anonymous"
     ></script>`;
   template = template.replace(/\r\n/g, '\n').replace(decision, loader);
-  if (route === '/' || route === '/cats') template = template.replace(loader, decision);
+  if (['/', '/cats', '/abilities', '/enemies'].includes(route)) template = template.replace(loader, decision);
   let html = template.replace(/\s*<script defer src="\/js\/hub-news\.js"><\/script>/g, '');
   if (route === '/') {
     html = html.replace('</body>', '  <script defer src="/js/hub-news.js"></script>\n  </body>');
@@ -285,7 +285,7 @@ function writeSitemap(allRoutes) {
     const depth = route.split('/').filter(Boolean).length;
     const loc = publicUrl(route);
     const priority = route === '/' ? '1.0' : depth === 1 ? '0.8' : '0.7';
-    return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${['/', '/cats'].includes(route) ? '2026-12-31' : ['/classes/hunter', '/classes/mage', '/classes/thief', '/strategies', '/guides/team-building'].includes(route) ? '2026-12-30' : ['/about', '/privacy-policy'].includes(route) ? '2026-12-28' : (['/genes', '/classes', '/classes/tank', '/classes/druid', '/classes/fighter', '/mutations', '/guides', '/guides/mutations-guide', '/locations', '/patches', '/breeding', '/genetics', '/combat', '/getting-started'].includes(route) || (route.startsWith('/mutations/') && route !== '/mutations/rat-tail')) ? '2026-12-21' : revised.has(route) ? '2026-12-18' : updated.has(route) ? '2026-12-17' : '2026-06-03'}</lastmod>\n    <changefreq>${route === '/' ? 'daily' : 'weekly'}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
+    return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${['/', '/cats', '/abilities', '/enemies'].includes(route) ? '2026-12-31' : ['/classes/hunter', '/classes/mage', '/classes/thief', '/strategies', '/guides/team-building'].includes(route) ? '2026-12-30' : ['/about', '/privacy-policy'].includes(route) ? '2026-12-28' : (['/genes', '/classes', '/classes/tank', '/classes/druid', '/classes/fighter', '/mutations', '/guides', '/guides/mutations-guide', '/locations', '/patches', '/breeding', '/genetics', '/combat', '/getting-started'].includes(route) || (route.startsWith('/mutations/') && route !== '/mutations/rat-tail')) ? '2026-12-21' : revised.has(route) ? '2026-12-18' : updated.has(route) ? '2026-12-17' : '2026-06-03'}</lastmod>\n    <changefreq>${route === '/' ? 'daily' : 'weekly'}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
   }).join('\n');
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`, 'utf8');
 }
