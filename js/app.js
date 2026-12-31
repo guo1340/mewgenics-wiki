@@ -167,6 +167,7 @@
 
   /* Ad slots */
   function adSlot(format) {
+    if (['/', '/cats'].includes(parseRoute())) return '';
     if (parseRoute() === '/mutations' || (parseRoute().startsWith('/mutations/') && parseRoute() !== '/mutations/rat-tail')) return '';
     if (parseRoute() === '/abilities/bless' || (parseRoute().startsWith('/abilities/') && !lookupAbility(parseRoute().slice(11))?.sources?.length)) return '';
     if (D.correctionRoutes.has(parseRoute())) return '';
@@ -225,6 +226,7 @@
   }
 
   function loadAds() {
+    if (['/', '/cats'].includes(parseRoute())) return;
     if (!window.adsbygoogle) return;
 
     document.querySelectorAll('.adsbygoogle:not([data-adsbygoogle-status])')
@@ -287,17 +289,36 @@
     const archivePick = D.patches.find(p => p.version === 'Butch Jobs beta 1.2.21726') || D.patches[0];
     main.innerHTML = `
       ${adSlot('banner')}
-      <div class="hero">
+      <div class="hero turn-intro">
         <div class="hero-copy">
           <p class="eyebrow">Unofficial player guides</p>
           <h1>Mewgenics Wiki</h1>
-          <p>Plan your first adventure, check a turn in progress or compare kittens after a trip home.</p>
+          <p>Try a one-turn battle puzzle, plan your first adventure or compare kittens at home.</p>
           <div class="meta">
             <span><a href="https://gamewikihub.com/news/#mewgenics" data-gwh-news="mewgenics"><strong>Mewgenics news &amp; updates &rarr;</strong></a></span>
           </div>
         </div>
-        <img src="${IMG.hero}" alt="Mewgenics" loading="eager" />
       </div>
+
+      <section class="decision" aria-labelledby="burn-title">
+        <p class="turn-label">One basic attack · Desktop 1.1</p>
+        <h2 id="burn-title">Which enemy can you stop before it acts?</h2>
+        <p>Pick the enemy that will have <strong>2 HP left after the hit</strong> if both pose the same threat. Your Mage has regular Burning Paws and can land one basic hit on either enemy. These are two possible outcomes for the same turn.</p>
+        <table>
+          <caption>After the hit, before the enemy’s turn</caption>
+          <thead><tr><th scope="col">Target</th><th scope="col">HP left</th><th scope="col">Burn</th><th scope="col">HP at turn start</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">A</th><td>2</td><td>2</td><td><strong>0 HP</strong></td></tr>
+            <tr><th scope="row">B</th><td>3</td><td>2</td><td><strong>1 HP</strong></td></tr>
+          </tbody>
+        </table>
+        <p>Read HP <em>after</em> the direct damage. At the start of A’s turn, two stacks deal 2 damage before A can act. On B, the same damage leaves 1 HP and the stack count drops to one. B can still take a turn. If B must go down, budget another hit.</p>
+        <details>
+          <summary>Would Burning Paws+ change the choice?</summary>
+          <p>Yes. It applies 5 Burn instead of 2. Either target now has less HP left than the first tick will deal. If both are equally dangerous, check the turn order and take out the one due to act first.</p>
+        </details>
+        <p class="turn-note">Assume no prior Burn, resistance, healing, cleansing or other effects between the hit and the tick. Check your tooltip on other versions. See <a href="https://mewgenics.wiki.gg/wiki/Burning_Paws">Burning Paws ranks</a> and <a href="https://mewgenics.wiki.gg/wiki/Burn_(Status)">Burn timing</a>.</p>
+      </section>
 
       <h2 class="section-kicker">What are you planning?</h2>
       <div class="cards featured-guides">
@@ -440,7 +461,27 @@
       <div class="page">
         <div class="breadcrumb"><a href="/">Home</a> / Cats</div>
         <h1>Mewgenics cats</h1>
-        <p>Start with the action you want to take. Check the spell or item on your own cat, then use its stats in the matching example. Kittens can receive <a href="https://mewgenics.wiki.gg/wiki/Cats/Name_List">random names at birth</a>. The names here label examples and do not promise a particular build.</p>
+        <p>Comparing kittens? Record each cat’s starting values. In a fight? <a href="/cats/#catExamples">Jump to the battle examples</a> and match a spell or item. Kittens receive <a href="https://mewgenics.wiki.gg/wiki/Cats/Name_List">random names at birth</a>, so a name alone tells you little about a build.</p>
+        <section class="decision" aria-labelledby="kitten-title">
+          <p class="turn-label">At home · Desktop 1.1</p>
+          <h2 id="kitten-title">Which kitten matches the stronger parent?</h2>
+          <p>Imagine Ash started with <strong>4 Strength</strong> and Pip with <strong>7</strong>. Ash now shows 8 after gaining Strength. Use 4 and 7 in your breeding log. Using 8 would reverse which parent started higher.</p>
+          <table>
+            <caption>Three sample records for Ash and Pip</caption>
+            <thead><tr><th scope="col">Kitten</th><th scope="col">Starting Strength</th><th scope="col">Match</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Fig</th><td>7</td><td>Pip · higher</td></tr>
+              <tr><th scope="row">Bean</th><td>4</td><td>Ash · lower</td></tr>
+              <tr><th scope="row">Dot</th><td>7</td><td>Pip · higher</td></tr>
+            </tbody>
+          </table>
+          <p>Fig and Dot tie for the higher starting Strength. Check another stat you care about to break the tie. Record two higher matches and one lower match for this pair. Three observations cannot tell you what the next kitten will get.</p>
+          <details>
+            <summary>What if both parents started at 7?</summary>
+            <p>A kitten with 7 matches both. Count it once in the shared-value group. There is no higher parent in that comparison. Keep the new pair’s results separate from Ash and Pip’s.</p>
+          </details>
+          <p class="turn-note">Read the <a href="https://mewgenics.wiki.gg/wiki/Stats">starting stat rules</a> and <a href="https://mewgenics.wiki.gg/wiki/Breeding">breeding mechanics</a> or <a href="/guides/genetics-guide/">record your own pair in the breeding log</a>.</p>
+        </section>
         <div id="catFilter" hidden>
           <div class="toolbar">
             <label for="catQuery">Find a name or topic</label>

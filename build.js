@@ -122,12 +122,12 @@ function injectDynamicFragments(html) {
 function routeInfo(route) {
   const clean = route.replace(/\/$/, '') || '/';
   const lists = {
-    '/': ['Mewgenics Wiki - Beginner Guide, Status Effects and Breeding Log', 'Plan your first adventure, compare Burn, Poison and Bleed timing, and record kitten stats in the Mewgenics breeding log. Try a battle example for your next turn.'],
+    '/': ['Mewgenics Wiki - Burn Timing, Beginner Guide and Breeding Log', 'Will Burning Paws stop an enemy before its turn? Compare two targets, plan your first adventure and record kitten stats in the Mewgenics breeding log.'],
     '/getting-started': ["Getting Started in Mewgenics | Your First Trip Home", "Choose who stays home, decide which equipment to bring and make space for loot before ending the day in Mewgenics."],
     '/genetics': ["Mewgenics Genetics | Which Parent Should You Choose?", "Compare two possible parents by starting stats. See why a shared Strength value can improve the odds of getting both Strength and Dexterity in a kitten."],
     '/breeding': ["Mewgenics Breeding | Why a Room Produces No Kittens", "Check the Idol of Chastity, room crowding and the pool of eligible parents before changing furniture in Mewgenics."],
     '/combat': ['Mewgenics Combat | Turn order and mana timing', 'Compare two Speed values, plan around tied initiative and check if spending mana now leaves enough to cast on your next turn.'],
-    '/cats': ['Mewgenics Cats - Mana, Turn Order and Healing Examples', 'Use your own cat’s stats to plan a spell, compare turn order, check Burn damage or work out how much HP returns after battle.'],
+    '/cats': ['Mewgenics Cats - Kitten Stats and Battle Examples', 'Compare kitten Strength with both parents using a worked breeding log. Find examples for mana, attack timing, healing and status effects in battle.'],
     '/abilities': ['Abilities - Mewgenics Wiki', 'Compare Fire Blast damage, Tail Whip reach, Gust targeting and Shadowstep movement. Filter reviewed guides and unverified names.'],
     '/items': ['Items - Mewgenics Wiki', 'Compare Spiked Collar contact damage, Radar Dish targeting, Water Feeder timing and Catnip mana gains. Filter equipment by name, slot or rarity. Unverified names have no stats here.'],
     '/enemies': ['Enemies - Mewgenics Wiki', 'Plan for a dash, counterattack, explosion or teleport with five battle examples. Check creature size and identify unconfirmed names.'],
@@ -215,6 +215,16 @@ function directPageLinks(html) {
 
 function buildPage(template, route) {
   const rendered = renderRoute(route);
+  // The homepage doubles as the shell. Restore the ordinary script position
+  // before applying each route's rules, including on subsequent builds.
+  const decision = '<link rel="stylesheet" href="/css/decisions.css" />';
+  const loader = `<script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1319817671788428"
+      crossorigin="anonymous"
+    ></script>`;
+  template = template.replace(/\r\n/g, '\n').replace(decision, loader);
+  if (route === '/' || route === '/cats') template = template.replace(loader, decision);
   let html = template.replace(/\s*<script defer src="\/js\/hub-news\.js"><\/script>/g, '');
   if (route === '/') {
     html = html.replace('</body>', '  <script defer src="/js/hub-news.js"></script>\n  </body>');
@@ -275,7 +285,7 @@ function writeSitemap(allRoutes) {
     const depth = route.split('/').filter(Boolean).length;
     const loc = publicUrl(route);
     const priority = route === '/' ? '1.0' : depth === 1 ? '0.8' : '0.7';
-    return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${['/classes/hunter', '/classes/mage', '/classes/thief', '/strategies', '/guides/team-building'].includes(route) ? '2026-12-30' : ['/about', '/privacy-policy'].includes(route) ? '2026-12-28' : (['/genes', '/classes', '/classes/tank', '/classes/druid', '/classes/fighter', '/mutations', '/guides', '/guides/mutations-guide', '/locations', '/patches', '/breeding', '/genetics', '/combat', '/getting-started'].includes(route) || (route.startsWith('/mutations/') && route !== '/mutations/rat-tail')) ? '2026-12-21' : revised.has(route) ? '2026-12-18' : updated.has(route) ? '2026-12-17' : '2026-06-03'}</lastmod>\n    <changefreq>${route === '/' ? 'daily' : 'weekly'}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
+    return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${['/', '/cats'].includes(route) ? '2026-12-31' : ['/classes/hunter', '/classes/mage', '/classes/thief', '/strategies', '/guides/team-building'].includes(route) ? '2026-12-30' : ['/about', '/privacy-policy'].includes(route) ? '2026-12-28' : (['/genes', '/classes', '/classes/tank', '/classes/druid', '/classes/fighter', '/mutations', '/guides', '/guides/mutations-guide', '/locations', '/patches', '/breeding', '/genetics', '/combat', '/getting-started'].includes(route) || (route.startsWith('/mutations/') && route !== '/mutations/rat-tail')) ? '2026-12-21' : revised.has(route) ? '2026-12-18' : updated.has(route) ? '2026-12-17' : '2026-06-03'}</lastmod>\n    <changefreq>${route === '/' ? 'daily' : 'weekly'}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
   }).join('\n');
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`, 'utf8');
 }

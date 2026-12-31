@@ -1,0 +1,45 @@
+.hero.turn-intro {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+}
+.turn-intro .hero-copy { padding: 18px; }
+.turn-intro h1 { font-size: clamp(28px, 5vw, 42px); }
+.decision {
+  color: #211912;
+  background: #f9edcf;
+  border: 2px solid #191613;
+  box-shadow: 3px 3px #171510;
+  padding: clamp(12px, 2vw, 22px);
+  margin: 20px 0 28px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.decision h2 { margin: 0; font-size: clamp(22px, 3.6vw, 30px); line-height: 1.2; }
+.decision p { color: inherit; margin: 12px 0; }
+.decision p.turn-label { color: #823822; margin: 0 0 6px; font-size: 14px; font-weight: 900; }
+.decision table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  background: #fff9e8;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.decision caption { text-align: left; font-weight: 800; margin: 6px 0; }
+.decision th, .decision td { border: 1px solid #897757; padding: 8px 4px; line-height: 1.4; }
+.decision thead th { background: #422d25; color: #fff6dc; }
+.decision tbody th { background: #f5d89c; }
+.decision details { background: #f4d9a5; padding: 0 12px; }
+.decision summary { cursor: pointer; padding: 12px 0; font-weight: 900; }
+.decision summary:focus-visible { outline: 3px solid #78301b; }
+.decision details p { margin: 0; padding-bottom: 10px; }
+.decision p.turn-note { margin: 14px 0 0; font-size: 15px; }
+.decision a { color: #72301e; text-decoration: underline; text-underline-offset: 3px; }
+#catExamples { scroll-margin-top: 100px; }
+body.site-loading main::after { display: none; }
+@media (max-width: 480px) {
+  .decision { padding: 10px; font-size: 15px; }
+  .decision table { font-size: 14px; }
+  .decision th, .decision td { padding: 7px 2px; }
+  .page:has(.decision) { padding: 12px; }
+}
