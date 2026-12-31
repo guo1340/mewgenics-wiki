@@ -342,6 +342,7 @@
           <p>Try a one-turn battle puzzle, plan your first adventure or compare kittens at home.</p>
           <div class="meta">
             <span><a href="https://gamewikihub.com/news/#mewgenics" data-gwh-news="mewgenics"><strong>Mewgenics news &amp; updates &rarr;</strong></a></span>
+            <span><a href="https://gamewikihub.com/news/feed.xml" type="application/rss+xml">All games RSS</a></span>
           </div>
         </div>
       </div>

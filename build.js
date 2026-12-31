@@ -196,6 +196,7 @@ function headBlock(route) {
     `<meta name="description" content="${escAttr(description)}" />`,
     ...(D.correctionRoutes.has(route) ? ['<meta name="robots" content="noindex, follow" />'] : []),
     `<link rel="canonical" href="${escAttr(canonical)}" />`,
+    ...(route === '/' ? ['<link rel="alternate" type="application/rss+xml" title="GameWikiHub news" href="https://gamewikihub.com/news/feed.xml" />'] : []),
     `<meta property="og:site_name" content="Mewgenics Wiki" />`,
     `<meta property="og:title" content="${escAttr(title)}" />`,
     `<meta property="og:description" content="${escAttr(description)}" />`,
@@ -239,6 +240,7 @@ function buildPage(template, route) {
   }
   html = html.replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/>\s*/g, '');
   html = html.replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/>\s*/g, '');
+  html = html.replace(/<link\s+rel="alternate"\s+type="application\/rss\+xml"[^>]*\/>\s*/g, '');
   html = html.replace(/<meta\s+property="og:[^"]+"\s+content="[^"]*"\s*\/>\s*/g, '');
   html = html.replace(/<meta\s+name="twitter:[^"]+"\s+content="[^"]*"\s*\/>\s*/g, '');
   html = html.replace(/<title>[\s\S]*?<\/title>/, headBlock(route));
