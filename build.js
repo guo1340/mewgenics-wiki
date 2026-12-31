@@ -299,3 +299,153 @@ function run() {
 }
 
 run();
+
+// Include hand-picked next steps in the static article, even without JavaScript.
+function addFurtherReading() {
+  const links = {
+    "biomes/alley/index.html": [
+      [
+        "https://mewgenics.gamewikihub.com/biomes/junkyard/",
+        "Compare glass and creep in the Junkyard"
+      ],
+      [
+        "https://mewgenics.gamewikihub.com/biomes/sewer/",
+        "Check water movement and harpoon traps in the Sewers"
+      ]
+    ],
+    "biomes/caves/index.html": [
+      [
+        "https://mewgenics.gamewikihub.com/biomes/desert/",
+        "Decide when to buy water in the Desert"
+      ]
+    ],
+    "biomes/junkyard/index.html": [
+      [
+        "https://mewgenics.gamewikihub.com/biomes/caves/",
+        "Plan around web traps in the Caves"
+      ]
+    ],
+    "cats/box/index.html": [
+      [
+        "https://mewgenics.gamewikihub.com/abilities/bless/",
+        "Compare Bless effects"
+      ]
+    ],
+    "classes/fighter/index.html": [
+      [
+        "https://mewgenics.gamewikihub.com/mutations/extra-paw/",
+        "Check the Extra Paw mutation"
+      ]
+    ],
+    "classes/hunter/index.html": [
+      [
+        "https://mewgenics.gamewikihub.com/cats/oracle/",
+        "See when to cast Marked in the Oracle example"
+      ]
+    ],
+    "classes/mage/index.html": [
+      [
+        "https://mewgenics.gamewikihub.com/mutations/exposed-brain/",
+        "Examine the Exposed Brain mutation"
+      ],
+      [
+        "https://mewgenics.gamewikihub.com/mutations/one-eye/",
+        "Weigh the cost of a miss with Cyclops"
+      ]
+    ],
+    "classes/tank/index.html": [
+      [
+        "https://mewgenics.gamewikihub.com/mutations/ram-horns/",
+        "Check Ram Horns knockback and Shield"
+      ]
+    ],
+    "combat/index.html": [
+      [
+        "https://mewgenics.gamewikihub.com/cats/box/",
+        "Check which hits get through Holy Shield"
+      ]
+    ],
+    "guides/team-building/index.html": [
+      [
+        "https://mewgenics.gamewikihub.com/mutations/mouth-reroll/",
+        "Plan level-up rerolls with Clown Lips"
+      ]
+    ],
+    "items/index.html": [
+      [
+        "https://mewgenics.gamewikihub.com/mutations/cursed-item-tail/",
+        "Check when Mr. Worm lets you remove cursed equipment"
+      ],
+      [
+        "https://mewgenics.gamewikihub.com/mutations/rat-tail/",
+        "Tell the Rat Tail mutation from the trinket"
+      ]
+    ],
+    "mutations/deer-horns/index.html": [
+      [
+        "https://mewgenics.gamewikihub.com/mutations/thorns/",
+        "Compare Thorn Tail and Deer Horns"
+      ]
+    ],
+    "mutations/thorns/index.html": [
+      [
+        "https://mewgenics.gamewikihub.com/items/spiked-collar/",
+        "Check how Spiked Collar contact damage works"
+      ]
+    ],
+    "status/index.html": [
+      [
+        "https://mewgenics.gamewikihub.com/cats/midnight/",
+        "Count Bleed damage across two rounds"
+      ]
+    ],
+    "strategies/burn-stack/index.html": [
+      [
+        "https://mewgenics.gamewikihub.com/classes/mage/",
+        "Budget Mage mana for ranged attacks"
+      ]
+    ],
+    "strategies/mark-and-execute/index.html": [
+      [
+        "https://mewgenics.gamewikihub.com/cats/goldie/",
+        "Judge critical hit reliability with Goldie"
+      ],
+      [
+        "https://mewgenics.gamewikihub.com/classes/hunter/",
+        "Check Hunter range and shot choices"
+      ]
+    ],
+    "strategies/rooted-tank/index.html": [
+      [
+        "https://mewgenics.gamewikihub.com/classes/tank/",
+        "Position a Tank for Push Attack"
+      ],
+      [
+        "https://mewgenics.gamewikihub.com/mutations/turtle-tail/",
+        "Distinguish Turtle Bod from Turtle Head"
+      ]
+    ],
+    "strategies/shadow-flank/index.html": [
+      [
+        "https://mewgenics.gamewikihub.com/classes/thief/",
+        "Compare Nail Throw and Shank positioning"
+      ]
+    ]
+  };
+  const escapeText = text => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  for (const [name, items] of Object.entries(links)) {
+    const file = require('path').join(__dirname, name);
+    const doc = fs.readFileSync(file, 'utf8');
+    if (doc.split('</main>').length !== 2 || doc.includes('aria-label="Further reading"')) {
+      throw new Error('Unexpected article layout in ' + name);
+    }
+    const anchors = items.map(([url, label]) =>
+      '<a style="display:block;min-width:0;padding:.5rem 0;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:.22em;color:inherit;font-size:1rem" href="' + url + '">' + escapeText(label) + '</a>'
+    ).join('');
+    const nav = '<nav aria-label="Further reading" style="display:flex;flex-wrap:wrap;align-items:center;gap:.55rem 1rem;box-sizing:border-box;width:min(66rem,92%);margin:2.25rem auto 1.25rem;padding:1rem;border:1px solid currentColor;border-radius:.45rem;text-align:left;line-height:1.45;background:#f9edcf;color:#241c14"><strong style="font-size:.9rem">Further reading</strong>' + anchors + '</nav>';
+    const marker = '<footer class="site"';
+    if (doc.split(marker).length !== 2) throw new Error('Missing navigation anchor in ' + name);
+    fs.writeFileSync(file, doc.replace(marker, () => nav + '\n' + marker));
+  }
+}
+addFurtherReading();
