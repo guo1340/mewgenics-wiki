@@ -20,7 +20,7 @@
   const menuToggle = document.getElementById('menuToggle');
 
   function showContentBuffer() {
-    if (!document.body || !main) return;
+    if (!document.body || !main || parseRoute() === '/') return;
     document.body.classList.add('site-loading');
     main.setAttribute('aria-busy', 'true');
   }
@@ -332,7 +332,6 @@
      HOME
      ============================================================ */
   function renderHome() {
-    const archivePick = D.patches.find(p => p.version === 'Butch Jobs beta 1.2.21726') || D.patches[0];
     main.innerHTML = `
       ${adSlot('banner')}
       <div class="hero turn-intro">
@@ -387,13 +386,11 @@
       </div>
 
       <div class="page">
-        <h2>From the patch archive</h2>
-        <div class="patch">
-          <div class="patch-meta"><span class="ver">${esc(archivePick.version)}</span><span>${esc(archivePick.date)}</span></div>
-          <ul>${archivePick.changes.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
-        </div>
-        <p><a href="${esc(archivePick.source)}">Developer announcement</a></p>
-        <p><a href="/patches/">Browse the patch archive →</a></p>
+        <h2>Where are you stuck?</h2>
+        <p><strong>Choosing a team.</strong> Which cat needs the extra HP? <a href="/classes/">Compare two ways to assign the Tank and Druid collars</a>. Looking for Extra Paw? <a href="/mutations/">Check the tail group in the mutation list</a>.</p>
+        <p><strong>Unlocking the Desert.</strong> You need to finish both the Caves and the Boneyard. If you’ve cleared just one, <a href="/biomes/">trace the other route from the Alley</a>.</p>
+        <p><strong>Picking a move.</strong> Can you cross a crowded row? <a href="/enemies/">Test the four lanes for Trample</a>. For a tougher version of the puzzle above, give target B one stack of Marked and <a href="/strategies/">decide whether to attack before it acts</a>.</p>
+        <p><strong>Playing the Butch Jobs beta?</strong> <a href="/patches/">Find your 1.2 build in the patch archive</a> before applying a desktop 1.1 example.</p>
       </div>
 
       ${adSlot('in-article')}
@@ -1826,6 +1823,7 @@
   });
 
   if (menuToggle) menuToggle.onclick = () => leftNav.classList.toggle('open');
+  if (!window.__GW_PRERENDER__ && menuToggle && searchInput) document.body.classList.add('controls-ready');
 
   function loadState(key, defaults) {
     try {
