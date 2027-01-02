@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-gwh-static>
   <head>
     <meta charset="UTF-8" />
     <base href="/" />
@@ -39,8 +39,18 @@
       src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1319817671788428"
       crossorigin="anonymous"
     ></script>
-  </head>
-  <body class="site-loading">
+  <style id="gwh-static">
+    body.site-loading main::before { display: none; }
+    body.site-loading main > * { visibility: visible; }
+    html[data-gwh-static] #main { min-width: 0; visibility: visible; opacity: 1; pointer-events: auto; transform: none; }
+    html[data-gwh-static]:not(.gwh-bound) :is(header .search, #menuToggle) { display: none; }
+    #main .gwh-collection { display: block; margin: 2rem 0 1rem; padding: 1rem 1.15rem; border-inline-start: .22rem solid currentColor; background: color-mix(in srgb,currentColor 5%,transparent); font: inherit; line-height: 1.55; overflow-wrap: anywhere; }
+    #main .gwh-collection a { display: inline-block; padding: .25rem 0; font-weight: 700; text-decoration: underline; text-underline-offset: .18em; }
+    #main .gwh-collection a:focus-visible { outline: 2px solid currentColor; outline-offset: .2rem; }
+    #main .gwh-collection p { margin: .3rem 0 0; color: inherit; }
+  </style>
+</head>
+  <body>
     <header class="site" id="siteHeader"><a class="logo" href="/"><span class="logo-mark" aria-hidden="true">M</span><span>MEWGENICS<small>WIKI - unofficial</small></span></a><div class="search"><input type="text" id="searchInput" placeholder="Search cats, genes, items, abilities..." autocomplete="off" /><div class="search-results" id="searchResults"></div></div><nav class="top" aria-label="Primary navigation"><a href="/cats/">Cats</a><a href="/classes/">Classes</a><a href="/mutations/">Mutations</a><a href="/abilities/">Abilities</a><a href="/items/">Items</a><a href="/enemies/">Enemies</a><a href="/combat/">Combat</a><a href="/biomes/">Biomes</a><a href="https://gamewikihub.com/" class="network-link" target="_blank" rel="noopener noreferrer">GameWikiHub</a><a href="/about/">About</a></nav><button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">Menu</button></header>
 
     <div class="layout">
@@ -96,6 +106,6 @@
     <script defer src="/js/partials/sidebar.js"></script>
     <script defer src="/js/partials/footer.js"></script>
     <script defer src="/js/layout.js"></script>
-    <script defer src="/js/app.js"></script>
+    <script defer src="/js/app.js?v=static-20270102"></script>
   </body>
 </html>

@@ -20,6 +20,7 @@
   const menuToggle = document.getElementById('menuToggle');
 
   function showContentBuffer() {
+    if (document.documentElement?.hasAttribute?.('data-gwh-static')) return;
     if (!document.body || !main || parseRoute() === '/') return;
     document.body.classList.add('site-loading');
     main.setAttribute('aria-busy', 'true');
@@ -1871,4 +1872,5 @@
 
   if (window.__GW_PRERENDER__) navigate();
   else hydrateStaticPage();
+  if (document.documentElement?.hasAttribute?.('data-gwh-static')) document.documentElement.classList.add('gwh-bound');
 })();
